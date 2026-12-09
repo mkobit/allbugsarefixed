@@ -248,24 +248,24 @@ export function generateTypeScript(result: ParseResult): string {
     '/** Color token identifiers */',
     ...(colorTokens.length > 0
       ? [
-          'export type ColorToken',
-          ...colorTokens.map((t, idx) => (idx === 0 ? `  = | '${t.name}'` : `    | '${t.name}'`)),
+          'export type ColorToken =',
+          ...colorTokens.map(t => `  | '${t.name}'`),
         ]
       : ['export type ColorToken = string']),
     '',
     '/** Font token identifiers */',
     ...(fontTokens.length > 0
       ? [
-          'export type FontToken',
-          ...fontTokens.map((t, idx) => (idx === 0 ? `  = | '${t.name}'` : `    | '${t.name}'`)),
+          'export type FontToken =',
+          ...fontTokens.map(t => `  | '${t.name}'`),
         ]
       : ['export type FontToken = string']),
     '',
     '/** Animation token identifiers */',
     ...(animateTokens.length > 0
       ? [
-          'export type AnimationToken',
-          ...animateTokens.map((t, idx) => (idx === 0 ? `  = | '${t.name}'` : `    | '${t.name}'`)),
+          'export type AnimationToken =',
+          ...animateTokens.map(t => `  | '${t.name}'`),
         ]
       : ['export type AnimationToken = string']),
     '',
@@ -275,8 +275,8 @@ export function generateTypeScript(result: ParseResult): string {
     ...(otherTokens.length > 0
       ? [
           '/** Other token identifiers */',
-          'export type OtherToken',
-          ...otherTokens.map((t, idx) => (idx === 0 ? `  = | '${t.name}'` : `    | '${t.name}'`)),
+          'export type OtherToken =',
+          ...otherTokens.map(t => `  | '${t.name}'`),
           '',
         ]
       : []),

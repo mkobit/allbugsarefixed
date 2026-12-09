@@ -13,8 +13,8 @@ export interface MapMarker {
   readonly title: string
 }
 
-export type MapShape
-  = | Readonly<{
+export type MapShape =
+  | Readonly<{
     center: readonly [number, number]
     color?: string
     radius: number
