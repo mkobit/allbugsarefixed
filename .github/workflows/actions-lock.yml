@@ -3,16 +3,8 @@ name: Verify actions lock
 on:
   push:
     branches: ["main"]
-    paths:
-      - ".github/workflows/**"
-      - ".github/actions/**"
-      - ".github/dependabot.yml"
   pull_request:
     branches: ["**"]
-    paths:
-      - ".github/workflows/**"
-      - ".github/actions/**"
-      - ".github/dependabot.yml"
   workflow_dispatch: {}
 
 permissions:
@@ -24,14 +16,10 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    name: Verify actions lockfile
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Install actions-lock extension
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh extension install github/gh-actions-lock
-      - name: Verify actions lockfile
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh actions-lock --verify
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
