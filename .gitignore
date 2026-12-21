@@ -242,3 +242,4 @@ test-results/
 # Dolt is the source of truth (bd dolt push/pull); config.yaml/metadata.json stay tracked.
 .beads/issues.jsonl
 .beads/interactions.jsonl
+.scratch/
