@@ -243,3 +243,7 @@ test-results/
 .beads/issues.jsonl
 .beads/interactions.jsonl
 .scratch/
+
+# mise machine-local overrides
+.mise/*.local.toml
+.mise/*.local.lock

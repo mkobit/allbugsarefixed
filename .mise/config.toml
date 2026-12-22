@@ -5,6 +5,7 @@
 http_retries = 5
 idiomatic_version_file_enable_tools = ["bun"]
 lockfile = true
+locked = true
 
 [tasks."verify:versions"]
 description = "Verify tool versions across mise, sbx, and CI actions"
@@ -45,6 +46,10 @@ run = "sbx env plan .sbx/sbxenv.yaml"
 [tasks.sbx-validate-kit]
 description = "Validate Docker Sandbox kit"
 run = "sbx kit validate .sbx/kit"
+
+[tasks.validate-sbx]
+description = "Validate Docker Sandbox kit and environments without sign-in (needs MISE_ENV=sbx for the pinned sbx)"
+run = "sbx kit validate .sbx/kit --offline && sbx env plan .sbx/sbxenv.yaml && sbx env plan .sbx/sbxenv.agy.yaml && sbx env plan .sbx/sbxenv.claude.yaml"
 
 [tasks.typecheck]
 description = "Typecheck TypeScript and Astro files"
