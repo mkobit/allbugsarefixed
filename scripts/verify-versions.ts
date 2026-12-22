@@ -27,8 +27,8 @@ const rootDir = process.cwd()
 
 const files = {
   action: path.join(rootDir, '.github/actions/setup-node-bun/action.yml'),
-  mise: path.join(rootDir, 'mise.toml'),
-  miseLock: path.join(rootDir, 'mise.lock'),
+  mise: path.join(rootDir, '.mise/config.toml'),
+  miseLock: path.join(rootDir, '.mise/mise.lock'),
   openspec: path.join(rootDir, '.github/workflows/openspec.yml'),
   packageJson: path.join(rootDir, 'package.json'),
   sbx: path.join(rootDir, '.sbx/kit/spec.yaml'),
@@ -115,13 +115,13 @@ try {
       ? 'package.json must declare a canonical Bun version in packageManager (e.g. "bun@1.4.4")'
       : undefined,
     miseConfig.bun !== undefined
-      ? `mise.toml must not hardcode tools.bun (${miseConfig.bun}); delegate to package.json via idiomatic_version_file_enable_tools`
+      ? `.mise/config.toml must not hardcode tools.bun (${miseConfig.bun}); delegate to package.json via idiomatic_version_file_enable_tools`
       : undefined,
     !miseConfig.delegatesBunToPackageJson
-      ? 'mise.toml must include "bun" in settings.idiomatic_version_file_enable_tools'
+      ? '.mise/config.toml must include "bun" in settings.idiomatic_version_file_enable_tools'
       : undefined,
     canonicalBun !== undefined && (miseLockVersions.bun.length !== 1 || miseLockVersions.bun[0] !== canonicalBun)
-      ? `Bun version mismatch: package.json (${canonicalBun}) != mise.lock (${miseLockVersions.bun.join(', ') || 'missing'})`
+      ? `Bun version mismatch: package.json (${canonicalBun}) != .mise/mise.lock (${miseLockVersions.bun.join(', ') || 'missing'})`
       : undefined,
     !actionConfig.usesVersionFile
       ? 'Action (.github/actions/setup-node-bun/action.yml) must set bun-version-file: package.json'
