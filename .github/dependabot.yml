@@ -3,11 +3,89 @@ updates:
   - package-ecosystem: "bun"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      all:
+      astro-dependencies:
         patterns:
-          - "*"
+          - "astro"
+          - "@astrojs/*"
+        update-types:
+          - "minor"
+          - "patch"
+      eslint-dependencies:
+        patterns:
+          - "eslint"
+          - "eslint-*"
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "@stylistic/*"
+          - "astro-eslint-parser"
+        update-types:
+          - "minor"
+          - "patch"
+      tailwind-dependencies:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "tailwind-*"
+        update-types:
+          - "minor"
+          - "patch"
+      react-dependencies:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - "minor"
+          - "patch"
+      markdown-dependencies:
+        patterns:
+          - "remark-*"
+          - "rehype-*"
+          - "unified"
+          - "unist*"
+          - "mdast*"
+          - "vfile"
+        update-types:
+          - "minor"
+          - "patch"
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+        exclude-patterns:
+          - "astro"
+          - "@astrojs/*"
+          - "tailwind-*"
+          - "react"
+          - "react-dom"
+          - "remark-*"
+          - "rehype-*"
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+        exclude-patterns:
+          - "@astrojs/*"
+          - "eslint"
+          - "eslint-*"
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "@stylistic/*"
+          - "astro-eslint-parser"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "@types/react"
+          - "@types/react-dom"
+          - "remark-*"
+          - "unified"
+          - "unist*"
+          - "mdast*"
+          - "vfile"
     ignore:
       # typescript@7.x drops the programmatic API astro check relies on and
       # breaks @typescript-eslint@8.x's peer range (<6.1.0). See abf-0yc.3.
@@ -18,23 +96,26 @@ updates:
       - dependency-name: "astro"
         versions: [">=7.2.0"]
     commit-message:
-      prefix: "chore(deps)"
+      prefix: "build"
+      prefix-development: "build"
+      include: "scope"
     open-pull-requests-limit: 10
     rebase-strategy: auto
     assignees:
       - "mkobit"
     cooldown:
-      default-days: 14
+      default-days: 21
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      all:
+      actions-dependencies:
         patterns:
           - "*"
     commit-message:
-      prefix: "chore(actions)"
+      prefix: "ci"
+      include: "scope"
     open-pull-requests-limit: 10
     rebase-strategy: auto
     assignees:
