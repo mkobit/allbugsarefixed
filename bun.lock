@@ -63,7 +63,7 @@
         "jsdom": "^31.0.1",
         "mdast": "^3.0.0",
         "mdast-util-to-string": "^4.0.0",
-        "modern-web-guidance": "^1.0.2",
+        "modern-web-guidance": "^1.0.3",
         "remark-mdx": "^3.1.1",
         "remark-parse": "^11.0.0",
         "remark-reading-time": "^2.1.0",
@@ -1585,7 +1585,7 @@
 
     "minizlib": ["minizlib@3.1.0", "", { "dependencies": { "minipass": "^7.1.2" } }, "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw=="],
 
-    "modern-web-guidance": ["modern-web-guidance@1.0.2", "", { "bin": { "modern-web-guidance": "skills/modern-web-guidance/modern-web.mjs" } }, "sha512-ksFBCdzMl5xxf7wuF7XQbudQ6El1e2VrO0WzcH/U29NYGNzu0EZjtojkfwzFBSnmenDyl7QIwPCgYvfEmZHr+w=="],
+    "modern-web-guidance": ["modern-web-guidance@1.0.3", "", { "bin": { "modern-web-guidance": "skills/modern-web-guidance/modern-web.mjs" } }, "sha512-X9X/4ML15R05w8kYqc29x8h2ctlKqczLQOeTULnPIM5gTpvuYi0shE4jq1NAsMgJmQaZNX/2HAgXpjcjafIOrg=="],
 
     "mrmime": ["mrmime@2.0.1", "", {}, "sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ=="],
 
