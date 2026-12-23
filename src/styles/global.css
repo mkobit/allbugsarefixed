@@ -160,6 +160,14 @@
     --font-leading-relaxed: 1.625; /* Line height relaxed */
     --font-leading-loose: 2; /* Line height loose */
 
+    /* Syntax highlighting annotations, the same in both themes because code blocks are always dark */
+    --color-code-line-number: #6e7681;
+    --color-code-line-highlight: rgba(200, 200, 255, 0.1);
+    --color-code-diff-add-bg: rgba(46, 160, 67, 0.15);
+    --color-code-diff-add-text: #3fb950;
+    --color-code-diff-remove-bg: rgba(248, 81, 73, 0.15);
+    --color-code-diff-remove-text: #f85149;
+
     /* Line measure cap for long-form reading (~70 characters) */
     --font-measure-prose: 70ch; /* Reading line measure cap */
   }

@@ -20,6 +20,12 @@ export type ColorToken =
   | '--color-callout-warning-bg'
   | '--color-callout-warning-border'
   | '--color-callout-warning-text'
+  | '--color-code-diff-add-bg'
+  | '--color-code-diff-add-text'
+  | '--color-code-diff-remove-bg'
+  | '--color-code-diff-remove-text'
+  | '--color-code-line-highlight'
+  | '--color-code-line-number'
   | '--color-ui-border'
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
@@ -95,6 +101,13 @@ export const tokenNames = {
   colorCalloutWarningBorder: '--color-callout-warning-border',
   /** yellow-800 */
   colorCalloutWarningText: '--color-callout-warning-text',
+  colorCodeDiffAddBg: '--color-code-diff-add-bg',
+  colorCodeDiffAddText: '--color-code-diff-add-text',
+  colorCodeDiffRemoveBg: '--color-code-diff-remove-bg',
+  /** Line measure cap for long-form reading (~70 characters) */
+  colorCodeDiffRemoveText: '--color-code-diff-remove-text',
+  colorCodeLineHighlight: '--color-code-line-highlight',
+  colorCodeLineNumber: '--color-code-line-number',
   /** gray-200 */
   colorUiBorder: '--color-ui-border',
   /** gray-200 */
@@ -168,6 +181,12 @@ export const tokenVars = {
   colorCalloutWarningBg: 'var(--color-callout-warning-bg)',
   colorCalloutWarningBorder: 'var(--color-callout-warning-border)',
   colorCalloutWarningText: 'var(--color-callout-warning-text)',
+  colorCodeDiffAddBg: 'var(--color-code-diff-add-bg)',
+  colorCodeDiffAddText: 'var(--color-code-diff-add-text)',
+  colorCodeDiffRemoveBg: 'var(--color-code-diff-remove-bg)',
+  colorCodeDiffRemoveText: 'var(--color-code-diff-remove-text)',
+  colorCodeLineHighlight: 'var(--color-code-line-highlight)',
+  colorCodeLineNumber: 'var(--color-code-line-number)',
   colorUiBorder: 'var(--color-ui-border)',
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
@@ -312,6 +331,36 @@ export const tokens = {
       light: 'oklch(47.6% 0.114 61.907)',
       name: '--color-callout-warning-text',
       var: 'var(--color-callout-warning-text)',
+    },
+    codeDiffAddBg: {
+      light: 'rgba(46, 160, 67, 0.15)',
+      name: '--color-code-diff-add-bg',
+      var: 'var(--color-code-diff-add-bg)',
+    },
+    codeDiffAddText: {
+      light: '#3fb950',
+      name: '--color-code-diff-add-text',
+      var: 'var(--color-code-diff-add-text)',
+    },
+    codeDiffRemoveBg: {
+      light: 'rgba(248, 81, 73, 0.15)',
+      name: '--color-code-diff-remove-bg',
+      var: 'var(--color-code-diff-remove-bg)',
+    },
+    codeDiffRemoveText: {
+      light: '#f85149',
+      name: '--color-code-diff-remove-text',
+      var: 'var(--color-code-diff-remove-text)',
+    },
+    codeLineHighlight: {
+      light: 'rgba(200, 200, 255, 0.1)',
+      name: '--color-code-line-highlight',
+      var: 'var(--color-code-line-highlight)',
+    },
+    codeLineNumber: {
+      light: '#6e7681',
+      name: '--color-code-line-number',
+      var: 'var(--color-code-line-number)',
     },
     uiBorder: {
       dark: 'oklch(27.8% 0.033 256.848)',

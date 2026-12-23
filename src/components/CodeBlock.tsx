@@ -93,7 +93,7 @@ export default function CodeBlock(props: CodeBlockProps) {
                   showLineNumbers && 'show-line-numbers',
                   className,
                 )}
-                style={{ '--start-line': startLine } as React.CSSProperties}
+                style={{ '--_start-line': startLine } as React.CSSProperties}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             )

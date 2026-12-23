@@ -19,10 +19,7 @@ export const ALLOWED_TOKEN_FILES = new Set<string>([
 ])
 
 /** Legacy/external files excluded from token verification until their migration phase */
-export const EXCLUDED_FILES = new Set<string>([
-  // Shiki syntax highlighting styles are scheduled for migration in Phase 2 (native-article-typography)
-  'src/styles/shiki.css',
-])
+export const EXCLUDED_FILES = new Set<string>()
 
 const HEX_COLOR_REGEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/g
 const RGB_HSL_COLOR_REGEX = /\b(?:rgb|rgba|hsl|hsla)\s*\(/gi
