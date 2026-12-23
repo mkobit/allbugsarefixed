@@ -20,7 +20,7 @@
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass.
 - [x] 2.3 Update `src/pages/blog/[...slug].astro`, `src/pages/about.astro`, and `src/components/PostImageLightbox.tsx` to use `.article-prose` and native layout CSS instead of `@tailwindcss/typography` prose utility classes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass.
-- [ ] 2.4 Remove `@plugin "@tailwindcss/typography";` from `src/styles/global.css` and remove `@tailwindcss/typography` from `package.json`.
+- [x] 2.4 Remove `@plugin "@tailwindcss/typography";` from `src/styles/global.css` and remove `@tailwindcss/typography` from `package.json`.
   Validation: `rg "@tailwindcss/typography" src/ package.json` returns no matches, and `bun run build` succeeds.
 
 ## 3. UI primitive migration
