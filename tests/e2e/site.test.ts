@@ -6,12 +6,21 @@ const deployedUrl = process.env.E2E_BASE_URL
 let previewServer: ReturnType<typeof serve> | undefined
 let baseUrl: URL
 
-beforeAll(async () => {
-  if (deployedUrl) {
-    baseUrl = new URL(deployedUrl.endsWith('/') ? deployedUrl : `${deployedUrl}/`)
-    return
-  }
+// Bun starts one Chrome process for the whole test run, on the first view.
+// On GitHub runners that first load can take from 1 to more than 15 seconds.
+const browserStartTimeoutMs = 60_000
 
+beforeAll(async () => {
+  baseUrl = deployedUrl
+    ? new URL(deployedUrl.endsWith('/') ? deployedUrl : `${deployedUrl}/`)
+    : await servePreview()
+
+  // Pay the browser startup cost here so that it does not use the time of the first test.
+  using view = newView()
+  await view.navigate(siteUrl('/').href)
+}, browserStartTimeoutMs)
+
+async function servePreview(): Promise<URL> {
   const dist = new URL('../../dist/', import.meta.url)
   if (!await file(new URL('index.html', dist)).exists()) {
     throw new Error('Build the site with bun run build before running the local end-to-end tests.')
@@ -35,8 +44,8 @@ beforeAll(async () => {
     hostname: '127.0.0.1',
     port: 0,
   })
-  baseUrl = previewServer.url
-})
+  return previewServer.url
+}
 
 afterAll(async () => {
   await previewServer?.stop(true)
