@@ -38,7 +38,7 @@ Migrating to an internal modern CSS architecture removes external framework depe
   - `astro.config.mjs` removes `@tailwindcss/vite` and enables Lightning CSS.
   - `eslint.config.mjs` adds rules restricting raw color literals and validating CSS modules.
   - `package.json` adds `verify:css` script and updates `verify` script.
-  - `.github/workflows/reusable-check.yml` and `mise.toml` include CSS verification.
+  - `.github/workflows/reusable-check.yml` and `.mise/config.toml` include CSS verification.
 - Dependencies:
   - Removed dependencies: `tailwindcss`, `@tailwindcss/vite`, `@tailwindcss/typography`, `tailwind-variants`, `tailwind-merge`.
   - Dev dependencies may include `eslint-plugin-css-modules-next` subject to `minimumReleaseAge` policy.
