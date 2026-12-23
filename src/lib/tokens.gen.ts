@@ -26,6 +26,22 @@ export type ColorToken =
   | '--color-code-diff-remove-text'
   | '--color-code-line-highlight'
   | '--color-code-line-number'
+  | '--color-prose-bold'
+  | '--color-prose-bullets'
+  | '--color-prose-captions'
+  | '--color-prose-counters'
+  | '--color-prose-headings'
+  | '--color-prose-hr'
+  | '--color-prose-image-shadow'
+  | '--color-prose-kbd'
+  | '--color-prose-kbd-shadow'
+  | '--color-prose-lead'
+  | '--color-prose-pre-bg'
+  | '--color-prose-pre-code'
+  | '--color-prose-quote-borders'
+  | '--color-prose-quotes'
+  | '--color-prose-td-borders'
+  | '--color-prose-th-borders'
   | '--color-ui-border'
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
@@ -108,6 +124,26 @@ export const tokenNames = {
   colorCodeDiffRemoveText: '--color-code-diff-remove-text',
   colorCodeLineHighlight: '--color-code-line-highlight',
   colorCodeLineNumber: '--color-code-line-number',
+  colorProseBold: '--color-prose-bold',
+  colorProseBullets: '--color-prose-bullets',
+  colorProseCaptions: '--color-prose-captions',
+  colorProseCounters: '--color-prose-counters',
+  colorProseHeadings: '--color-prose-headings',
+  colorProseHr: '--color-prose-hr',
+  /** Syntax highlighting annotations, the same in both themes because code blocks are always dark */
+  colorProseImageShadow: '--color-prose-image-shadow',
+  colorProseKbd: '--color-prose-kbd',
+  colorProseKbdShadow: '--color-prose-kbd-shadow',
+  colorProseLead: '--color-prose-lead',
+  colorProsePreBg: '--color-prose-pre-bg',
+  colorProsePreCode: '--color-prose-pre-code',
+  colorProseQuoteBorders: '--color-prose-quote-borders',
+  colorProseQuotes: '--color-prose-quotes',
+  /** Dark -bg tokens replicate the current bg-<color>-900/20 (20%-opacity
+      overlay) rendering as a single solid value, computed once here instead
+      of via a per-usage opacity modifier -- see design.md Decision 4. */
+  colorProseTdBorders: '--color-prose-td-borders',
+  colorProseThBorders: '--color-prose-th-borders',
   /** gray-200 */
   colorUiBorder: '--color-ui-border',
   /** gray-200 */
@@ -187,6 +223,22 @@ export const tokenVars = {
   colorCodeDiffRemoveText: 'var(--color-code-diff-remove-text)',
   colorCodeLineHighlight: 'var(--color-code-line-highlight)',
   colorCodeLineNumber: 'var(--color-code-line-number)',
+  colorProseBold: 'var(--color-prose-bold)',
+  colorProseBullets: 'var(--color-prose-bullets)',
+  colorProseCaptions: 'var(--color-prose-captions)',
+  colorProseCounters: 'var(--color-prose-counters)',
+  colorProseHeadings: 'var(--color-prose-headings)',
+  colorProseHr: 'var(--color-prose-hr)',
+  colorProseImageShadow: 'var(--color-prose-image-shadow)',
+  colorProseKbd: 'var(--color-prose-kbd)',
+  colorProseKbdShadow: 'var(--color-prose-kbd-shadow)',
+  colorProseLead: 'var(--color-prose-lead)',
+  colorProsePreBg: 'var(--color-prose-pre-bg)',
+  colorProsePreCode: 'var(--color-prose-pre-code)',
+  colorProseQuoteBorders: 'var(--color-prose-quote-borders)',
+  colorProseQuotes: 'var(--color-prose-quotes)',
+  colorProseTdBorders: 'var(--color-prose-td-borders)',
+  colorProseThBorders: 'var(--color-prose-th-borders)',
   colorUiBorder: 'var(--color-ui-border)',
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
@@ -361,6 +413,101 @@ export const tokens = {
       light: '#6e7681',
       name: '--color-code-line-number',
       var: 'var(--color-code-line-number)',
+    },
+    proseBold: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-bold',
+      var: 'var(--color-prose-bold)',
+    },
+    proseBullets: {
+      dark: 'oklch(44.6% 0.03 256.802)',
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-prose-bullets',
+      var: 'var(--color-prose-bullets)',
+    },
+    proseCaptions: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-prose-captions',
+      var: 'var(--color-prose-captions)',
+    },
+    proseCounters: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-prose-counters',
+      var: 'var(--color-prose-counters)',
+    },
+    proseHeadings: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-headings',
+      var: 'var(--color-prose-headings)',
+    },
+    proseHr: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-hr',
+      var: 'var(--color-prose-hr)',
+    },
+    proseImageShadow: {
+      light: 'rgba(0, 0, 0, 0.1)',
+      name: '--color-prose-image-shadow',
+      var: 'var(--color-prose-image-shadow)',
+    },
+    proseKbd: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-kbd',
+      var: 'var(--color-prose-kbd)',
+    },
+    proseKbdShadow: {
+      dark: 'rgba(255, 255, 255, 0.1)',
+      light: 'oklab(21% -0.00316127 -0.0338527 / 0.1)',
+      name: '--color-prose-kbd-shadow',
+      var: 'var(--color-prose-kbd-shadow)',
+    },
+    proseLead: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(44.6% 0.03 256.802)',
+      name: '--color-prose-lead',
+      var: 'var(--color-prose-lead)',
+    },
+    prosePreBg: {
+      dark: 'rgba(0, 0, 0, 0.5)',
+      light: 'oklch(27.8% 0.033 256.848)',
+      name: '--color-prose-pre-bg',
+      var: 'var(--color-prose-pre-bg)',
+    },
+    prosePreCode: {
+      dark: 'oklch(87.2% 0.01 258.338)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-pre-code',
+      var: 'var(--color-prose-pre-code)',
+    },
+    proseQuoteBorders: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-quote-borders',
+      var: 'var(--color-prose-quote-borders)',
+    },
+    proseQuotes: {
+      dark: 'oklch(96.7% 0.003 264.542)',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-quotes',
+      var: 'var(--color-prose-quotes)',
+    },
+    proseTdBorders: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-td-borders',
+      var: 'var(--color-prose-td-borders)',
+    },
+    proseThBorders: {
+      dark: 'oklch(44.6% 0.03 256.802)',
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-prose-th-borders',
+      var: 'var(--color-prose-th-borders)',
     },
     uiBorder: {
       dark: 'oklch(27.8% 0.033 256.848)',

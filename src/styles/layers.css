@@ -1,0 +1,7 @@
+/*
+  Cascade layer order for the whole site.
+  This file must be the first stylesheet in the bundle, so Layout.astro imports it before any component.
+  `legacy-components` holds modules written while `components` sorted below the Tailwind preflight;
+  it keeps their current rendering until they are reviewed.
+*/
+@layer legacy-components, properties, theme, base, typography, components, utilities;

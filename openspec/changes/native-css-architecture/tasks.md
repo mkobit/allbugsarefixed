@@ -14,7 +14,7 @@
 
 ## 2. Native article typography
 
-- [ ] 2.1 Extract `@layer typography` rules from `src/styles/global.css` into `src/styles/typography.css` using `:where()` zero-specificity selectors, fluid sizing, `70ch` measure, `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, and complete prose element coverage without `@apply`, then import `./typography.css` in `src/styles/global.css`.
+- [x] 2.1 Extract `@layer typography` rules from `src/styles/global.css` into `src/styles/typography.css` using `:where()` zero-specificity selectors, fluid sizing, `70ch` measure, `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, and complete prose element coverage without `@apply`, then import `./typography.css` in `src/styles/global.css`.
   Validation: `bun run verify:css` and `bun run build` pass.
 - [ ] 2.2 Migrate `src/components/CodeBlock.tsx` to a colocated `src/components/CodeBlock.module.css` inside `@layer components`, removing `!important` utility overrides and Tailwind classes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass.
