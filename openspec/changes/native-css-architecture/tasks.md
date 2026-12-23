@@ -7,7 +7,7 @@
 
 ## 1. Token integration and CSS verification completion
 
-- [ ] 1.1 Update `src/lib/theme.ts` to resolve chart theme colors via `getStaticTokenColor()` from `src/lib/tokens.gen.ts` instead of hardcoded hex strings.
+- [x] 1.1 Update `src/lib/theme.ts` to resolve chart theme colors via `getStaticTokenColor()` from `src/lib/tokens.gen.ts` instead of hardcoded hex strings.
   Validation: `bun run lint`, `bun run typecheck`, and `bun run test` pass with no raw hex literals in `src/lib/theme.ts`.
 - [ ] 1.2 Migrate `src/styles/shiki.css` to declared design tokens in `src/styles/global.css`, regenerate `src/lib/tokens.gen.ts`, and remove `src/styles/shiki.css` from `EXCLUDED_FILES` in `scripts/verify-css.ts`.
   Validation: `bun run tokens:check`, `bun run verify:css`, and `bun run test` pass with `EXCLUDED_FILES` empty.
