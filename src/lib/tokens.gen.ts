@@ -20,6 +20,38 @@ export type ColorToken =
   | '--color-callout-warning-bg'
   | '--color-callout-warning-border'
   | '--color-callout-warning-text'
+  | '--color-code-bg'
+  | '--color-code-border'
+  | '--color-code-diff-add-bg'
+  | '--color-code-diff-add-text'
+  | '--color-code-diff-remove-bg'
+  | '--color-code-diff-remove-text'
+  | '--color-code-header-bg'
+  | '--color-code-hover-text'
+  | '--color-code-lang'
+  | '--color-code-lang-dim'
+  | '--color-code-line-highlight'
+  | '--color-code-line-number'
+  | '--color-code-muted'
+  | '--color-code-shadow'
+  | '--color-code-success'
+  | '--color-code-title'
+  | '--color-prose-bold'
+  | '--color-prose-bullets'
+  | '--color-prose-captions'
+  | '--color-prose-counters'
+  | '--color-prose-headings'
+  | '--color-prose-hr'
+  | '--color-prose-image-shadow'
+  | '--color-prose-kbd'
+  | '--color-prose-kbd-shadow'
+  | '--color-prose-lead'
+  | '--color-prose-pre-bg'
+  | '--color-prose-pre-code'
+  | '--color-prose-quote-borders'
+  | '--color-prose-quotes'
+  | '--color-prose-td-borders'
+  | '--color-prose-th-borders'
   | '--color-ui-border'
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
@@ -95,6 +127,44 @@ export const tokenNames = {
   colorCalloutWarningBorder: '--color-callout-warning-border',
   /** yellow-800 */
   colorCalloutWarningText: '--color-callout-warning-text',
+  colorCodeBg: '--color-code-bg',
+  colorCodeBorder: '--color-code-border',
+  colorCodeDiffAddBg: '--color-code-diff-add-bg',
+  colorCodeDiffAddText: '--color-code-diff-add-text',
+  colorCodeDiffRemoveBg: '--color-code-diff-remove-bg',
+  /** Code block chrome */
+  colorCodeDiffRemoveText: '--color-code-diff-remove-text',
+  colorCodeHeaderBg: '--color-code-header-bg',
+  colorCodeHoverText: '--color-code-hover-text',
+  colorCodeLang: '--color-code-lang',
+  colorCodeLangDim: '--color-code-lang-dim',
+  colorCodeLineHighlight: '--color-code-line-highlight',
+  colorCodeLineNumber: '--color-code-line-number',
+  colorCodeMuted: '--color-code-muted',
+  /** Line measure cap for long-form reading (~70 characters) */
+  colorCodeShadow: '--color-code-shadow',
+  colorCodeSuccess: '--color-code-success',
+  colorCodeTitle: '--color-code-title',
+  colorProseBold: '--color-prose-bold',
+  colorProseBullets: '--color-prose-bullets',
+  colorProseCaptions: '--color-prose-captions',
+  colorProseCounters: '--color-prose-counters',
+  colorProseHeadings: '--color-prose-headings',
+  colorProseHr: '--color-prose-hr',
+  /** Syntax highlighting annotations, the same in both themes because code blocks are always dark */
+  colorProseImageShadow: '--color-prose-image-shadow',
+  colorProseKbd: '--color-prose-kbd',
+  colorProseKbdShadow: '--color-prose-kbd-shadow',
+  colorProseLead: '--color-prose-lead',
+  colorProsePreBg: '--color-prose-pre-bg',
+  colorProsePreCode: '--color-prose-pre-code',
+  colorProseQuoteBorders: '--color-prose-quote-borders',
+  colorProseQuotes: '--color-prose-quotes',
+  /** Dark -bg tokens replicate the current bg-<color>-900/20 (20%-opacity
+      overlay) rendering as a single solid value, computed once here instead
+      of via a per-usage opacity modifier -- see design.md Decision 4. */
+  colorProseTdBorders: '--color-prose-td-borders',
+  colorProseThBorders: '--color-prose-th-borders',
   /** gray-200 */
   colorUiBorder: '--color-ui-border',
   /** gray-200 */
@@ -168,6 +238,38 @@ export const tokenVars = {
   colorCalloutWarningBg: 'var(--color-callout-warning-bg)',
   colorCalloutWarningBorder: 'var(--color-callout-warning-border)',
   colorCalloutWarningText: 'var(--color-callout-warning-text)',
+  colorCodeBg: 'var(--color-code-bg)',
+  colorCodeBorder: 'var(--color-code-border)',
+  colorCodeDiffAddBg: 'var(--color-code-diff-add-bg)',
+  colorCodeDiffAddText: 'var(--color-code-diff-add-text)',
+  colorCodeDiffRemoveBg: 'var(--color-code-diff-remove-bg)',
+  colorCodeDiffRemoveText: 'var(--color-code-diff-remove-text)',
+  colorCodeHeaderBg: 'var(--color-code-header-bg)',
+  colorCodeHoverText: 'var(--color-code-hover-text)',
+  colorCodeLang: 'var(--color-code-lang)',
+  colorCodeLangDim: 'var(--color-code-lang-dim)',
+  colorCodeLineHighlight: 'var(--color-code-line-highlight)',
+  colorCodeLineNumber: 'var(--color-code-line-number)',
+  colorCodeMuted: 'var(--color-code-muted)',
+  colorCodeShadow: 'var(--color-code-shadow)',
+  colorCodeSuccess: 'var(--color-code-success)',
+  colorCodeTitle: 'var(--color-code-title)',
+  colorProseBold: 'var(--color-prose-bold)',
+  colorProseBullets: 'var(--color-prose-bullets)',
+  colorProseCaptions: 'var(--color-prose-captions)',
+  colorProseCounters: 'var(--color-prose-counters)',
+  colorProseHeadings: 'var(--color-prose-headings)',
+  colorProseHr: 'var(--color-prose-hr)',
+  colorProseImageShadow: 'var(--color-prose-image-shadow)',
+  colorProseKbd: 'var(--color-prose-kbd)',
+  colorProseKbdShadow: 'var(--color-prose-kbd-shadow)',
+  colorProseLead: 'var(--color-prose-lead)',
+  colorProsePreBg: 'var(--color-prose-pre-bg)',
+  colorProsePreCode: 'var(--color-prose-pre-code)',
+  colorProseQuoteBorders: 'var(--color-prose-quote-borders)',
+  colorProseQuotes: 'var(--color-prose-quotes)',
+  colorProseTdBorders: 'var(--color-prose-td-borders)',
+  colorProseThBorders: 'var(--color-prose-th-borders)',
   colorUiBorder: 'var(--color-ui-border)',
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
@@ -312,6 +414,181 @@ export const tokens = {
       light: 'oklch(47.6% 0.114 61.907)',
       name: '--color-callout-warning-text',
       var: 'var(--color-callout-warning-text)',
+    },
+    codeBg: {
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-code-bg',
+      var: 'var(--color-code-bg)',
+    },
+    codeBorder: {
+      light: 'oklch(37.3% 0.034 259.733)',
+      name: '--color-code-border',
+      var: 'var(--color-code-border)',
+    },
+    codeDiffAddBg: {
+      light: 'rgba(46, 160, 67, 0.15)',
+      name: '--color-code-diff-add-bg',
+      var: 'var(--color-code-diff-add-bg)',
+    },
+    codeDiffAddText: {
+      light: '#3fb950',
+      name: '--color-code-diff-add-text',
+      var: 'var(--color-code-diff-add-text)',
+    },
+    codeDiffRemoveBg: {
+      light: 'rgba(248, 81, 73, 0.15)',
+      name: '--color-code-diff-remove-bg',
+      var: 'var(--color-code-diff-remove-bg)',
+    },
+    codeDiffRemoveText: {
+      light: '#f85149',
+      name: '--color-code-diff-remove-text',
+      var: 'var(--color-code-diff-remove-text)',
+    },
+    codeHeaderBg: {
+      light: 'oklch(27.8% 0.033 256.848)',
+      name: '--color-code-header-bg',
+      var: 'var(--color-code-header-bg)',
+    },
+    codeHoverText: {
+      light: '#fff',
+      name: '--color-code-hover-text',
+      var: 'var(--color-code-hover-text)',
+    },
+    codeLang: {
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-code-lang',
+      var: 'var(--color-code-lang)',
+    },
+    codeLangDim: {
+      light: 'oklch(44.6% 0.03 256.802)',
+      name: '--color-code-lang-dim',
+      var: 'var(--color-code-lang-dim)',
+    },
+    codeLineHighlight: {
+      light: 'rgba(200, 200, 255, 0.1)',
+      name: '--color-code-line-highlight',
+      var: 'var(--color-code-line-highlight)',
+    },
+    codeLineNumber: {
+      light: '#6e7681',
+      name: '--color-code-line-number',
+      var: 'var(--color-code-line-number)',
+    },
+    codeMuted: {
+      light: 'oklch(70.7% 0.022 261.325)',
+      name: '--color-code-muted',
+      var: 'var(--color-code-muted)',
+    },
+    codeShadow: {
+      light: 'rgba(0, 0, 0, 0.1)',
+      name: '--color-code-shadow',
+      var: 'var(--color-code-shadow)',
+    },
+    codeSuccess: {
+      light: 'oklch(79.2% 0.209 151.711)',
+      name: '--color-code-success',
+      var: 'var(--color-code-success)',
+    },
+    codeTitle: {
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-code-title',
+      var: 'var(--color-code-title)',
+    },
+    proseBold: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-bold',
+      var: 'var(--color-prose-bold)',
+    },
+    proseBullets: {
+      dark: 'oklch(44.6% 0.03 256.802)',
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-prose-bullets',
+      var: 'var(--color-prose-bullets)',
+    },
+    proseCaptions: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-prose-captions',
+      var: 'var(--color-prose-captions)',
+    },
+    proseCounters: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-prose-counters',
+      var: 'var(--color-prose-counters)',
+    },
+    proseHeadings: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-headings',
+      var: 'var(--color-prose-headings)',
+    },
+    proseHr: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-hr',
+      var: 'var(--color-prose-hr)',
+    },
+    proseImageShadow: {
+      light: 'rgba(0, 0, 0, 0.1)',
+      name: '--color-prose-image-shadow',
+      var: 'var(--color-prose-image-shadow)',
+    },
+    proseKbd: {
+      dark: '#fff',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-kbd',
+      var: 'var(--color-prose-kbd)',
+    },
+    proseKbdShadow: {
+      dark: 'rgba(255, 255, 255, 0.1)',
+      light: 'oklab(21% -0.00316127 -0.0338527 / 0.1)',
+      name: '--color-prose-kbd-shadow',
+      var: 'var(--color-prose-kbd-shadow)',
+    },
+    proseLead: {
+      dark: 'oklch(70.7% 0.022 261.325)',
+      light: 'oklch(44.6% 0.03 256.802)',
+      name: '--color-prose-lead',
+      var: 'var(--color-prose-lead)',
+    },
+    prosePreBg: {
+      dark: 'rgba(0, 0, 0, 0.5)',
+      light: 'oklch(27.8% 0.033 256.848)',
+      name: '--color-prose-pre-bg',
+      var: 'var(--color-prose-pre-bg)',
+    },
+    prosePreCode: {
+      dark: 'oklch(87.2% 0.01 258.338)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-pre-code',
+      var: 'var(--color-prose-pre-code)',
+    },
+    proseQuoteBorders: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-quote-borders',
+      var: 'var(--color-prose-quote-borders)',
+    },
+    proseQuotes: {
+      dark: 'oklch(96.7% 0.003 264.542)',
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-prose-quotes',
+      var: 'var(--color-prose-quotes)',
+    },
+    proseTdBorders: {
+      dark: 'oklch(37.3% 0.034 259.733)',
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-prose-td-borders',
+      var: 'var(--color-prose-td-borders)',
+    },
+    proseThBorders: {
+      dark: 'oklch(44.6% 0.03 256.802)',
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-prose-th-borders',
+      var: 'var(--color-prose-th-borders)',
     },
     uiBorder: {
       dark: 'oklch(27.8% 0.033 256.848)',

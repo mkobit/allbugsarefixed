@@ -1,0 +1,437 @@
+/*
+  Long-form article typography.
+  `.prose` is a transition alias for `.article-prose`.
+  Child selectors use :where() so that they add no specificity, and `.not-prose` subtrees opt out.
+  `data-size="sm"` is the compact variant that callout bodies use.
+*/
+@layer typography {
+  .article-prose,
+  .prose {
+    max-width: var(--font-measure-prose, 70ch);
+    color: var(--color-brand-text);
+    font-size: 1.125rem;
+    line-height: 1.7777778;
+
+    :where(strong:not(.not-prose *)) {
+      color: var(--color-prose-bold);
+      font-weight: 600;
+    }
+
+    :where(a strong, blockquote strong, thead th strong):where(:not(.not-prose *)) {
+      color: inherit;
+    }
+
+    :where(h1 strong, h2 strong, h3 strong, h4 strong):where(:not(.not-prose *)) {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    :where(h1 strong) {
+      font-weight: 900;
+    }
+
+    :where(h2 strong) {
+      font-weight: 800;
+    }
+
+    :where([class~='lead']:not(.not-prose, .not-prose *)) {
+      color: var(--color-prose-lead);
+    }
+
+    /* Lists */
+    :where(ol, ul):where(:not(.not-prose, .not-prose *)) {
+      margin-block: 1.333333em;
+      padding-inline-start: 1.555556em;
+      list-style-type: disc;
+    }
+
+    :where(ol:not(.not-prose, .not-prose *)) {
+      list-style-type: decimal;
+    }
+
+    :where(ol[type='A'], ol[type='A' s]) {
+      list-style-type: upper-alpha;
+    }
+
+    :where(ol[type='a'], ol[type='a' s]) {
+      list-style-type: lower-alpha;
+    }
+
+    :where(ol[type='I'], ol[type='I' s]) {
+      list-style-type: upper-roman;
+    }
+
+    :where(ol[type='i'], ol[type='i' s]) {
+      list-style-type: lower-roman;
+    }
+
+    :where(ol[type='1']) {
+      list-style-type: decimal;
+    }
+
+    :where(ul ul, ul ol, ol ul, ol ol):where(:not(.not-prose *)) {
+      margin-block: 0.888889em;
+    }
+
+    :where(ol > li, ul > li):where(:not(.not-prose *)) {
+      padding-inline-start: 0.444444em;
+    }
+
+    :where(ol > li:not(.not-prose *))::marker {
+      color: var(--color-prose-counters);
+      font-weight: 400;
+    }
+
+    :where(ul > li:not(.not-prose *))::marker {
+      color: var(--color-prose-bullets);
+    }
+
+    :where(dl:not(.not-prose, .not-prose *)) {
+      margin-block: 1.333333em;
+    }
+
+    :where(dt:not(.not-prose *)) {
+      margin-top: 1.333333em;
+      color: var(--color-prose-headings);
+      font-weight: 600;
+    }
+
+    :where(dd:not(.not-prose *)) {
+      margin-top: 0.666667em;
+      padding-inline-start: 1.555556em;
+    }
+
+    /* Rules and quotes */
+    :where(hr:not(.not-prose, .not-prose *)) {
+      margin-block: 3.111111em;
+      border-color: var(--color-prose-hr);
+      border-top-width: 1px;
+    }
+
+    :where(blockquote:not(.not-prose, .not-prose *)) {
+      margin-block: 1.666667em;
+      padding-inline-start: 1em;
+      border-inline-start: 0.25rem solid var(--color-prose-quote-borders);
+      color: var(--color-prose-quotes);
+      font-style: italic;
+      font-weight: 500;
+      quotes: '\201C' '\201D' '\2018' '\2019';
+    }
+
+    :where(blockquote p:first-of-type:not(.not-prose *))::before {
+      content: open-quote;
+    }
+
+    :where(blockquote p:last-of-type:not(.not-prose *))::after {
+      content: close-quote;
+    }
+
+    /* Media */
+    :where(img, picture, video):where(:not(.not-prose, .not-prose *)) {
+      margin-block: 1.777778em;
+    }
+
+    :where(picture:not(.not-prose, .not-prose *)) {
+      display: block;
+    }
+
+    :where(img:not(.not-prose, .not-prose *)) {
+      border-radius: 0.75rem;
+      box-shadow:
+        0 10px 15px -3px var(--color-prose-image-shadow),
+        0 4px 6px -4px var(--color-prose-image-shadow);
+    }
+
+    :where(picture > img:not(.not-prose *)) {
+      margin-block: 0;
+    }
+
+    :where(figure:not(.not-prose, .not-prose *)) {
+      margin-block: 1.777778em;
+    }
+
+    :where(figure > *:not(.not-prose, .not-prose *)) {
+      margin-block: 0;
+    }
+
+    :where(figcaption:not(.not-prose *)) {
+      margin-top: 1em;
+      color: var(--color-prose-captions);
+      font-size: 0.888889em;
+      line-height: 1.5;
+    }
+
+    /* Code */
+    :where(kbd:not(.not-prose *)) {
+      padding: 0.222222em 0.444444em;
+      border-radius: 0.3125rem;
+      box-shadow:
+        0 0 0 1px var(--color-prose-kbd-shadow),
+        0 3px 0 var(--color-prose-kbd-shadow);
+      color: var(--color-prose-kbd);
+      font-family: inherit;
+      font-size: 0.888889em;
+      font-weight: 500;
+    }
+
+    :where(code:not(.not-prose *)) {
+      font-size: 0.888889em;
+      font-weight: 600;
+
+      &::before,
+      &::after {
+        content: '`';
+      }
+    }
+
+    :where(h2 code:not(.not-prose *)) {
+      font-size: 0.866667em;
+    }
+
+    :where(h3 code:not(.not-prose *)) {
+      font-size: 0.875em;
+    }
+
+    :where(pre:not(.not-prose, .not-prose *)) {
+      margin-block: 2em;
+      padding: 1em 1.5em;
+      overflow-x: auto;
+      border-radius: 0.375rem;
+      background-color: var(--color-prose-pre-bg);
+      color: var(--color-prose-pre-code);
+      font-size: 0.888889em;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    :where(pre code:not(.not-prose *)) {
+      padding: 0;
+      border-width: 0;
+      border-radius: 0;
+      background-color: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    /* Tables */
+    :where(table:not(.not-prose, .not-prose *)) {
+      width: 100%;
+      margin-block: 2em;
+      table-layout: auto;
+      font-size: 0.888889em;
+      line-height: 1.5;
+    }
+
+    :where(th, td):where(:not(.not-prose *)) {
+      text-align: start;
+    }
+
+    :where(thead:not(.not-prose *)) {
+      border-bottom: 1px solid var(--color-prose-th-borders);
+    }
+
+    :where(thead th:not(.not-prose *)) {
+      padding-inline: 0.75em;
+      padding-bottom: 0.75em;
+      color: var(--color-prose-headings);
+      font-weight: 600;
+      vertical-align: bottom;
+    }
+
+    :where(tbody tr:not(.not-prose *)) {
+      border-bottom: 1px solid var(--color-prose-td-borders);
+    }
+
+    :where(tbody tr:last-child:not(.not-prose *)) {
+      border-bottom-width: 0;
+    }
+
+    :where(tbody td, tfoot td):where(:not(.not-prose *)) {
+      padding: 0.75em;
+    }
+
+    :where(tbody td:not(.not-prose *)) {
+      vertical-align: baseline;
+    }
+
+    :where(tfoot:not(.not-prose *)) {
+      border-top: 1px solid var(--color-prose-th-borders);
+    }
+
+    :where(tfoot td:not(.not-prose *)) {
+      vertical-align: top;
+    }
+
+    :where(thead th:first-child, tbody td:first-child, tfoot td:first-child):where(:not(.not-prose *)) {
+      padding-inline-start: 0;
+    }
+
+    :where(thead th:last-child, tbody td:last-child, tfoot td:last-child):where(:not(.not-prose *)) {
+      padding-inline-end: 0;
+    }
+
+    /* Flow trimming */
+    :where(hr + *, h2 + *, h3 + *, h4 + *):where(:not(.not-prose, .not-prose *)) {
+      margin-top: 0;
+    }
+
+    > :where(:first-child:not(.not-prose)) {
+      margin-top: 0;
+    }
+
+    > :where(:last-child:not(.not-prose)) {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Compact variant. It comes before the shared text rules below, which apply to both sizes. */
+  .article-prose:where([data-size='sm']) {
+    font-size: 0.875rem;
+    line-height: 1.7142857;
+
+    :where(ol, ul):where(:not(.not-prose, .not-prose *)) {
+      margin-block: 1.142857em;
+      padding-inline-start: 1.571429em;
+    }
+
+    :where(ul ul, ul ol, ol ul, ol ol):where(:not(.not-prose *)) {
+      margin-block: 0.571429em;
+    }
+
+    :where(ol > li, ul > li):where(:not(.not-prose *)) {
+      padding-inline-start: 0.428571em;
+    }
+
+    :where(blockquote:not(.not-prose, .not-prose *)) {
+      margin-block: 1.333333em;
+      padding-inline-start: 1.111111em;
+    }
+
+    :where(code:not(.not-prose *)) {
+      font-size: 0.857143em;
+    }
+
+    :where(pre:not(.not-prose, .not-prose *)) {
+      margin-block: 1.666667em;
+      padding: 0.666667em 1em;
+      border-radius: 0.25rem;
+      font-size: 0.857143em;
+      line-height: 1.666667;
+    }
+
+    > :where(:first-child:not(.not-prose)) {
+      margin-top: 0;
+    }
+
+    > :where(:last-child:not(.not-prose)) {
+      margin-bottom: 0;
+    }
+  }
+
+  .article-prose,
+  .prose {
+    :where(h1, h2, h3, h4, h5, h6):where(:not(.not-prose *)) {
+      color: var(--color-brand-text);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    :where(th:not(.not-prose *)) {
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    :where(h1:not(.not-prose *)) {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: var(--font-size-4xl, clamp(2.25rem, 1.95rem + 1.5vw, 3rem));
+      line-height: var(--font-leading-tight, 1.2);
+    }
+
+    :where(h2:not(.not-prose *)) {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: var(--font-size-3xl, clamp(1.875rem, 1.65rem + 1.125vw, 2.25rem));
+      line-height: var(--font-leading-tight, 1.25);
+    }
+
+    :where(h3:not(.not-prose *)) {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-size: var(--font-size-2xl, clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem));
+      line-height: var(--font-leading-snug, 1.3);
+    }
+
+    :where(h4:not(.not-prose *)) {
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-size: var(--font-size-xl, clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem));
+      line-height: var(--font-leading-snug, 1.35);
+    }
+
+    :where(h5:not(.not-prose *)) {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: var(--font-size-lg, clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem));
+      line-height: var(--font-leading-normal, 1.4);
+    }
+
+    :where(h6:not(.not-prose *)) {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      font-size: var(--font-size-base, clamp(1rem, 0.95rem + 0.25vw, 1.0625rem));
+      line-height: var(--font-leading-normal, 1.4);
+    }
+
+    :where(p:not(.not-prose *)) {
+      max-width: var(--font-measure-prose, 70ch);
+      margin-block: 1.25em;
+      font-size: var(--font-size-base, clamp(1rem, 0.95rem + 0.25vw, 1.0625rem));
+      line-height: var(--font-leading-relaxed, 1.625);
+      text-wrap: pretty;
+    }
+
+    :where(a:not(.not-prose *)) {
+      color: var(--color-brand-primary);
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-brand-secondary);
+        text-decoration: underline;
+      }
+    }
+
+    :where(code:not(pre code, .not-prose *)) {
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      background-color: var(--color-brand-surface);
+      color: var(--color-brand-primary);
+      font-weight: 600;
+    }
+
+    :where(ul > li, ol > li):where(:not(.not-prose *)) {
+      margin-block: 0;
+    }
+
+    :where([data-footnotes]) {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-ui-border);
+      color: var(--color-ui-text-muted);
+    }
+  }
+
+  .dark :where(.article-prose, .prose) :where(code:not(pre code, .not-prose *)) {
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-accent);
+  }
+}

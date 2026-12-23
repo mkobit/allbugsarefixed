@@ -125,15 +125,9 @@ describe('verifyCssContent', () => {
     expect(violations).toHaveLength(0)
   })
 
-  it('skips excluded files like src/styles/shiki.css', () => {
-    const css = `
-      .shiki {
-        color: #6e7681;
-        counter-reset: line calc(var(--start-line, 1) - 1);
-      }
-    `
-    const violations = verifyCssContent('src/styles/shiki.css', css, declaredTokens)
-    expect(violations).toHaveLength(0)
+  it('flags raw colors in src/styles/shiki.css', () => {
+    const violations = verifyCssContent('src/styles/shiki.css', '.line { color: #6e7681; }', declaredTokens)
+    expect(violations).toHaveLength(1)
   })
 })
 
@@ -159,8 +153,9 @@ describe('runCssVerification', () => {
     expect(violations).toHaveLength(0)
   })
 
-  it('excludes shiki.css when specified in target files', () => {
-    const { checkedFiles } = runCssVerification(['src/styles/shiki.css'])
-    expect(checkedFiles).toHaveLength(0)
+  it('verifies shiki.css against the generated tokens', () => {
+    const { checkedFiles, violations } = runCssVerification(['src/styles/shiki.css'])
+    expect(checkedFiles).toContain('src/styles/shiki.css')
+    expect(violations).toHaveLength(0)
   })
 })

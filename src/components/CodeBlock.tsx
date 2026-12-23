@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Copy, Check, FileCode } from 'lucide-react'
 import type { BundledLanguage } from 'shiki'
 import { cn } from '../lib/ui'
+import styles from './CodeBlock.module.css'
 
 interface CodeBlockProps {
   readonly children?: React.ReactNode
@@ -46,64 +47,61 @@ export default function CodeBlock(props: CodeBlockProps) {
   const langLabel = lang === 'plaintext' ? 'Text' : lang
 
   return (
+    // `not-prose` keeps article typography out of the widget.
     <div
-      className="group relative my-6 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-900 shadow-md"
+      className={cn('not-prose', styles.root)}
       {...dataAttrs}
     >
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 text-xs text-gray-400">
-        <div className="flex items-center gap-2">
-          {title && <FileCode className="w-4 h-4 text-brand-primary" />}
+      <div className={styles.header}>
+        <div className={styles.group}>
+          {title && <FileCode className={styles.fileIcon} />}
           {!title && (
-            <span className="uppercase font-mono font-bold text-[10px] tracking-wider text-gray-500">{langLabel}</span>
+            <span className={styles.lang}>{langLabel}</span>
           )}
-          {title && <span className="font-mono text-gray-300">{title}</span>}
+          {title && <span className={styles.title}>{title}</span>}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className={styles.group}>
           {title && (
-            <span className="uppercase font-mono font-bold text-[10px] tracking-wider text-gray-600">{langLabel}</span>
+            <span className={styles.lang} data-position="end">{langLabel}</span>
           )}
 
           {showCopy && (
             <button
+              type="button"
               onClick={handleCopy}
-              className={cn(
-                'p-1.5 rounded-md transition-all duration-200',
-                'hover:bg-gray-700 hover:text-white',
-                copied ? 'text-green-400' : 'text-gray-400',
-              )}
+              className={styles.copy}
+              data-copied={copied}
               aria-label="Copy code"
               title="Copy to clipboard"
             >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className={styles.icon} /> : <Copy className={styles.icon} />}
             </button>
           )}
         </div>
       </div>
 
       {/* Code Content */}
-      <div className="relative overflow-x-auto">
+      <div className={styles.body}>
         {html
           ? (
               <div
                 ref={codeRef as React.RefObject<HTMLDivElement>}
                 className={cn(
-                  '!m-0 !p-0 !bg-transparent overflow-auto text-sm leading-relaxed scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent shiki-container',
+                  styles.content,
+                  'shiki-container',
                   showLineNumbers && 'show-line-numbers',
                   className,
                 )}
-                style={{ '--start-line': startLine } as React.CSSProperties}
+                style={{ '--_start-line': startLine } as React.CSSProperties}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             )
           : (
               <pre
                 ref={codeRef as React.RefObject<HTMLPreElement>}
-                className={cn(
-                  '!m-0 !p-4 !bg-transparent overflow-auto text-sm leading-relaxed scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent',
-                  className,
-                )}
+                className={cn(styles.plain, className)}
               >
                 {children || code}
               </pre>

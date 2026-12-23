@@ -7,7 +7,7 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/700.css";
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import "./typography.css";
 
 @theme {
   /*
@@ -160,6 +160,44 @@
     --font-leading-relaxed: 1.625; /* Line height relaxed */
     --font-leading-loose: 2; /* Line height loose */
 
+    /* Article typography, gray scale of the former Tailwind typography plugin */
+    --color-prose-headings: oklch(21% 0.034 264.665);
+    --color-prose-lead: oklch(44.6% 0.03 256.802);
+    --color-prose-bold: oklch(21% 0.034 264.665);
+    --color-prose-counters: oklch(55.1% 0.027 264.364);
+    --color-prose-bullets: oklch(87.2% 0.01 258.338);
+    --color-prose-hr: oklch(92.8% 0.006 264.531);
+    --color-prose-quotes: oklch(21% 0.034 264.665);
+    --color-prose-quote-borders: oklch(92.8% 0.006 264.531);
+    --color-prose-captions: oklch(55.1% 0.027 264.364);
+    --color-prose-kbd: oklch(21% 0.034 264.665);
+    --color-prose-kbd-shadow: oklab(21% -0.00316127 -0.0338527 / 0.1);
+    --color-prose-pre-code: oklch(92.8% 0.006 264.531);
+    --color-prose-pre-bg: oklch(27.8% 0.033 256.848);
+    --color-prose-th-borders: oklch(87.2% 0.01 258.338);
+    --color-prose-td-borders: oklch(92.8% 0.006 264.531);
+    --color-prose-image-shadow: rgba(0, 0, 0, 0.1);
+
+    /* Syntax highlighting annotations, the same in both themes because code blocks are always dark */
+    --color-code-line-number: #6e7681;
+    --color-code-line-highlight: rgba(200, 200, 255, 0.1);
+    --color-code-diff-add-bg: rgba(46, 160, 67, 0.15);
+    --color-code-diff-add-text: #3fb950;
+    --color-code-diff-remove-bg: rgba(248, 81, 73, 0.15);
+    --color-code-diff-remove-text: #f85149;
+
+    /* Code block chrome */
+    --color-code-bg: oklch(21% 0.034 264.665);
+    --color-code-header-bg: oklch(27.8% 0.033 256.848);
+    --color-code-border: oklch(37.3% 0.034 259.733);
+    --color-code-muted: oklch(70.7% 0.022 261.325);
+    --color-code-title: oklch(87.2% 0.01 258.338);
+    --color-code-lang: oklch(55.1% 0.027 264.364);
+    --color-code-lang-dim: oklch(44.6% 0.03 256.802);
+    --color-code-hover-text: #fff;
+    --color-code-success: oklch(79.2% 0.209 151.711);
+    --color-code-shadow: rgba(0, 0, 0, 0.1);
+
     /* Line measure cap for long-form reading (~70 characters) */
     --font-measure-prose: 70ch; /* Reading line measure cap */
   }
@@ -183,6 +221,23 @@
     --color-ui-border-faint: oklch(37.3% 0.034 259.733); /* gray-700 */
     --color-ui-surface-hover: oklch(27.8% 0.033 256.848); /* gray-800 */
     --color-ui-surface-raised: oklch(27.8% 0.033 256.848); /* gray-800 */
+
+    /* Article typography */
+    --color-prose-headings: #fff;
+    --color-prose-lead: oklch(70.7% 0.022 261.325);
+    --color-prose-bold: #fff;
+    --color-prose-counters: oklch(70.7% 0.022 261.325);
+    --color-prose-bullets: oklch(44.6% 0.03 256.802);
+    --color-prose-hr: oklch(37.3% 0.034 259.733);
+    --color-prose-quotes: oklch(96.7% 0.003 264.542);
+    --color-prose-quote-borders: oklch(37.3% 0.034 259.733);
+    --color-prose-captions: oklch(70.7% 0.022 261.325);
+    --color-prose-kbd: #fff;
+    --color-prose-kbd-shadow: rgba(255, 255, 255, 0.1);
+    --color-prose-pre-code: oklch(87.2% 0.01 258.338);
+    --color-prose-pre-bg: rgba(0, 0, 0, 0.5);
+    --color-prose-th-borders: oklch(44.6% 0.03 256.802);
+    --color-prose-td-borders: oklch(37.3% 0.034 259.733);
 
     /*
       Dark -bg tokens replicate the current bg-<color>-900/20 (20%-opacity
@@ -240,110 +295,3 @@
     background-color: var(--color-ui-text-muted);
   }
 }
-
-/*
-  Typography Customization
-  Native @layer typography with :where() selectors and fluid units.
-*/
-@layer typography {
-  .article-prose,
-  .prose {
-    @apply text-brand-text;
-    max-width: var(--font-measure-prose, 70ch);
-
-    :where(h1, h2, h3, h4, h5, h6) {
-      color: var(--color-brand-text);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-
-    :where(h1) {
-      font-size: var(--font-size-4xl, clamp(2.25rem, 1.95rem + 1.5vw, 3rem));
-      line-height: var(--font-leading-tight, 1.2);
-      margin-top: 0;
-      margin-bottom: 1.5rem;
-    }
-
-    :where(h2) {
-      font-size: var(--font-size-3xl, clamp(1.875rem, 1.65rem + 1.125vw, 2.25rem));
-      line-height: var(--font-leading-tight, 1.25);
-      margin-top: 2.5rem;
-      margin-bottom: 1rem;
-    }
-
-    :where(h3) {
-      font-size: var(--font-size-2xl, clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem));
-      line-height: var(--font-leading-snug, 1.3);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-    }
-
-    :where(h4) {
-      font-size: var(--font-size-xl, clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem));
-      line-height: var(--font-leading-snug, 1.35);
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    :where(h5) {
-      font-size: var(--font-size-lg, clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem));
-      line-height: var(--font-leading-normal, 1.4);
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    :where(h6) {
-      font-size: var(--font-size-base, clamp(1rem, 0.95rem + 0.25vw, 1.0625rem));
-      line-height: var(--font-leading-normal, 1.4);
-      margin-top: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    :where(p) {
-      font-size: var(--font-size-base, clamp(1rem, 0.95rem + 0.25vw, 1.0625rem));
-      line-height: var(--font-leading-relaxed, 1.625);
-      text-wrap: pretty;
-      max-width: var(--font-measure-prose, 70ch);
-      margin-top: 1.25em;
-      margin-bottom: 1.25em;
-    }
-
-    :where(a) {
-      color: var(--color-brand-primary);
-      text-decoration: none;
-      font-weight: 500;
-
-      &:hover {
-        color: var(--color-brand-secondary);
-        text-decoration: underline;
-      }
-    }
-
-    :where(code:not(pre code)) {
-      color: var(--color-brand-primary);
-      background-color: var(--color-brand-surface);
-      padding: 0.125rem 0.375rem;
-      border-radius: 0.25rem;
-      font-weight: 600;
-    }
-
-    :where(ul > li, ol > li) {
-      margin-top: 0;
-      margin-bottom: 0;
-    }
-
-    :where([data-footnotes]) {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--color-ui-border);
-      color: var(--color-ui-text-muted);
-    }
-  }
-
-  .dark :where(.article-prose, .prose) :where(code:not(pre code)) {
-    color: var(--color-brand-accent);
-    background-color: var(--color-brand-surface);
-  }
-}
-

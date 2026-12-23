@@ -22,7 +22,7 @@ const tableStyles = tv({
     base: 'w-full caption-bottom text-sm',
     body: '[&_tr:last-child]:border-0',
     cell: 'p-4 align-middle [&:has([role=checkbox])]:pr-0 text-brand-text',
-    head: 'h-12 px-4 text-left align-middle font-medium text-ui-text-muted [&:has([role=checkbox])]:pr-0',
+    head: 'h-12 px-4 text-left align-middle font-bold tracking-tight text-ui-text-muted [&:has([role=checkbox])]:pr-0',
     header: '[&_tr]:border-b',
     row: 'border-b border-ui-border transition-colors hover:bg-ui-surface-hover/50 data-[state=selected]:bg-ui-surface-hover',
     wrapper: 'rounded-md border border-ui-border overflow-hidden',
