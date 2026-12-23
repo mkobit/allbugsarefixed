@@ -5,7 +5,7 @@ export interface PostImageLightboxProps {
   readonly containerSelector?: string
 }
 
-const DEFAULT_CONTAINER_SELECTOR = '.prose'
+const DEFAULT_CONTAINER_SELECTOR = '.article-prose'
 const IMAGE_SELECTOR = 'img[data-image-component="true"]'
 const GALLERY_SELECTOR = '[data-gallery]'
 const TRIGGER_ATTR = 'data-lightbox-trigger'
