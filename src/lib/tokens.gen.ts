@@ -20,12 +20,22 @@ export type ColorToken =
   | '--color-callout-warning-bg'
   | '--color-callout-warning-border'
   | '--color-callout-warning-text'
+  | '--color-code-bg'
+  | '--color-code-border'
   | '--color-code-diff-add-bg'
   | '--color-code-diff-add-text'
   | '--color-code-diff-remove-bg'
   | '--color-code-diff-remove-text'
+  | '--color-code-header-bg'
+  | '--color-code-hover-text'
+  | '--color-code-lang'
+  | '--color-code-lang-dim'
   | '--color-code-line-highlight'
   | '--color-code-line-number'
+  | '--color-code-muted'
+  | '--color-code-shadow'
+  | '--color-code-success'
+  | '--color-code-title'
   | '--color-prose-bold'
   | '--color-prose-bullets'
   | '--color-prose-captions'
@@ -117,13 +127,24 @@ export const tokenNames = {
   colorCalloutWarningBorder: '--color-callout-warning-border',
   /** yellow-800 */
   colorCalloutWarningText: '--color-callout-warning-text',
+  colorCodeBg: '--color-code-bg',
+  colorCodeBorder: '--color-code-border',
   colorCodeDiffAddBg: '--color-code-diff-add-bg',
   colorCodeDiffAddText: '--color-code-diff-add-text',
   colorCodeDiffRemoveBg: '--color-code-diff-remove-bg',
-  /** Line measure cap for long-form reading (~70 characters) */
+  /** Code block chrome */
   colorCodeDiffRemoveText: '--color-code-diff-remove-text',
+  colorCodeHeaderBg: '--color-code-header-bg',
+  colorCodeHoverText: '--color-code-hover-text',
+  colorCodeLang: '--color-code-lang',
+  colorCodeLangDim: '--color-code-lang-dim',
   colorCodeLineHighlight: '--color-code-line-highlight',
   colorCodeLineNumber: '--color-code-line-number',
+  colorCodeMuted: '--color-code-muted',
+  /** Line measure cap for long-form reading (~70 characters) */
+  colorCodeShadow: '--color-code-shadow',
+  colorCodeSuccess: '--color-code-success',
+  colorCodeTitle: '--color-code-title',
   colorProseBold: '--color-prose-bold',
   colorProseBullets: '--color-prose-bullets',
   colorProseCaptions: '--color-prose-captions',
@@ -217,12 +238,22 @@ export const tokenVars = {
   colorCalloutWarningBg: 'var(--color-callout-warning-bg)',
   colorCalloutWarningBorder: 'var(--color-callout-warning-border)',
   colorCalloutWarningText: 'var(--color-callout-warning-text)',
+  colorCodeBg: 'var(--color-code-bg)',
+  colorCodeBorder: 'var(--color-code-border)',
   colorCodeDiffAddBg: 'var(--color-code-diff-add-bg)',
   colorCodeDiffAddText: 'var(--color-code-diff-add-text)',
   colorCodeDiffRemoveBg: 'var(--color-code-diff-remove-bg)',
   colorCodeDiffRemoveText: 'var(--color-code-diff-remove-text)',
+  colorCodeHeaderBg: 'var(--color-code-header-bg)',
+  colorCodeHoverText: 'var(--color-code-hover-text)',
+  colorCodeLang: 'var(--color-code-lang)',
+  colorCodeLangDim: 'var(--color-code-lang-dim)',
   colorCodeLineHighlight: 'var(--color-code-line-highlight)',
   colorCodeLineNumber: 'var(--color-code-line-number)',
+  colorCodeMuted: 'var(--color-code-muted)',
+  colorCodeShadow: 'var(--color-code-shadow)',
+  colorCodeSuccess: 'var(--color-code-success)',
+  colorCodeTitle: 'var(--color-code-title)',
   colorProseBold: 'var(--color-prose-bold)',
   colorProseBullets: 'var(--color-prose-bullets)',
   colorProseCaptions: 'var(--color-prose-captions)',
@@ -384,6 +415,16 @@ export const tokens = {
       name: '--color-callout-warning-text',
       var: 'var(--color-callout-warning-text)',
     },
+    codeBg: {
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-code-bg',
+      var: 'var(--color-code-bg)',
+    },
+    codeBorder: {
+      light: 'oklch(37.3% 0.034 259.733)',
+      name: '--color-code-border',
+      var: 'var(--color-code-border)',
+    },
     codeDiffAddBg: {
       light: 'rgba(46, 160, 67, 0.15)',
       name: '--color-code-diff-add-bg',
@@ -404,6 +445,26 @@ export const tokens = {
       name: '--color-code-diff-remove-text',
       var: 'var(--color-code-diff-remove-text)',
     },
+    codeHeaderBg: {
+      light: 'oklch(27.8% 0.033 256.848)',
+      name: '--color-code-header-bg',
+      var: 'var(--color-code-header-bg)',
+    },
+    codeHoverText: {
+      light: '#fff',
+      name: '--color-code-hover-text',
+      var: 'var(--color-code-hover-text)',
+    },
+    codeLang: {
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-code-lang',
+      var: 'var(--color-code-lang)',
+    },
+    codeLangDim: {
+      light: 'oklch(44.6% 0.03 256.802)',
+      name: '--color-code-lang-dim',
+      var: 'var(--color-code-lang-dim)',
+    },
     codeLineHighlight: {
       light: 'rgba(200, 200, 255, 0.1)',
       name: '--color-code-line-highlight',
@@ -413,6 +474,26 @@ export const tokens = {
       light: '#6e7681',
       name: '--color-code-line-number',
       var: 'var(--color-code-line-number)',
+    },
+    codeMuted: {
+      light: 'oklch(70.7% 0.022 261.325)',
+      name: '--color-code-muted',
+      var: 'var(--color-code-muted)',
+    },
+    codeShadow: {
+      light: 'rgba(0, 0, 0, 0.1)',
+      name: '--color-code-shadow',
+      var: 'var(--color-code-shadow)',
+    },
+    codeSuccess: {
+      light: 'oklch(79.2% 0.209 151.711)',
+      name: '--color-code-success',
+      var: 'var(--color-code-success)',
+    },
+    codeTitle: {
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-code-title',
+      var: 'var(--color-code-title)',
     },
     proseBold: {
       dark: '#fff',

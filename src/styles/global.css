@@ -187,6 +187,18 @@
     --color-code-diff-remove-bg: rgba(248, 81, 73, 0.15);
     --color-code-diff-remove-text: #f85149;
 
+    /* Code block chrome */
+    --color-code-bg: oklch(21% 0.034 264.665);
+    --color-code-header-bg: oklch(27.8% 0.033 256.848);
+    --color-code-border: oklch(37.3% 0.034 259.733);
+    --color-code-muted: oklch(70.7% 0.022 261.325);
+    --color-code-title: oklch(87.2% 0.01 258.338);
+    --color-code-lang: oklch(55.1% 0.027 264.364);
+    --color-code-lang-dim: oklch(44.6% 0.03 256.802);
+    --color-code-hover-text: #fff;
+    --color-code-success: oklch(79.2% 0.209 151.711);
+    --color-code-shadow: rgba(0, 0, 0, 0.1);
+
     /* Line measure cap for long-form reading (~70 characters) */
     --font-measure-prose: 70ch; /* Reading line measure cap */
   }
