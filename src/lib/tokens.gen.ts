@@ -55,6 +55,9 @@ export type ColorToken =
   | '--color-ui-border'
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
+  | '--color-ui-focus-ring'
+  | '--color-ui-on-accent'
+  | '--color-ui-ring-offset'
   | '--color-ui-surface-hover'
   | '--color-ui-surface-raised'
   | '--color-ui-text-dim'
@@ -171,6 +174,12 @@ export const tokenNames = {
   colorUiBorderFaint: '--color-ui-border-faint',
   /** gray-300 */
   colorUiBorderStrong: '--color-ui-border-strong',
+  /** gray-500 */
+  colorUiFocusRing: '--color-ui-focus-ring',
+  /** white */
+  colorUiOnAccent: '--color-ui-on-accent',
+  /** white */
+  colorUiRingOffset: '--color-ui-ring-offset',
   /** gray-100 */
   colorUiSurfaceHover: '--color-ui-surface-hover',
   /** white */
@@ -273,6 +282,9 @@ export const tokenVars = {
   colorUiBorder: 'var(--color-ui-border)',
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
+  colorUiFocusRing: 'var(--color-ui-focus-ring)',
+  colorUiOnAccent: 'var(--color-ui-on-accent)',
+  colorUiRingOffset: 'var(--color-ui-ring-offset)',
   colorUiSurfaceHover: 'var(--color-ui-surface-hover)',
   colorUiSurfaceRaised: 'var(--color-ui-surface-raised)',
   colorUiTextDim: 'var(--color-ui-text-dim)',
@@ -607,6 +619,21 @@ export const tokens = {
       light: 'oklch(87.2% 0.01 258.338)',
       name: '--color-ui-border-strong',
       var: 'var(--color-ui-border-strong)',
+    },
+    uiFocusRing: {
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-ui-focus-ring',
+      var: 'var(--color-ui-focus-ring)',
+    },
+    uiOnAccent: {
+      light: '#fff',
+      name: '--color-ui-on-accent',
+      var: 'var(--color-ui-on-accent)',
+    },
+    uiRingOffset: {
+      light: '#fff',
+      name: '--color-ui-ring-offset',
+      var: 'var(--color-ui-ring-offset)',
     },
     uiSurfaceHover: {
       dark: 'oklch(27.8% 0.033 256.848)',

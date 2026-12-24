@@ -1,43 +1,26 @@
 import React from 'react'
 import { Button as HeadlessButton } from '@headlessui/react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './button.module.css'
 
-const buttonStyles = tv({
-  base: [
-    'inline-flex items-center justify-center gap-2 rounded-lg py-2 px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer',
-  ],
-  defaultVariants: {
-    fullWidth: false,
-    size: 'md',
-    variant: 'primary',
-  },
-  variants: {
-    fullWidth: {
-      true: 'w-full',
-    },
-    size: {
-      icon: 'h-9 w-9 p-0',
-      lg: 'py-2.5 px-4 text-base',
-      md: 'py-2 px-3 text-sm',
-      sm: 'py-1 px-2 text-xs',
-    },
-    variant: {
-      ghost:
-        'bg-transparent hover:bg-ui-surface-hover text-brand-text focus:ring-gray-500',
-      link: 'text-brand-primary hover:underline underline-offset-4 bg-transparent p-0 height-auto',
-      outline:
-        'border border-ui-border-strong bg-transparent hover:bg-ui-surface-hover text-brand-text focus:ring-gray-500',
-      primary: 'bg-brand-primary text-white hover:bg-brand-primary/90 focus:ring-brand-primary',
-      secondary: 'bg-brand-secondary text-white hover:bg-brand-secondary/90 focus:ring-brand-secondary',
-    },
-  },
-})
+export type ButtonVariant = 'ghost' | 'link' | 'outline' | 'primary' | 'secondary'
+export type ButtonSize = 'icon' | 'lg' | 'md' | 'sm'
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonStyles> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   readonly asChild?: boolean
+  readonly fullWidth?: boolean
+  readonly size?: ButtonSize
+  readonly variant?: ButtonVariant
 }
 
-export function Button({ className, fullWidth, size, variant, ...props }: Readonly<ButtonProps>) {
-  return <HeadlessButton className={cn(buttonStyles({ fullWidth, size, variant }), className)} {...props} />
+export function Button({ className, fullWidth = false, size = 'md', variant = 'primary', ...props }: Readonly<ButtonProps>) {
+  return (
+    <HeadlessButton
+      className={cn(styles.button, className)}
+      data-full-width={fullWidth}
+      data-size={size}
+      data-variant={variant}
+      {...props}
+    />
+  )
 }

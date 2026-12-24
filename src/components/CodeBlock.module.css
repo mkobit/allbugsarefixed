@@ -20,7 +20,7 @@
   }
 
   /* Match the compact article variant that callout bodies use. */
-  :where([data-size='sm']) .root {
+  :global(:where(.article-prose[data-size='sm'])) .root {
     --_pre-margin: 1.666667em;
     --_pre-padding: 0.666667em 1em;
     --_pre-radius: 0.25rem;

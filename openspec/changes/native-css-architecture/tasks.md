@@ -25,7 +25,7 @@
 
 ## 3. UI primitive migration
 
-- [ ] 3.1 Migrate `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, and `src/components/ui/link.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-variant`, `data-size`, and `data-full-width` attributes, private custom properties (`--_*`), and `:hover:not(:disabled)`.
+- [x] 3.1 Migrate `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, and `src/components/ui/link.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-variant`, `data-size`, and `data-full-width` attributes, private custom properties (`--_*`), and `:hover:not(:disabled)`.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/badge.tsx src/components/ui/button.tsx src/components/ui/link.tsx` returns no matches.
 - [ ] 3.2 Migrate `src/components/ui/callout.tsx` and `src/components/ui/heading.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` using `data-variant` and `data-level`, `@scope` for callout body content, and parent `:has(:hover)` for heading anchor links.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/callout.tsx src/components/ui/heading.tsx` returns no matches.

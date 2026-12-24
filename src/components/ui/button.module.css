@@ -1,0 +1,113 @@
+@layer components {
+  .button {
+    --_bg: transparent;
+    --_bg-hover: var(--_bg);
+    --_fg: inherit;
+    --_border-width: 0;
+    --_border: currentcolor;
+    --_px: 0.75rem;
+    --_py: 0.5rem;
+    --_font-size: 0.875rem;
+    --_line-height: calc(1.25 / 0.875);
+    --_ring: currentcolor;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: var(--_py) var(--_px);
+    border: var(--_border-width) solid var(--_border);
+    border-radius: 0.5rem;
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--_font-size);
+    line-height: var(--_line-height);
+    font-weight: 600;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus {
+      outline-style: none;
+      box-shadow:
+        0 0 0 2px var(--color-ui-ring-offset),
+        0 0 0 4px var(--_ring);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:where([data-full-width='true']) {
+      inline-size: 100%;
+    }
+
+    /* Sizes come before variants, because the link variant removes the padding of each size. */
+    &:where([data-size='sm']) {
+      --_px: 0.5rem;
+      --_py: 0.25rem;
+      --_font-size: 0.75rem;
+      --_line-height: calc(1 / 0.75);
+    }
+
+    &:where([data-size='lg']) {
+      --_px: 1rem;
+      --_py: 0.625rem;
+      --_font-size: 1rem;
+      --_line-height: 1.5;
+    }
+
+    &:where([data-size='icon']) {
+      --_px: 0;
+      --_py: 0;
+
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
+
+    &:where([data-variant='primary']) {
+      --_bg: var(--color-brand-primary);
+      --_bg-hover: color-mix(in oklab, var(--color-brand-primary) 90%, transparent);
+      --_fg: var(--color-ui-on-accent);
+      --_ring: var(--color-brand-primary);
+    }
+
+    &:where([data-variant='secondary']) {
+      --_bg: var(--color-brand-secondary);
+      --_bg-hover: color-mix(in oklab, var(--color-brand-secondary) 90%, transparent);
+      --_fg: var(--color-ui-on-accent);
+      --_ring: var(--color-brand-secondary);
+    }
+
+    &:where([data-variant='outline'], [data-variant='ghost']) {
+      --_bg-hover: var(--color-ui-surface-hover);
+      --_fg: var(--color-brand-text);
+      --_ring: var(--color-ui-focus-ring);
+    }
+
+    &:where([data-variant='outline']) {
+      --_border-width: 1px;
+      --_border: var(--color-ui-border-strong);
+    }
+
+    &:where([data-variant='link']) {
+      --_px: 0;
+      --_py: 0;
+      --_fg: var(--color-brand-primary);
+
+      text-underline-offset: 4px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background-color: var(--_bg-hover);
+      }
+
+      &:where([data-variant='link']):hover:not(:disabled) {
+        text-decoration-line: underline;
+      }
+    }
+  }
+}

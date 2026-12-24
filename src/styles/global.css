@@ -125,6 +125,11 @@
     --color-ui-surface-hover: oklch(96.7% 0.003 264.542); /* gray-100 */
     --color-ui-surface-raised: #fff; /* white */
 
+    /* Control tokens, the same in both themes */
+    --color-ui-on-accent: #fff; /* white */
+    --color-ui-ring-offset: #fff; /* white */
+    --color-ui-focus-ring: oklch(55.1% 0.027 264.364); /* gray-500 */
+
     --color-callout-error-bg: oklch(97.1% 0.013 17.38); /* red-50 */
     --color-callout-error-border: oklch(88.5% 0.062 18.334); /* red-200 */
     --color-callout-error-text: oklch(44.4% 0.177 26.899); /* red-800 */

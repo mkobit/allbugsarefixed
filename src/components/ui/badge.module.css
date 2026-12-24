@@ -1,0 +1,36 @@
+@layer components {
+  .badge {
+    --_bg: transparent;
+    --_fg: inherit;
+    /* A custom property keeps the minifier from rounding the ratio. */
+    --_line-height: calc(1 / 0.75);
+
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-size: 0.75rem;
+    line-height: var(--_line-height);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+
+    &:where([data-variant='default']) {
+      --_fg: var(--color-brand-primary);
+    }
+
+    &:where([data-variant='outline'], [data-variant='solid']) {
+      padding: 0.125rem 0.5rem;
+      border-radius: calc(infinity * 1px);
+    }
+
+    &:where([data-variant='outline']) {
+      border: 1px solid currentcolor;
+    }
+
+    &:where([data-variant='solid']) {
+      --_bg: var(--color-brand-primary);
+      --_fg: var(--color-ui-on-accent);
+    }
+  }
+}

@@ -1,29 +1,18 @@
 import React from 'react'
 import { DataInteractive } from '@headlessui/react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './link.module.css'
 
-const linkStyles = tv({
-  base: 'font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-md',
-  defaultVariants: {
-    variant: 'default',
-  },
-  variants: {
-    variant: {
-      default: 'text-ui-text-muted hover:text-brand-primary',
-      nav: 'text-sm font-medium hover:text-brand-primary transition-colors',
-      primary: 'text-brand-primary hover:text-brand-secondary',
-      unstyled: '',
-    },
-  },
-})
+export type LinkVariant = 'default' | 'nav' | 'primary' | 'unstyled'
 
-export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>, VariantProps<typeof linkStyles> {}
+export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  readonly variant?: LinkVariant
+}
 
-export function Link({ className, variant, ...props }: Readonly<LinkProps>) {
+export function Link({ className, variant = 'default', ...props }: Readonly<LinkProps>) {
   return (
     <DataInteractive>
-      <a className={cn(linkStyles({ variant }), className)} {...props} />
+      <a className={cn(styles.link, className)} data-variant={variant} {...props} />
     </DataInteractive>
   )
 }
