@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { TopicIndex } from '../../components/ui/Topics'
+import { getTopics } from '../../lib/topic-posts'
+
+const topics = await getTopics()
+---
+
+<Layout title="Topics">
+  <TopicIndex topics={topics} />
+</Layout>

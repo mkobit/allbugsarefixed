@@ -3,6 +3,7 @@ export const SITE_DESCRIPTION = 'A personal journal of debugging, development, a
 
 export const NAV_LINKS = [
   { href: '/blog/', text: 'Blog' },
+  { href: '/topics/', text: 'Topics' },
   { href: '/about/', text: 'About' },
 ]
 
@@ -10,6 +11,7 @@ export const FOOTER_LINKS = {
   general: [
     { href: '/', text: 'Home' },
     { href: '/blog/', text: 'Blog' },
+    { href: '/topics/', text: 'Topics' },
     { href: '/about/', text: 'About' },
   ],
 }
