@@ -6,6 +6,8 @@ import { Badge } from './badge'
 import { Button } from './button'
 import { Callout } from './callout'
 import { Heading } from './heading'
+import { Text } from './text'
+import { Time } from './time'
 import { Link } from './link'
 
 const render = (node: React.ReactElement) =>
@@ -39,5 +41,16 @@ describe('UI primitive variant attributes', () => {
     expect(heading.tagName).toBe('H3')
     expect(heading.dataset.level).toBe('3')
     expect(heading.querySelector('a')?.getAttribute('href')).toBe('#s')
+  })
+
+  it('exposes the text size and variant', () => {
+    expect({ ...render(<Text>a</Text>).dataset }).toMatchObject({ size: 'base', variant: 'default' })
+    expect({ ...render(<Text size="xs" variant="mono">a</Text>).dataset }).toMatchObject({ size: 'xs', variant: 'mono' })
+  })
+
+  it('renders a machine-readable date with its variant', () => {
+    const time = render(<Time date="2024-01-02" variant="muted" />)
+    expect(time.getAttribute('datetime')).toBe('2024-01-02')
+    expect(time.dataset.variant).toBe('muted')
   })
 })

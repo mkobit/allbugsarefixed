@@ -1,33 +1,23 @@
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
 import { formatDateToHumanString } from '../../lib/date'
+import styles from './time.module.css'
 
-const timeStyles = tv({
-  base: 'font-mono text-sm text-ui-text-muted',
-  defaultVariants: {
-    variant: 'default',
-  },
-  variants: {
-    variant: {
-      default: '',
-      muted: 'text-ui-text-muted',
-    },
-  },
-})
+export type TimeVariant = 'default' | 'muted'
 
-export interface TimeProps extends React.TimeHTMLAttributes<HTMLTimeElement>, VariantProps<typeof timeStyles> {
+export interface TimeProps extends React.TimeHTMLAttributes<HTMLTimeElement> {
   readonly date: Temporal.PlainDateLike | string
   readonly format?: boolean
+  readonly variant?: TimeVariant
 }
 
-export function Time({ className, variant, date, format = true, children, ...props }: Readonly<TimeProps>) {
+export function Time({ className, variant = 'default', date, format = true, children, ...props }: Readonly<TimeProps>) {
   const plainDate = date instanceof Temporal.PlainDate ? date : Temporal.PlainDate.from(date)
   const dateTimeString = plainDate.toString()
   const content = children || (format ? formatDateToHumanString(plainDate) : dateTimeString)
 
   return (
-    <time dateTime={dateTimeString} className={cn(timeStyles({ variant }), className)} {...props}>
+    <time dateTime={dateTimeString} className={cn(styles.time, className)} data-variant={variant} {...props}>
       {content}
     </time>
   )

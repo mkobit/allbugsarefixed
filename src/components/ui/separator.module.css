@@ -1,0 +1,6 @@
+@layer components {
+  .slash {
+    color: var(--color-ui-text-dim);
+    font-family: var(--font-mono);
+  }
+}
