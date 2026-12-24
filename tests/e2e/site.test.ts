@@ -257,3 +257,29 @@ test('Scroll progress appears and returns the reader to the top @local-only', as
   await view.click(button, { timeout: 4_000 })
   await waitFor(() => view.evaluate<boolean>('window.scrollY <= 1'), 'the page to scroll to the top')
 }, 15_000)
+
+test('The table of contents is a disclosure on narrow screens and a sidebar on wide screens @live-safe', async () => {
+  for (const [width, presentation] of [[390, 'details'], [1280, 'div']] as const) {
+    using view = new WebView({ backend: 'chrome', height: 720, width })
+    await view.navigate(siteUrl('/blog/2024-05-20_tech-demo/').href)
+    const toc = 'nav[aria-label="On this page"]'
+    const visible = () => view.evaluate<string[]>(`[...document.querySelectorAll('${toc} > *')]
+      .filter(element => element.checkVisibility()).map(element => element.localName)`)
+    expect(await visible()).toEqual([presentation])
+
+    await waitFor(
+      () => view.evaluate<boolean>(`document.querySelector('${toc}')?.closest('astro-island')?.hasAttribute('ssr') === false`),
+      'the table of contents to hydrate',
+    )
+    if (presentation === 'details') await view.click(`${toc} summary`)
+    // `click` does not scroll, and the last link of an open list is below the fold.
+    const link = `${toc} ${presentation} a[href="#summary"]`
+    await view.evaluate(`document.querySelector('${link}').scrollIntoView({ behavior: 'instant', block: 'center' })`)
+    await view.click(link)
+    await waitFor(() => view.evaluate<boolean>(
+      `document.querySelector('${link}').getAttribute('aria-current') === 'location'`,
+    ), 'the summary link to be current')
+    // The disclosure closes after a selection, so that it does not push the target out of view.
+    expect(await view.evaluate(`document.querySelector('${toc} details').open`)).toBe(false)
+  }
+}, 30_000)
