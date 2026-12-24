@@ -5,7 +5,9 @@ import { JSDOM } from 'jsdom'
 import { Badge } from './badge'
 import { Button } from './button'
 import { Callout } from './callout'
+import { Container } from './container'
 import { Heading } from './heading'
+import { HStack, Stack } from './stack'
 import { Text } from './text'
 import { Time } from './time'
 import { Link } from './link'
@@ -52,5 +54,16 @@ describe('UI primitive variant attributes', () => {
     const time = render(<Time date="2024-01-02" variant="muted" />)
     expect(time.getAttribute('datetime')).toBe('2024-01-02')
     expect(time.dataset.variant).toBe('muted')
+  })
+
+  it('exposes the container size', () => {
+    expect(render(<Container />).dataset.size).toBe('default')
+    expect(render(<Container size="sm" />).dataset.size).toBe('sm')
+  })
+
+  it('exposes the stack layout, with row defaults for HStack', () => {
+    expect({ ...render(<Stack />).dataset }).toMatchObject({ align: 'start', direction: 'column', gap: 'md', justify: 'start' })
+    expect({ ...render(<HStack gap="lg" justify="center" />).dataset })
+      .toMatchObject({ align: 'center', direction: 'row', gap: 'lg', justify: 'center' })
   })
 })

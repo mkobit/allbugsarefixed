@@ -1,24 +1,13 @@
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './container.module.css'
 
-const containerStyles = tv({
-  base: 'mx-auto px-4 md:px-6 w-full',
-  defaultVariants: {
-    size: 'default',
-  },
-  variants: {
-    size: {
-      default: 'max-w-5xl',
-      full: 'max-w-full',
-      lg: 'max-w-7xl',
-      sm: 'max-w-3xl',
-    },
-  },
-})
+export type ContainerSize = 'default' | 'full' | 'lg' | 'sm'
 
-export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerStyles> {}
+export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
+  readonly size?: ContainerSize
+}
 
-export function Container({ className, size, ...props }: Readonly<ContainerProps>) {
-  return <div className={cn(containerStyles({ size }), className)} {...props} />
+export function Container({ className, size = 'default', ...props }: Readonly<ContainerProps>) {
+  return <div className={cn(styles.container, className)} data-size={size} {...props} />
 }
