@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import rehypeSlug from 'rehype-slug'
 import remarkReadingTime from 'remark-reading-time'
+import { componentPreview } from './src/preview/integration.ts'
 import { remarkStripScratch } from './src/lib/remark/remark-strip-scratch.ts'
 import { remarkCodeToComponent } from './src/lib/remark/remark-code-component.mjs'
 import { remarkCallout } from './src/lib/remark/remark-callout.ts'
@@ -40,6 +41,7 @@ export default defineConfig({
       extendMarkdownConfig: true,
     }),
     react(),
+    componentPreview(),
   ],
   markdown: {
     syntaxHighlight: false,
@@ -73,7 +75,7 @@ export default defineConfig({
       cssMinify: 'lightningcss',
     },
     optimizeDeps: {
-      include: ['leaflet'],
+      include: ['leaflet', 'react-dom/client'],
     },
   },
 })

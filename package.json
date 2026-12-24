@@ -10,6 +10,7 @@
     "start": "astro dev --host",
     "build": "astro build",
     "preview": "astro preview --host",
+    "preview:capture": "bun scripts/capture-screenshots.ts",
     "lint": "eslint . --ext .js,.ts,.tsx,.astro,.mdx --cache",
     "lint:fix": "eslint . --ext .js,.ts,.tsx,.astro,.mdx --cache --fix",
     "typecheck": "astro check && tsc --noEmit",

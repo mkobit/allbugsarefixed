@@ -1,0 +1,76 @@
+---
+// Keep first: declares the cascade layer order before any component stylesheet.
+import '../styles/global.css'
+import ThemeInit from '../components/ThemeInit.astro'
+import { ASTRO_FIXTURES } from './astro-fixtures'
+import { REACT_FIXTURES } from './fixtures'
+import { PreviewIsland } from './PreviewIsland'
+
+export function getStaticPaths() {
+  const ids = [
+    ...Object.entries(REACT_FIXTURES).flatMap(([component, variants]) =>
+      Object.keys(variants).map(variant => `${component}/${variant}`)),
+    ...Object.entries(ASTRO_FIXTURES).flatMap(([component, fixture]) =>
+      Object.keys(fixture.variants).map(variant => `${component}/${variant}`)),
+  ]
+  return [
+    { params: { slug: undefined }, props: { ids } },
+    ...ids.map(slug => ({ params: { slug }, props: { ids } })),
+  ]
+}
+
+interface Props {
+  ids: string[]
+}
+
+const { ids } = Astro.props
+const { slug } = Astro.params
+const [component = '', variant = ''] = slug?.split('/') ?? []
+const astroFixture = Object.entries(ASTRO_FIXTURES).find(([id]) => id === component)?.[1]
+const AstroComponent = astroFixture?.component
+const astroProps = Object.entries(astroFixture?.variants ?? {}).find(([id]) => id === variant)?.[1]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>{slug ?? 'All components'} | Component preview</title>
+    <script is:inline>
+      // `?theme=light|dark` becomes the stored theme, so ThemeInit and theme hooks agree.
+      // The block keeps `requested` out of the global scope, which inline scripts share.
+      {
+        const requested = new URLSearchParams(window.location.search).get('theme')
+        if (requested === 'light' || requested === 'dark') localStorage.setItem('theme', requested)
+      }
+    </script>
+    <ThemeInit />
+  </head>
+  <body>
+    <main class="preview" data-abf-preview="root">
+      {slug === undefined && (
+        <ul>
+          {ids.map(id => (
+            <li>
+              <a data-abf-preview={id} href={`/preview/${id}/`}>{id}</a>
+              {' '}
+              (<a href={`/preview/${id}/?theme=light`}>light</a>, <a href={`/preview/${id}/?theme=dark`}>dark</a>)
+            </li>
+          ))}
+        </ul>
+      )}
+      {REACT_FIXTURES[component]?.[variant] && <PreviewIsland client:load component={component} variant={variant} />}
+      {AstroComponent && astroProps && <AstroComponent {...astroProps} />}
+    </main>
+  </body>
+</html>
+
+<style>
+  @layer components {
+    .preview {
+      padding: 1.5rem;
+    }
+  }
+</style>
