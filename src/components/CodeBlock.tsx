@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import { Copy, Check, FileCode } from 'lucide-react'
 import type { BundledLanguage } from 'shiki'
 import { cn } from '../lib/ui'
@@ -16,6 +16,7 @@ interface CodeBlockProps {
   readonly [key: string]: unknown
 }
 
+// Renders static HTML. CopyCode.astro handles the copy button, so a page that shows code blocks must include it.
 export default function CodeBlock(props: CodeBlockProps) {
   const { title, lang = 'plaintext', code, html, children, className, showLineNumbers, startLine = 1, copy, ...rest } = props
   const showCopy = copy !== 'false' && copy !== false
@@ -23,26 +24,6 @@ export default function CodeBlock(props: CodeBlockProps) {
   const dataAttrs = Object.fromEntries(
     Object.entries(rest).map(([key, value]) => [`data-${key}`, value]),
   )
-
-  const [copied, setCopied] = useState(false)
-  const codeRef = useRef<HTMLPreElement | HTMLDivElement>(null)
-
-  const handleCopy = async () => {
-    // If raw code is provided via prop (from remark plugin), use it.
-    // Otherwise try to get text from ref (fallback).
-    const textToCopy = code || (codeRef.current ? codeRef.current.innerText : '')
-
-    if (textToCopy) {
-      try {
-        await navigator.clipboard.writeText(textToCopy)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 2000)
-      }
-      catch (err) {
-        console.error('Failed to copy code:', err)
-      }
-    }
-  }
 
   const langLabel = lang === 'plaintext' ? 'Text' : lang
 
@@ -70,24 +51,24 @@ export default function CodeBlock(props: CodeBlockProps) {
           {showCopy && (
             <button
               type="button"
-              onClick={handleCopy}
               className={styles.copy}
-              data-copied={copied}
+              data-copied="false"
+              data-copy-code
               aria-label="Copy code"
               title="Copy to clipboard"
             >
-              {copied ? <Check className={styles.icon} /> : <Copy className={styles.icon} />}
+              <Copy className={styles.icon} data-icon="copy" />
+              <Check className={styles.icon} data-icon="copied" />
             </button>
           )}
         </div>
       </div>
 
       {/* Code Content */}
-      <div className={styles.body}>
+      <div className={styles.body} data-code-body>
         {html
           ? (
               <div
-                ref={codeRef as React.RefObject<HTMLDivElement>}
                 className={cn(
                   styles.content,
                   'shiki-container',
@@ -100,7 +81,6 @@ export default function CodeBlock(props: CodeBlockProps) {
             )
           : (
               <pre
-                ref={codeRef as React.RefObject<HTMLPreElement>}
                 className={cn(styles.plain, className)}
               >
                 {children || code}

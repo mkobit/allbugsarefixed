@@ -104,6 +104,11 @@
     &:where([data-copied='true']) {
       color: var(--color-code-success);
     }
+
+    &:where([data-copied='false']) [data-icon='copied'],
+    &:where([data-copied='true']) [data-icon='copy'] {
+      display: none;
+    }
   }
 
   .body {

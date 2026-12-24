@@ -10,6 +10,7 @@ import ScrollProgress from '../../components/ui/ScrollProgress.astro'
 import { PostImageLightbox } from '../../components/PostImageLightbox'
 import Mermaid from '../../components/Mermaid.astro'
 import Latex from '../../components/Latex.astro'
+import CopyCode from '../../components/CopyCode.astro'
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog')
@@ -93,6 +94,7 @@ const wordCount = readingTimeData?.words;
     <div class="spacer"></div>
   </article>
   <ScrollProgress />
+  <CopyCode />
 </Layout>
 
 <style>

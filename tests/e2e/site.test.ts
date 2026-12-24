@@ -152,6 +152,23 @@ test('The demo table sorts by name on click @live-safe', async () => {
   await waitFor(async () => await firstName() === 'John Doe', 'John Doe to sort first again')
 }, 15_000)
 
+test('The copy button copies the code of its block @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/blog/2024-05-20_tech-demo/').href)
+  // Record the text in place of the system clipboard, which a headless browser does not permit.
+  await view.evaluate(`(navigator.clipboard.writeText = async (text) => { window.copiedText = text }, true)`)
+
+  const button = 'button[aria-label="Copy code"]'
+  await view.evaluate(`document.querySelector(${JSON.stringify(button)}).scrollIntoView({ behavior: 'instant', block: 'center' })`)
+  await view.click(button)
+
+  await waitFor(
+    () => view.evaluate<boolean>(`window.copiedText?.trim() === '# Code blocks are supported inside callouts\\nbun install super-cool-package'`),
+    'the source of the first block in the clipboard',
+  )
+  expect(await view.evaluate(`document.querySelector(${JSON.stringify(button)}).dataset.copied`)).toBe('true')
+})
+
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/blog/').href)

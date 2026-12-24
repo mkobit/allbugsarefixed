@@ -1,0 +1,27 @@
+---
+// Behavior for the copy buttons of the static code blocks. It renders no markup.
+---
+
+<script>
+  const resetTimers = new WeakMap()
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-copy-code]') : null
+    const code = button?.closest('.not-prose')?.querySelector('[data-code-body] pre')
+    if (!(button instanceof HTMLElement) || !code) return
+
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '')
+    }
+    catch (error) {
+      console.error('Failed to copy code:', error)
+      return
+    }
+
+    button.dataset.copied = 'true'
+    window.clearTimeout(resetTimers.get(button))
+    resetTimers.set(button, window.setTimeout(() => {
+      button.dataset.copied = 'false'
+    }, 2000))
+  })
+</script>
