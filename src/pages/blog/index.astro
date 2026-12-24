@@ -44,8 +44,11 @@ const posts: CollectionEntry<'blog'>[] = (await getCollection('blog'))
       line-height: var(--_line-height);
     }
 
-    .posts > :global(:not(:last-child)) {
-      margin-block-end: 2rem;
+    /* The card islands use `display: contents`, so the gap must be on the container. */
+    .posts {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
   }
 </style>

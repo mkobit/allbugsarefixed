@@ -171,6 +171,8 @@ test('Scroll progress appears and returns the reader to the top @local-only', as
   await view.navigate(siteUrl('/').href)
 
   const firstPost = 'main a[href^="/blog/"]'
+  // `click` does not scroll, and the first post card can be below the fold.
+  await view.evaluate(`document.querySelector(${JSON.stringify(firstPost)}).scrollIntoView({ behavior: 'instant', block: 'center' })`)
   await view.click(firstPost)
   await waitFor(() => view.evaluate<boolean>(
     'location.pathname.startsWith("/blog/") && location.pathname.length > 6',

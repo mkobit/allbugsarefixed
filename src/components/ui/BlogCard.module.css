@@ -1,4 +1,4 @@
-@layer legacy-components {
+@layer components {
   .card {
     --_card-padding: 1.25rem;
     --_card-background: var(--color-brand-bg);

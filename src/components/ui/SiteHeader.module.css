@@ -1,4 +1,4 @@
-@layer legacy-components {
+@layer components {
   .siteHeader {
     --_header-height: 4rem;
 

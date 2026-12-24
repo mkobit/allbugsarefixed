@@ -1,4 +1,4 @@
-@layer legacy-components {
+@layer components {
   .home {
     container-name: home;
     container-type: inline-size;

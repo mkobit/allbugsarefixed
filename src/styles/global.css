@@ -1,9 +1,8 @@
 /*
   Cascade layer order for the whole site.
   This file must be the first stylesheet in the bundle, so Layout.astro imports it before any component.
-  `legacy-components` holds modules that sort below the reset.
 */
-@layer legacy-components, reset, base, theme, typography, components, utilities;
+@layer reset, base, theme, typography, components, utilities;
 
 @import "katex/dist/katex.min.css";
 @import "leaflet/dist/leaflet.css";
