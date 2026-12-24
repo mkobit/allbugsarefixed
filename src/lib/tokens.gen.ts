@@ -63,6 +63,53 @@ export type ColorToken =
   | '--color-lightbox-control'
   | '--color-lightbox-control-hover'
   | '--color-lightbox-scrim'
+  | '--color-palette-black'
+  | '--color-palette-blue-050'
+  | '--color-palette-blue-100'
+  | '--color-palette-blue-400'
+  | '--color-palette-blue-500'
+  | '--color-palette-blue-800'
+  | '--color-palette-blue-900'
+  | '--color-palette-gray-050'
+  | '--color-palette-gray-100'
+  | '--color-palette-gray-200'
+  | '--color-palette-gray-300'
+  | '--color-palette-gray-400'
+  | '--color-palette-gray-500'
+  | '--color-palette-gray-600'
+  | '--color-palette-gray-700'
+  | '--color-palette-gray-800'
+  | '--color-palette-gray-900'
+  | '--color-palette-green-050'
+  | '--color-palette-green-100'
+  | '--color-palette-green-500'
+  | '--color-palette-green-800'
+  | '--color-palette-green-900'
+  | '--color-palette-pink-500'
+  | '--color-palette-purple-050'
+  | '--color-palette-purple-100'
+  | '--color-palette-purple-800'
+  | '--color-palette-purple-900'
+  | '--color-palette-red-050'
+  | '--color-palette-red-100'
+  | '--color-palette-red-500'
+  | '--color-palette-red-800'
+  | '--color-palette-red-900'
+  | '--color-palette-sky-400'
+  | '--color-palette-slate-050'
+  | '--color-palette-slate-100'
+  | '--color-palette-slate-200'
+  | '--color-palette-slate-400'
+  | '--color-palette-slate-800'
+  | '--color-palette-slate-900'
+  | '--color-palette-violet-400'
+  | '--color-palette-violet-600'
+  | '--color-palette-white'
+  | '--color-palette-yellow-050'
+  | '--color-palette-yellow-100'
+  | '--color-palette-yellow-500'
+  | '--color-palette-yellow-800'
+  | '--color-palette-yellow-900'
   | '--color-prose-bold'
   | '--color-prose-bullets'
   | '--color-prose-captions'
@@ -82,6 +129,7 @@ export type ColorToken =
   | '--color-ui-border'
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
+  | '--color-ui-drop-shadow'
   | '--color-ui-focus-ring'
   | '--color-ui-icon-faint'
   | '--color-ui-on-accent'
@@ -231,6 +279,55 @@ export const tokenNames = {
       which keeps the rendering of the former Tailwind dark: utilities. */
   colorLightboxControlHover: '--color-lightbox-control-hover',
   colorLightboxScrim: '--color-lightbox-scrim',
+  colorPaletteBlack: '--color-palette-black',
+  colorPaletteBlue050: '--color-palette-blue-050',
+  colorPaletteBlue100: '--color-palette-blue-100',
+  colorPaletteBlue400: '--color-palette-blue-400',
+  colorPaletteBlue500: '--color-palette-blue-500',
+  colorPaletteBlue800: '--color-palette-blue-800',
+  colorPaletteBlue900: '--color-palette-blue-900',
+  colorPaletteGray050: '--color-palette-gray-050',
+  colorPaletteGray100: '--color-palette-gray-100',
+  colorPaletteGray200: '--color-palette-gray-200',
+  colorPaletteGray300: '--color-palette-gray-300',
+  colorPaletteGray400: '--color-palette-gray-400',
+  colorPaletteGray500: '--color-palette-gray-500',
+  colorPaletteGray600: '--color-palette-gray-600',
+  colorPaletteGray700: '--color-palette-gray-700',
+  colorPaletteGray800: '--color-palette-gray-800',
+  /** Accent palette, the same source */
+  colorPaletteGray900: '--color-palette-gray-900',
+  colorPaletteGreen050: '--color-palette-green-050',
+  colorPaletteGreen100: '--color-palette-green-100',
+  colorPaletteGreen500: '--color-palette-green-500',
+  colorPaletteGreen800: '--color-palette-green-800',
+  colorPaletteGreen900: '--color-palette-green-900',
+  colorPalettePink500: '--color-palette-pink-500',
+  colorPalettePurple050: '--color-palette-purple-050',
+  colorPalettePurple100: '--color-palette-purple-100',
+  colorPalettePurple800: '--color-palette-purple-800',
+  colorPalettePurple900: '--color-palette-purple-900',
+  colorPaletteRed050: '--color-palette-red-050',
+  colorPaletteRed100: '--color-palette-red-100',
+  colorPaletteRed500: '--color-palette-red-500',
+  colorPaletteRed800: '--color-palette-red-800',
+  colorPaletteRed900: '--color-palette-red-900',
+  colorPaletteSky400: '--color-palette-sky-400',
+  colorPaletteSlate050: '--color-palette-slate-050',
+  colorPaletteSlate100: '--color-palette-slate-100',
+  colorPaletteSlate200: '--color-palette-slate-200',
+  colorPaletteSlate400: '--color-palette-slate-400',
+  colorPaletteSlate800: '--color-palette-slate-800',
+  /** Lightbox overlay, the same in both themes */
+  colorPaletteSlate900: '--color-palette-slate-900',
+  colorPaletteViolet400: '--color-palette-violet-400',
+  colorPaletteViolet600: '--color-palette-violet-600',
+  colorPaletteWhite: '--color-palette-white',
+  colorPaletteYellow050: '--color-palette-yellow-050',
+  colorPaletteYellow100: '--color-palette-yellow-100',
+  colorPaletteYellow500: '--color-palette-yellow-500',
+  colorPaletteYellow800: '--color-palette-yellow-800',
+  colorPaletteYellow900: '--color-palette-yellow-900',
   colorProseBold: '--color-prose-bold',
   colorProseBullets: '--color-prose-bullets',
   colorProseCaptions: '--color-prose-captions',
@@ -257,6 +354,8 @@ export const tokenNames = {
   colorUiBorderFaint: '--color-ui-border-faint',
   /** gray-300 */
   colorUiBorderStrong: '--color-ui-border-strong',
+  /** Neutral palette of the former Tailwind utilities, for component modules */
+  colorUiDropShadow: '--color-ui-drop-shadow',
   /** gray-500 */
   colorUiFocusRing: '--color-ui-focus-ring',
   /** gray-400 */
@@ -265,7 +364,6 @@ export const tokenNames = {
   colorUiOnAccent: '--color-ui-on-accent',
   /** white */
   colorUiRingOffset: '--color-ui-ring-offset',
-  /** Lightbox overlay, the same in both themes */
   colorUiShadow: '--color-ui-shadow',
   /** gray-100 */
   colorUiSurfaceHover: '--color-ui-surface-hover',
@@ -377,6 +475,53 @@ export const tokenVars = {
   colorLightboxControl: 'var(--color-lightbox-control)',
   colorLightboxControlHover: 'var(--color-lightbox-control-hover)',
   colorLightboxScrim: 'var(--color-lightbox-scrim)',
+  colorPaletteBlack: 'var(--color-palette-black)',
+  colorPaletteBlue050: 'var(--color-palette-blue-050)',
+  colorPaletteBlue100: 'var(--color-palette-blue-100)',
+  colorPaletteBlue400: 'var(--color-palette-blue-400)',
+  colorPaletteBlue500: 'var(--color-palette-blue-500)',
+  colorPaletteBlue800: 'var(--color-palette-blue-800)',
+  colorPaletteBlue900: 'var(--color-palette-blue-900)',
+  colorPaletteGray050: 'var(--color-palette-gray-050)',
+  colorPaletteGray100: 'var(--color-palette-gray-100)',
+  colorPaletteGray200: 'var(--color-palette-gray-200)',
+  colorPaletteGray300: 'var(--color-palette-gray-300)',
+  colorPaletteGray400: 'var(--color-palette-gray-400)',
+  colorPaletteGray500: 'var(--color-palette-gray-500)',
+  colorPaletteGray600: 'var(--color-palette-gray-600)',
+  colorPaletteGray700: 'var(--color-palette-gray-700)',
+  colorPaletteGray800: 'var(--color-palette-gray-800)',
+  colorPaletteGray900: 'var(--color-palette-gray-900)',
+  colorPaletteGreen050: 'var(--color-palette-green-050)',
+  colorPaletteGreen100: 'var(--color-palette-green-100)',
+  colorPaletteGreen500: 'var(--color-palette-green-500)',
+  colorPaletteGreen800: 'var(--color-palette-green-800)',
+  colorPaletteGreen900: 'var(--color-palette-green-900)',
+  colorPalettePink500: 'var(--color-palette-pink-500)',
+  colorPalettePurple050: 'var(--color-palette-purple-050)',
+  colorPalettePurple100: 'var(--color-palette-purple-100)',
+  colorPalettePurple800: 'var(--color-palette-purple-800)',
+  colorPalettePurple900: 'var(--color-palette-purple-900)',
+  colorPaletteRed050: 'var(--color-palette-red-050)',
+  colorPaletteRed100: 'var(--color-palette-red-100)',
+  colorPaletteRed500: 'var(--color-palette-red-500)',
+  colorPaletteRed800: 'var(--color-palette-red-800)',
+  colorPaletteRed900: 'var(--color-palette-red-900)',
+  colorPaletteSky400: 'var(--color-palette-sky-400)',
+  colorPaletteSlate050: 'var(--color-palette-slate-050)',
+  colorPaletteSlate100: 'var(--color-palette-slate-100)',
+  colorPaletteSlate200: 'var(--color-palette-slate-200)',
+  colorPaletteSlate400: 'var(--color-palette-slate-400)',
+  colorPaletteSlate800: 'var(--color-palette-slate-800)',
+  colorPaletteSlate900: 'var(--color-palette-slate-900)',
+  colorPaletteViolet400: 'var(--color-palette-violet-400)',
+  colorPaletteViolet600: 'var(--color-palette-violet-600)',
+  colorPaletteWhite: 'var(--color-palette-white)',
+  colorPaletteYellow050: 'var(--color-palette-yellow-050)',
+  colorPaletteYellow100: 'var(--color-palette-yellow-100)',
+  colorPaletteYellow500: 'var(--color-palette-yellow-500)',
+  colorPaletteYellow800: 'var(--color-palette-yellow-800)',
+  colorPaletteYellow900: 'var(--color-palette-yellow-900)',
   colorProseBold: 'var(--color-prose-bold)',
   colorProseBullets: 'var(--color-prose-bullets)',
   colorProseCaptions: 'var(--color-prose-captions)',
@@ -396,6 +541,7 @@ export const tokenVars = {
   colorUiBorder: 'var(--color-ui-border)',
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
+  colorUiDropShadow: 'var(--color-ui-drop-shadow)',
   colorUiFocusRing: 'var(--color-ui-focus-ring)',
   colorUiIconFaint: 'var(--color-ui-icon-faint)',
   colorUiOnAccent: 'var(--color-ui-on-accent)',
@@ -758,6 +904,241 @@ export const tokens = {
       name: '--color-lightbox-scrim',
       var: 'var(--color-lightbox-scrim)',
     },
+    paletteBlack: {
+      light: '#000',
+      name: '--color-palette-black',
+      var: 'var(--color-palette-black)',
+    },
+    paletteBlue050: {
+      light: 'oklch(97% 0.014 254.604)',
+      name: '--color-palette-blue-050',
+      var: 'var(--color-palette-blue-050)',
+    },
+    paletteBlue100: {
+      light: 'oklch(93.2% 0.032 255.585)',
+      name: '--color-palette-blue-100',
+      var: 'var(--color-palette-blue-100)',
+    },
+    paletteBlue400: {
+      light: 'oklch(70.7% 0.165 254.624)',
+      name: '--color-palette-blue-400',
+      var: 'var(--color-palette-blue-400)',
+    },
+    paletteBlue500: {
+      light: 'oklch(62.3% 0.214 259.815)',
+      name: '--color-palette-blue-500',
+      var: 'var(--color-palette-blue-500)',
+    },
+    paletteBlue800: {
+      light: 'oklch(42.4% 0.199 265.638)',
+      name: '--color-palette-blue-800',
+      var: 'var(--color-palette-blue-800)',
+    },
+    paletteBlue900: {
+      light: 'oklch(37.9% 0.146 265.522)',
+      name: '--color-palette-blue-900',
+      var: 'var(--color-palette-blue-900)',
+    },
+    paletteGray050: {
+      light: 'oklch(98.5% 0.002 247.839)',
+      name: '--color-palette-gray-050',
+      var: 'var(--color-palette-gray-050)',
+    },
+    paletteGray100: {
+      light: 'oklch(96.7% 0.003 264.542)',
+      name: '--color-palette-gray-100',
+      var: 'var(--color-palette-gray-100)',
+    },
+    paletteGray200: {
+      light: 'oklch(92.8% 0.006 264.531)',
+      name: '--color-palette-gray-200',
+      var: 'var(--color-palette-gray-200)',
+    },
+    paletteGray300: {
+      light: 'oklch(87.2% 0.01 258.338)',
+      name: '--color-palette-gray-300',
+      var: 'var(--color-palette-gray-300)',
+    },
+    paletteGray400: {
+      light: 'oklch(70.7% 0.022 261.325)',
+      name: '--color-palette-gray-400',
+      var: 'var(--color-palette-gray-400)',
+    },
+    paletteGray500: {
+      light: 'oklch(55.1% 0.027 264.364)',
+      name: '--color-palette-gray-500',
+      var: 'var(--color-palette-gray-500)',
+    },
+    paletteGray600: {
+      light: 'oklch(44.6% 0.03 256.802)',
+      name: '--color-palette-gray-600',
+      var: 'var(--color-palette-gray-600)',
+    },
+    paletteGray700: {
+      light: 'oklch(37.3% 0.034 259.733)',
+      name: '--color-palette-gray-700',
+      var: 'var(--color-palette-gray-700)',
+    },
+    paletteGray800: {
+      light: 'oklch(27.8% 0.033 256.848)',
+      name: '--color-palette-gray-800',
+      var: 'var(--color-palette-gray-800)',
+    },
+    paletteGray900: {
+      light: 'oklch(21% 0.034 264.665)',
+      name: '--color-palette-gray-900',
+      var: 'var(--color-palette-gray-900)',
+    },
+    paletteGreen050: {
+      light: 'oklch(98.2% 0.018 155.826)',
+      name: '--color-palette-green-050',
+      var: 'var(--color-palette-green-050)',
+    },
+    paletteGreen100: {
+      light: 'oklch(96.2% 0.044 156.743)',
+      name: '--color-palette-green-100',
+      var: 'var(--color-palette-green-100)',
+    },
+    paletteGreen500: {
+      light: 'oklch(72.3% 0.219 149.579)',
+      name: '--color-palette-green-500',
+      var: 'var(--color-palette-green-500)',
+    },
+    paletteGreen800: {
+      light: 'oklch(44.8% 0.119 151.328)',
+      name: '--color-palette-green-800',
+      var: 'var(--color-palette-green-800)',
+    },
+    paletteGreen900: {
+      light: 'oklch(39.3% 0.095 152.535)',
+      name: '--color-palette-green-900',
+      var: 'var(--color-palette-green-900)',
+    },
+    palettePink500: {
+      light: 'oklch(65.6% 0.241 354.308)',
+      name: '--color-palette-pink-500',
+      var: 'var(--color-palette-pink-500)',
+    },
+    palettePurple050: {
+      light: 'oklch(97.7% 0.014 308.299)',
+      name: '--color-palette-purple-050',
+      var: 'var(--color-palette-purple-050)',
+    },
+    palettePurple100: {
+      light: 'oklch(94.6% 0.033 307.174)',
+      name: '--color-palette-purple-100',
+      var: 'var(--color-palette-purple-100)',
+    },
+    palettePurple800: {
+      light: 'oklch(43.8% 0.218 303.724)',
+      name: '--color-palette-purple-800',
+      var: 'var(--color-palette-purple-800)',
+    },
+    palettePurple900: {
+      light: 'oklch(38.1% 0.176 304.987)',
+      name: '--color-palette-purple-900',
+      var: 'var(--color-palette-purple-900)',
+    },
+    paletteRed050: {
+      light: 'oklch(97.1% 0.013 17.38)',
+      name: '--color-palette-red-050',
+      var: 'var(--color-palette-red-050)',
+    },
+    paletteRed100: {
+      light: 'oklch(93.6% 0.032 17.717)',
+      name: '--color-palette-red-100',
+      var: 'var(--color-palette-red-100)',
+    },
+    paletteRed500: {
+      light: 'oklch(63.7% 0.237 25.331)',
+      name: '--color-palette-red-500',
+      var: 'var(--color-palette-red-500)',
+    },
+    paletteRed800: {
+      light: 'oklch(44.4% 0.177 26.899)',
+      name: '--color-palette-red-800',
+      var: 'var(--color-palette-red-800)',
+    },
+    paletteRed900: {
+      light: 'oklch(39.6% 0.141 25.723)',
+      name: '--color-palette-red-900',
+      var: 'var(--color-palette-red-900)',
+    },
+    paletteSky400: {
+      light: 'oklch(74.6% 0.16 232.661)',
+      name: '--color-palette-sky-400',
+      var: 'var(--color-palette-sky-400)',
+    },
+    paletteSlate050: {
+      light: 'oklch(98.4% 0.003 247.858)',
+      name: '--color-palette-slate-050',
+      var: 'var(--color-palette-slate-050)',
+    },
+    paletteSlate100: {
+      light: 'oklch(96.8% 0.007 247.896)',
+      name: '--color-palette-slate-100',
+      var: 'var(--color-palette-slate-100)',
+    },
+    paletteSlate200: {
+      light: 'oklch(92.9% 0.013 255.508)',
+      name: '--color-palette-slate-200',
+      var: 'var(--color-palette-slate-200)',
+    },
+    paletteSlate400: {
+      light: 'oklch(70.4% 0.04 256.788)',
+      name: '--color-palette-slate-400',
+      var: 'var(--color-palette-slate-400)',
+    },
+    paletteSlate800: {
+      light: 'oklch(27.9% 0.041 260.031)',
+      name: '--color-palette-slate-800',
+      var: 'var(--color-palette-slate-800)',
+    },
+    paletteSlate900: {
+      light: 'oklch(20.8% 0.042 265.755)',
+      name: '--color-palette-slate-900',
+      var: 'var(--color-palette-slate-900)',
+    },
+    paletteViolet400: {
+      light: 'oklch(70.2% 0.183 293.541)',
+      name: '--color-palette-violet-400',
+      var: 'var(--color-palette-violet-400)',
+    },
+    paletteViolet600: {
+      light: 'oklch(54.1% 0.281 293.009)',
+      name: '--color-palette-violet-600',
+      var: 'var(--color-palette-violet-600)',
+    },
+    paletteWhite: {
+      light: '#fff',
+      name: '--color-palette-white',
+      var: 'var(--color-palette-white)',
+    },
+    paletteYellow050: {
+      light: 'oklch(98.7% 0.026 102.212)',
+      name: '--color-palette-yellow-050',
+      var: 'var(--color-palette-yellow-050)',
+    },
+    paletteYellow100: {
+      light: 'oklch(97.3% 0.071 103.193)',
+      name: '--color-palette-yellow-100',
+      var: 'var(--color-palette-yellow-100)',
+    },
+    paletteYellow500: {
+      light: 'oklch(79.5% 0.184 86.047)',
+      name: '--color-palette-yellow-500',
+      var: 'var(--color-palette-yellow-500)',
+    },
+    paletteYellow800: {
+      light: 'oklch(47.6% 0.114 61.907)',
+      name: '--color-palette-yellow-800',
+      var: 'var(--color-palette-yellow-800)',
+    },
+    paletteYellow900: {
+      light: 'oklch(42.1% 0.095 57.708)',
+      name: '--color-palette-yellow-900',
+      var: 'var(--color-palette-yellow-900)',
+    },
     proseBold: {
       dark: '#fff',
       light: 'oklch(21% 0.034 264.665)',
@@ -870,6 +1251,11 @@ export const tokens = {
       light: 'oklch(87.2% 0.01 258.338)',
       name: '--color-ui-border-strong',
       var: 'var(--color-ui-border-strong)',
+    },
+    uiDropShadow: {
+      light: 'rgba(0, 0, 0, 0.12)',
+      name: '--color-ui-drop-shadow',
+      var: 'var(--color-ui-drop-shadow)',
     },
     uiFocusRing: {
       light: 'oklch(55.1% 0.027 264.364)',

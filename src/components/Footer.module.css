@@ -1,0 +1,77 @@
+@layer components {
+  .base {
+    margin-block-start: auto;
+    padding-block: 3rem;
+    border-block-start: 1px solid var(--color-palette-gray-200);
+    background-color: var(--color-palette-gray-100);
+    container: footer / inline-size;
+
+    @media (prefers-color-scheme: dark) {
+      border-color: color-mix(in oklab, var(--color-palette-white) 10%, transparent);
+      background-color: color-mix(in oklab, var(--color-palette-black) 20%, transparent);
+    }
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    font-size: 0.875rem;
+    --_line-height: calc(1.25 / 0.875);
+    line-height: var(--_line-height);
+  }
+
+  .brandSection,
+  .navSection {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brandSection > :where(:not(:last-child)) {
+    margin-block-end: 1rem;
+  }
+
+  .navSection > :where(:not(:last-child)) {
+    margin-block-end: 0.5rem;
+  }
+
+  .brandTitle {
+    color: var(--color-brand-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    --_line-height: calc(1.75 / 1.125);
+    line-height: var(--_line-height);
+  }
+
+  .brandDescription {
+    max-inline-size: 20rem;
+    color: var(--color-palette-gray-600);
+
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-palette-gray-400);
+    }
+  }
+
+  .copyright {
+    color: var(--color-palette-gray-500);
+  }
+
+  .navTitle {
+    margin-block-end: 0.5rem;
+    color: var(--color-palette-gray-900);
+    font-weight: 700;
+
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-palette-gray-100);
+    }
+  }
+
+  @container footer (min-width: 48rem) {
+    .container {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
