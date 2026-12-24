@@ -23,14 +23,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      tailwind-dependencies:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "tailwind-*"
-        update-types:
-          - "minor"
-          - "patch"
       react-dependencies:
         patterns:
           - "react"
@@ -59,7 +51,6 @@ updates:
         exclude-patterns:
           - "astro"
           - "@astrojs/*"
-          - "tailwind-*"
           - "react"
           - "react-dom"
           - "remark-*"
@@ -77,8 +68,6 @@ updates:
           - "@typescript-eslint/*"
           - "@stylistic/*"
           - "astro-eslint-parser"
-          - "tailwindcss"
-          - "@tailwindcss/*"
           - "@types/react"
           - "@types/react-dom"
           - "remark-*"

@@ -336,7 +336,7 @@
       display 220ms allow-discrete;
   }
 
-  .drawer:where(&[open]) {
+  .drawer:where([open]) {
     opacity: 1;
     transform: translateX(0);
   }
@@ -351,7 +351,7 @@
       display 220ms allow-discrete;
   }
 
-  .drawer:where(&[open])::backdrop {
+  .drawer:where([open])::backdrop {
     opacity: 1;
   }
 
@@ -436,12 +436,12 @@
   }
 
   @starting-style {
-    .drawer:where(&[open]) {
+    .drawer:where([open]) {
       opacity: 0;
       transform: translateX(100%);
     }
 
-    .drawer:where(&[open])::backdrop {
+    .drawer:where([open])::backdrop {
       opacity: 0;
     }
   }

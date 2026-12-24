@@ -34,9 +34,10 @@ export default defineConfig({
         remarkGfm,
         remarkDatatable,
         remarkMathToComponent,
-        remarkCodeToComponent,
+        // Mermaid fences become diagrams before the code plugin takes all other fences.
         remarkValidateMermaid,
         remarkMermaidToComponent,
+        remarkCodeToComponent,
       ],
       extendMarkdownConfig: true,
     }),
@@ -55,9 +56,10 @@ export default defineConfig({
       remarkGfm,
       remarkDatatable,
       remarkMathToComponent,
-      remarkCodeToComponent,
+      // Mermaid fences become diagrams before the code plugin takes all other fences.
       remarkValidateMermaid,
       remarkMermaidToComponent,
+      remarkCodeToComponent,
     ],
   },
   trailingSlash: 'always',

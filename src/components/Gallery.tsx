@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Lightbox, type LightboxImage } from './Lightbox'
+import { findPostImages } from '../lib/post-images'
 import styles from './Gallery.module.css'
 
 export interface GalleryProps {
   readonly children: React.ReactNode
 }
 
-const IMAGE_SELECTOR = 'img[data-image-component="true"]'
 const TRIGGER_ATTR = 'data-lightbox-trigger'
 
 export function Gallery({ children }: Readonly<GalleryProps>) {
@@ -19,7 +19,7 @@ export function Gallery({ children }: Readonly<GalleryProps>) {
     const container = containerRef.current
     if (!container) return
 
-    const imgs = Array.from(container.querySelectorAll<HTMLImageElement>(IMAGE_SELECTOR))
+    const imgs = findPostImages(container)
     setImages(imgs.map(img => ({ alt: img.alt, src: img.src })))
 
     const cleanups = imgs

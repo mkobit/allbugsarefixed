@@ -34,6 +34,11 @@ function ResolvedIcon({ icon, className }: Readonly<{ icon: LucideIcon | string,
   return <IconComponent className={className} aria-hidden="true" />
 }
 
+// A component reference cannot cross into a hydrated island: Astro serializes it to a plain object.
+// TypeScript types a lucide-react component as a function, but it is an object at run time.
+const isLostComponent = (icon: unknown) =>
+  typeof icon === 'object' && icon !== null && !('$$typeof' in icon && icon.$$typeof)
+
 interface IconBlockProps {
   readonly icon: LucideIcon | string
   readonly label?: string
@@ -47,7 +52,10 @@ export default function IconBlock({ icon, label, variant = 'default' }: Readonly
 
   return (
     <div className={styles.block} data-variant={variant}>
-      <ResolvedIcon icon={icon} className={styles.icon} />
+      {isLostComponent(icon)
+        // Keep the icon that the server drew. React leaves this markup alone during hydration.
+        ? <span className={styles.slot} dangerouslySetInnerHTML={{ __html: '' }} suppressHydrationWarning />
+        : <span className={styles.slot}><ResolvedIcon icon={icon} className={styles.icon} /></span>}
       {label && <span className={styles.label}>{label}</span>}
     </div>
   )
