@@ -206,6 +206,29 @@ test('Blog index links to valid posts @local-only', async () => {
   }
 })
 
+test('Topic links open topic pages that list posts @local-only', async () => {
+  using view = newView()
+  const linksOn = async (path: string) => {
+    await view.navigate(siteUrl(path).href)
+    return view.evaluate<string[]>(`[...document.querySelectorAll('main a')].map(link => link.getAttribute('href'))`)
+  }
+
+  const topics = (await linksOn('/topics/')).filter(href => href.startsWith('/topics/'))
+  expect(topics.length).toBeGreaterThan(0)
+
+  for (const topic of topics) {
+    const posts = (await linksOn(topic)).filter(href => href.startsWith('/blog/'))
+    expect(posts.length).toBeGreaterThan(0)
+  }
+
+  // Each label badge on a post must open a page.
+  const badges = (await linksOn('/blog/2024-05-20_tech-demo/')).filter(href => href.startsWith('/topics/'))
+  expect(badges.length).toBeGreaterThan(0)
+  for (const badge of badges) {
+    expect((await fetch(siteUrl(badge))).ok).toBe(true)
+  }
+}, 15_000)
+
 test('Scroll progress appears and returns the reader to the top @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/').href)
