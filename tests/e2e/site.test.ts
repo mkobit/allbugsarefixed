@@ -258,6 +258,85 @@ test('Mermaid fences render as diagrams @live-safe', async () => {
   )
 })
 
+const viewports = [
+  { height: 844, name: 'mobile', width: 390 },
+  { height: 720, name: 'desktop', width: 1280 },
+] as const
+
+// The lowest WCAG contrast ratio, for headings and body text, between each text color and its background.
+// A canvas converts every CSS color space to sRGB.
+// Not measured: Mermaid labels, which use the Mermaid theme, and the accent-colored eyebrow,
+// which is below this ratio by design of the brand color.
+const lowestTextContrast = `(() => {
+  const context = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })
+  const paint = colors => {
+    for (const color of colors) {
+      context.fillStyle = color
+      context.fillRect(0, 0, 1, 1)
+    }
+    return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+  }
+  const luminance = rgb => rgb.map(value => value / 255)
+    .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+  const backgrounds = element => element
+    ? [...backgrounds(element.parentElement), getComputedStyle(element).backgroundColor]
+    : ['white']
+  return Math.min(...[...document.querySelectorAll('main :is(h1, h2, h3, p, li):not([class*="_eyebrow"], .mermaid *)')]
+    .filter(element => element.checkVisibility() && element.textContent.trim())
+    .map(element => {
+      const [low, high] = [
+        paint(backgrounds(element)),
+        paint([...backgrounds(element), getComputedStyle(element).color]),
+      ].map(luminance).sort((a, b) => a - b)
+      return (high + 0.05) / (low + 0.05)
+    }))
+})()`
+
+for (const viewport of viewports) {
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`Pages fit and stay readable on ${viewport.name} with a ${scheme} system theme @live-safe`, async () => {
+      using view = new WebView({ backend: 'chrome', height: viewport.height, width: viewport.width })
+      await view.navigate(siteUrl('/').href)
+      await view.evaluate('(localStorage.removeItem("theme"), true)')
+      await emulateColorScheme(view, scheme)
+
+      for (const path of ['/', '/blog/', '/blog/2024-05-20_tech-demo/', '/topics/', '/about/', '/changelog/']) {
+        await view.navigate(siteUrl(path).href)
+        const layout = await view.evaluate<Record<string, unknown>>(`({
+          dark: document.documentElement.classList.contains('dark'),
+          header: document.querySelector('header').checkVisibility(),
+          heading: document.querySelector('main h1')?.checkVisibility() ?? false,
+          fitsWidth: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        })`)
+        expect<Record<string, unknown>>({ ...layout, path }).toEqual({ dark: scheme === 'dark', fitsWidth: true, header: true, heading: true, path })
+        expect({ path, readable: await view.evaluate<number>(lowestTextContrast) >= 4.5 }).toEqual({ path, readable: true })
+      }
+    }, 30_000)
+  }
+
+  test(`The header navigation opens the blog index on ${viewport.name} @live-safe`, async () => {
+    using view = new WebView({ backend: 'chrome', height: viewport.height, width: viewport.width })
+    await view.navigate(siteUrl('/').href)
+    await waitFor(
+      () => view.evaluate<boolean>(`!document.querySelector('header')?.closest('astro-island').hasAttribute('ssr')
+        && !document.querySelector('[class*="_themePlaceholder"]')`),
+      'the header to hydrate',
+    )
+
+    const menu = 'header button[aria-label="Open navigation menu"]'
+    expect(await view.evaluate<boolean>(`document.querySelector('${menu}').checkVisibility()`)).toBe(viewport.name === 'mobile')
+    if (viewport.name === 'mobile') {
+      await view.click(menu)
+      await view.click('dialog[open] nav a[href="/blog/"]')
+    }
+    else {
+      await view.click('header nav a[href="/blog/"]')
+    }
+    await waitFor(() => view.evaluate<boolean>('location.pathname === "/blog/"'), 'the blog index to open')
+  }, 15_000)
+}
+
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/blog/').href)
