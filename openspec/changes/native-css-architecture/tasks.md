@@ -50,7 +50,7 @@
 
 ## 5. Tailwind removal and compiler cleanup
 
-- [ ] 5.1 Declare `@layer reset, base, theme, typography, components, utilities;` in `src/styles/global.css`, replace `@apply` rules with native CSS properties, and remove `@import "tailwindcss";` and the `@theme` block while keeping `src/lib/tokens.gen.ts` in sync.
+- [x] 5.1 Declare `@layer reset, base, theme, typography, components, utilities;` in `src/styles/global.css`, replace `@apply` rules with native CSS properties, and remove `@import "tailwindcss";` and the `@theme` block while keeping `src/lib/tokens.gen.ts` in sync.
   Validation: `bun run tokens:check` and `bun run verify:css` pass; `rg "@import \"tailwindcss\"|@theme|@apply" src/styles/` returns no matches.
 - [ ] 5.2 Simplify `cn()` in `src/lib/ui.ts` to concatenate class strings without `tailwind-merge`, remove `tailwind-variants`, `tailwind-merge`, `@tailwindcss/vite`, and `tailwindcss` from `package.json`, remove `@tailwindcss/vite` from `astro.config.mjs`, and enable Lightning CSS in `astro.config.mjs`.
   Validation: `rg "tailwindcss|tailwind-variants|tailwind-merge" package.json src/ astro.config.mjs` returns no active imports or dependencies, and `bun run build` succeeds.

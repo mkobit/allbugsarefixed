@@ -170,6 +170,7 @@ export type DesignToken = AnimationToken | ColorToken | FontToken
 
 /** Map of token camelCase keys to CSS property names */
 export const tokenNames = {
+  /** Wiggle animation */
   animateWiggle: '--animate-wiggle',
   /** Amber */
   colorBrandAccent: '--color-brand-accent',
