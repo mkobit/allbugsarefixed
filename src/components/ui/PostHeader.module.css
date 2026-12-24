@@ -1,0 +1,13 @@
+@layer components {
+  .header {
+    max-inline-size: 48rem;
+    margin-block-end: 2.5rem;
+    margin-inline: auto;
+    padding-block-start: 1rem;
+    text-align: center;
+  }
+
+  .kicker {
+    margin-block-end: 1rem;
+  }
+}

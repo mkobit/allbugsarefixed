@@ -5,6 +5,7 @@ import { Text } from './text'
 import { HStack, Stack } from './stack'
 import { Time } from './time'
 import { SlashSeparator } from './separator'
+import styles from './PostHeader.module.css'
 
 interface PostHeaderProps {
   readonly title: string
@@ -13,8 +14,8 @@ interface PostHeaderProps {
 
 export function PostHeader({ title, pubDate }: Readonly<PostHeaderProps>) {
   return (
-    <header className="mb-10 text-center max-w-3xl mx-auto pt-4">
-      <Stack align="center" gap="md" className="mb-4">
+    <header className={styles.header}>
+      <Stack align="center" gap="md" className={styles.kicker}>
         <Badge variant="default">Blog Post</Badge>
       </Stack>
 
@@ -25,7 +26,7 @@ export function PostHeader({ title, pubDate }: Readonly<PostHeaderProps>) {
       <HStack justify="center" gap="lg">
         <Time date={pubDate} variant="muted" />
         <SlashSeparator />
-        <Text as="span" variant="muted" size="sm" className="font-mono">
+        <Text as="span" variant="mono" size="sm">
           General
         </Text>
       </HStack>

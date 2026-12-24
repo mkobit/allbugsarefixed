@@ -8,25 +8,12 @@ import {
   type ColumnDef,
   type RowData,
 } from '@tanstack/react-table'
-import { tv } from 'tailwind-variants'
-import { cn } from '../../lib/ui'
 import { ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react'
+import styles from './table.module.css'
 
 const dataTableFeatures = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),
-})
-
-const tableStyles = tv({
-  slots: {
-    base: 'w-full caption-bottom text-sm',
-    body: '[&_tr:last-child]:border-0',
-    cell: 'p-4 align-middle [&:has([role=checkbox])]:pr-0 text-brand-text',
-    head: 'h-12 px-4 text-left align-middle font-bold tracking-tight text-ui-text-muted [&:has([role=checkbox])]:pr-0',
-    header: '[&_tr]:border-b',
-    row: 'border-b border-ui-border transition-colors hover:bg-ui-surface-hover/50 data-[state=selected]:bg-ui-surface-hover',
-    wrapper: 'rounded-md border border-ui-border overflow-hidden',
-  },
 })
 
 export interface DataTableProps<TData extends RowData> {
@@ -47,33 +34,29 @@ export function DataTable<TData extends RowData>({ columns, data }: Readonly<Dat
     },
   })
 
-  const { base, header, body, row, head, cell, wrapper } = tableStyles()
-
   return (
-    <div className={wrapper()}>
-      <div className="w-full overflow-auto">
-        <table className={base()}>
-          <thead className={header()}>
+    <div className={styles.wrapper}>
+      <div className={styles.scroller}>
+        <table className={styles.table}>
+          <thead>
             {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id} className={row()}>
+              <tr key={headerGroup.id} className={styles.row}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <th key={header.id} className={head()}>
+                    <th key={header.id} className={styles.head}>
                       {header.isPlaceholder
                         ? null
                         : (
                             <div
-                              className={cn(
-                                header.column.getCanSort() ? 'cursor-pointer select-none flex items-center gap-1' : '',
-                              )}
+                              className={header.column.getCanSort() ? styles.sort : undefined}
                               onClick={header.column.getToggleSortingHandler()}
                             >
                               <table.FlexRender header={header} />
                               {{
-                                asc: <ChevronUp className="h-4 w-4" />,
-                                desc: <ChevronDown className="h-4 w-4" />,
+                                asc: <ChevronUp className={styles.icon} />,
+                                desc: <ChevronDown className={styles.icon} />,
                               }[header.column.getIsSorted() as string]
-                              ?? (header.column.getCanSort() ? <ChevronsUpDown className="h-4 w-4 text-gray-400" /> : null)}
+                              ?? (header.column.getCanSort() ? <ChevronsUpDown className={styles.idleIcon} /> : null)}
                             </div>
                           )}
                     </th>
@@ -82,13 +65,13 @@ export function DataTable<TData extends RowData>({ columns, data }: Readonly<Dat
               </tr>
             ))}
           </thead>
-          <tbody className={body()}>
+          <tbody className={styles.body}>
             {table.getRowModel().rows?.length
               ? (
                   table.getRowModel().rows.map(rowEl => (
-                    <tr key={rowEl.id} className={row()}>
+                    <tr key={rowEl.id} className={styles.row}>
                       {rowEl.getAllCells().map(cellEl => (
-                        <td key={cellEl.id} className={cell()}>
+                        <td key={cellEl.id} className={styles.cell}>
                           <table.FlexRender cell={cellEl} />
                         </td>
                       ))}
@@ -96,8 +79,8 @@ export function DataTable<TData extends RowData>({ columns, data }: Readonly<Dat
                   ))
                 )
               : (
-                  <tr className={row()}>
-                    <td colSpan={columns.length} className="h-24 text-center">
+                  <tr className={styles.row}>
+                    <td colSpan={columns.length} className={styles.empty}>
                       No results.
                     </td>
                   </tr>

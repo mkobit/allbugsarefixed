@@ -1,0 +1,61 @@
+@layer components {
+  .callout {
+    --_bg: transparent;
+    --_border: currentcolor;
+    --_fg: inherit;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    inline-size: 100%;
+    margin-block: 1.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--_border);
+    border-radius: 0.5rem;
+    background-color: var(--_bg);
+    color: var(--_fg);
+
+    @media (width >= 40rem) {
+      padding: 1rem;
+    }
+
+    &:where([data-variant='error']) {
+      --_bg: var(--color-callout-error-bg);
+      --_border: var(--color-callout-error-border);
+      --_fg: var(--color-callout-error-text);
+    }
+
+    &:where([data-variant='info']) {
+      --_bg: var(--color-callout-info-bg);
+      --_border: var(--color-callout-info-border);
+      --_fg: var(--color-callout-info-text);
+    }
+
+    &:where([data-variant='tip']) {
+      --_bg: var(--color-callout-tip-bg);
+      --_border: var(--color-callout-tip-border);
+      --_fg: var(--color-callout-tip-text);
+    }
+
+    &:where([data-variant='warning']) {
+      --_bg: var(--color-callout-warning-bg);
+      --_border: var(--color-callout-warning-border);
+      --_fg: var(--color-callout-warning-text);
+    }
+  }
+
+  .icon {
+    flex-shrink: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+}

@@ -1,41 +1,26 @@
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './callout.module.css'
 
-const calloutStyles = tv({
-  base: 'p-3 sm:p-4 my-6 rounded-lg border flex items-start gap-3 w-full',
-  defaultVariants: {
-    type: 'info',
-  },
-  variants: {
-    type: {
-      error: 'bg-callout-error-bg border-callout-error-border text-callout-error-text',
-      info: 'bg-callout-info-bg border-callout-info-border text-callout-info-text',
-      tip: 'bg-callout-tip-bg border-callout-tip-border text-callout-tip-text',
-      warning: 'bg-callout-warning-bg border-callout-warning-border text-callout-warning-text',
-    },
-  },
-})
+export type CalloutType = 'error' | 'info' | 'tip' | 'warning'
 
-const icons = {
+const icons: Readonly<Record<CalloutType, string>> = {
   error: '🚫',
   info: 'ℹ️',
   tip: '💡',
   warning: '⚠️',
 }
 
-export interface CalloutProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof calloutStyles> {
+export interface CalloutProps extends React.HTMLAttributes<HTMLDivElement> {
   readonly title?: string
-  readonly type?: 'info' | 'warning' | 'tip' | 'error'
+  readonly type?: CalloutType
 }
 
 export function Callout({ className, title, type = 'info', children, ...props }: Readonly<CalloutProps>) {
-  const icon = icons[type || 'info']
-
   return (
-    <div className={cn(calloutStyles({ type }), className)} {...props}>
-      <div className="flex-shrink-0 select-none text-xl leading-none">{icon}</div>
-      <div className="flex flex-col gap-1 min-w-0 w-full">
+    <div className={cn(styles.callout, className)} data-variant={type} {...props}>
+      <div className={styles.icon}>{icons[type]}</div>
+      <div className={styles.content}>
         {title && <h3>{title}</h3>}
         <div className="article-prose" data-size="sm">
           {children}

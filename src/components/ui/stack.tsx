@@ -1,59 +1,39 @@
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './stack.module.css'
 
-const stackStyles = tv({
-  base: 'flex',
-  defaultVariants: {
-    align: 'start',
-    direction: 'column',
-    gap: 'md',
-    justify: 'start',
-  },
-  variants: {
-    align: {
-      baseline: 'items-baseline',
-      center: 'items-center',
-      end: 'items-end',
-      start: 'items-start',
-      stretch: 'items-stretch',
-    },
-    direction: {
-      'column': 'flex-col',
-      'column-reverse': 'flex-col-reverse',
-      'row': 'flex-row',
-      'row-reverse': 'flex-row-reverse',
-    },
-    gap: {
-      lg: 'gap-6',
-      md: 'gap-4',
-      none: 'gap-0',
-      sm: 'gap-2',
-      xl: 'gap-8',
-    },
-    justify: {
-      between: 'justify-between',
-      center: 'justify-center',
-      end: 'justify-end',
-      start: 'justify-start',
-    },
-  },
-})
+export type StackAlign = 'baseline' | 'center' | 'end' | 'start' | 'stretch'
+export type StackDirection = 'column' | 'column-reverse' | 'row' | 'row-reverse'
+export type StackGap = 'lg' | 'md' | 'none' | 'sm' | 'xl'
+export type StackJustify = 'between' | 'center' | 'end' | 'start'
 
-export interface StackProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stackStyles> {
+export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
+  readonly align?: StackAlign
   readonly as?: React.ElementType
+  readonly direction?: StackDirection
+  readonly gap?: StackGap
+  readonly justify?: StackJustify
 }
 
 export function Stack({
   className,
-  align,
-  direction,
-  gap,
-  justify,
+  align = 'start',
+  direction = 'column',
+  gap = 'md',
+  justify = 'start',
   as: Component = 'div',
   ...props
 }: Readonly<StackProps>) {
-  return <Component className={cn(stackStyles({ align, direction, gap, justify }), className)} {...props} />
+  return (
+    <Component
+      className={cn(styles.stack, className)}
+      data-align={align}
+      data-direction={direction}
+      data-gap={gap}
+      data-justify={justify}
+      {...props}
+    />
+  )
 }
 
 export function HStack({ className, ...props }: Readonly<StackProps>) {

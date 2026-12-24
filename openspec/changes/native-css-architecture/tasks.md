@@ -25,15 +25,16 @@
 
 ## 3. UI primitive migration
 
-- [ ] 3.1 Migrate `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, and `src/components/ui/link.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-variant`, `data-size`, and `data-full-width` attributes, private custom properties (`--_*`), and `:hover:not(:disabled)`.
+- [x] 3.1 Migrate `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, and `src/components/ui/link.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-variant`, `data-size`, and `data-full-width` attributes, private custom properties (`--_*`), and `:hover:not(:disabled)`.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/badge.tsx src/components/ui/button.tsx src/components/ui/link.tsx` returns no matches.
-- [ ] 3.2 Migrate `src/components/ui/callout.tsx` and `src/components/ui/heading.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` using `data-variant` and `data-level`, `@scope` for callout body content, and parent `:has(:hover)` for heading anchor links.
+- [x] 3.2 Migrate `src/components/ui/callout.tsx` and `src/components/ui/heading.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` using `data-variant` and `data-level`, `@scope` for callout body content, and parent `:has(:hover)` for heading anchor links.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/callout.tsx src/components/ui/heading.tsx` returns no matches.
-- [ ] 3.3 Migrate `src/components/ui/text.tsx`, `src/components/ui/time.tsx`, `src/components/ui/separator.tsx`, `src/components/ui/PostHeader.tsx`, and `src/components/ui/PostMetadata.tsx` to colocated `.module.css` files in `@layer components` with `data-variant` and `data-size` attributes.
+  Deviation: the callout body has no `@scope` block, because the body had no component styles and any first-child or last-child rule changes the current rendering. The anchor uses `:is(:hover, :has(:hover))`, because `:has(:hover)` alone misses a pointer on the heading text.
+- [x] 3.3 Migrate `src/components/ui/text.tsx`, `src/components/ui/time.tsx`, `src/components/ui/separator.tsx`, `src/components/ui/PostHeader.tsx`, and `src/components/ui/PostMetadata.tsx` to colocated `.module.css` files in `@layer components` with `data-variant` and `data-size` attributes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/text.tsx src/components/ui/time.tsx src/components/ui/separator.tsx src/components/ui/PostHeader.tsx src/components/ui/PostMetadata.tsx` returns no matches.
-- [ ] 3.4 Migrate `src/components/ui/container.tsx` and `src/components/ui/stack.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-size`, `data-direction`, `data-align`, `data-justify`, and `data-gap` attributes.
+- [x] 3.4 Migrate `src/components/ui/container.tsx` and `src/components/ui/stack.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-size`, `data-direction`, `data-align`, `data-justify`, and `data-gap` attributes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/container.tsx src/components/ui/stack.tsx` returns no matches.
-- [ ] 3.5 Migrate `src/components/ui/table.tsx` and `src/components/ui/changelog-view.tsx` to colocated `.module.css` files in `@layer components` using `:has()` relational selectors and semantic tokens.
+- [x] 3.5 Migrate `src/components/ui/table.tsx` and `src/components/ui/changelog-view.tsx` to colocated `.module.css` files in `@layer components` using `:has()` relational selectors and semantic tokens.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test:e2e` pass.
 
 ## 4. Layout, overlay, and widget modernization

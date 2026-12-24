@@ -1,0 +1,10 @@
+@layer components {
+  .time {
+    --_line-height: calc(1.25 / 0.875);
+
+    color: var(--color-ui-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: var(--_line-height);
+  }
+}

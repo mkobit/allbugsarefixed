@@ -1,0 +1,77 @@
+@layer components {
+  .stack {
+    display: flex;
+
+    &:where([data-direction='column']) {
+      flex-direction: column;
+    }
+
+    &:where([data-direction='column-reverse']) {
+      flex-direction: column-reverse;
+    }
+
+    &:where([data-direction='row']) {
+      flex-direction: row;
+    }
+
+    &:where([data-direction='row-reverse']) {
+      flex-direction: row-reverse;
+    }
+
+    &:where([data-align='baseline']) {
+      align-items: baseline;
+    }
+
+    &:where([data-align='center']) {
+      align-items: center;
+    }
+
+    &:where([data-align='end']) {
+      align-items: flex-end;
+    }
+
+    &:where([data-align='start']) {
+      align-items: flex-start;
+    }
+
+    &:where([data-align='stretch']) {
+      align-items: stretch;
+    }
+
+    &:where([data-justify='between']) {
+      justify-content: space-between;
+    }
+
+    &:where([data-justify='center']) {
+      justify-content: center;
+    }
+
+    &:where([data-justify='end']) {
+      justify-content: flex-end;
+    }
+
+    &:where([data-justify='start']) {
+      justify-content: flex-start;
+    }
+
+    &:where([data-gap='none']) {
+      gap: 0;
+    }
+
+    &:where([data-gap='sm']) {
+      gap: 0.5rem;
+    }
+
+    &:where([data-gap='md']) {
+      gap: 1rem;
+    }
+
+    &:where([data-gap='lg']) {
+      gap: 1.5rem;
+    }
+
+    &:where([data-gap='xl']) {
+      gap: 2rem;
+    }
+  }
+}

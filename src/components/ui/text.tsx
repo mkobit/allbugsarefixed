@@ -1,33 +1,16 @@
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../../lib/ui'
+import styles from './text.module.css'
 
-const textStyles = tv({
-  base: 'text-ui-text-muted',
-  defaultVariants: {
-    size: 'base',
-    variant: 'default',
-  },
-  variants: {
-    size: {
-      base: 'text-base',
-      lg: 'text-lg',
-      sm: 'text-sm',
-      xs: 'text-xs',
-    },
-    variant: {
-      default: '',
-      dim: 'text-ui-text-dim',
-      mono: 'font-mono',
-      muted: 'text-ui-text-muted',
-    },
-  },
-})
+export type TextSize = 'base' | 'lg' | 'sm' | 'xs'
+export type TextVariant = 'default' | 'dim' | 'mono' | 'muted'
 
-export interface TextProps extends React.HTMLAttributes<HTMLParagraphElement>, VariantProps<typeof textStyles> {
+export interface TextProps extends React.HTMLAttributes<HTMLParagraphElement> {
   readonly as?: React.ElementType
+  readonly size?: TextSize
+  readonly variant?: TextVariant
 }
 
-export function Text({ className, variant, size, as: Component = 'p', ...props }: Readonly<TextProps>) {
-  return <Component className={cn(textStyles({ size, variant }), className)} {...props} />
+export function Text({ className, variant = 'default', size = 'base', as: Component = 'p', ...props }: Readonly<TextProps>) {
+  return <Component className={cn(styles.text, className)} data-size={size} data-variant={variant} {...props} />
 }
