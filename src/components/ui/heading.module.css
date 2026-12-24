@@ -1,0 +1,87 @@
+@layer components {
+  .heading {
+    --_size: 2.25rem;
+    --_size-md: 3rem;
+    --_line-height: 1.25;
+    --_line-height-md: var(--_line-height);
+
+    color: var(--color-brand-text);
+    font-size: var(--_size);
+    line-height: var(--_line-height);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    scroll-margin-block-start: 5rem;
+
+    @media (width >= 48rem) {
+      font-size: var(--_size-md);
+      line-height: var(--_line-height-md);
+    }
+
+    &:where([data-level='1']) {
+      margin-block: 1.5rem 0.75rem;
+      font-weight: 800;
+    }
+
+    &:where([data-level='2']) {
+      --_size: 1.875rem;
+      --_size-md: 2.25rem;
+      --_line-height: calc(2.25 / 1.875);
+      --_line-height-md: calc(2.5 / 2.25);
+
+      margin-block: 1.25rem 0.5rem;
+    }
+
+    &:where([data-level='3']) {
+      --_size: 1.5rem;
+      --_size-md: 1.875rem;
+      --_line-height: calc(2 / 1.5);
+      --_line-height-md: calc(2.25 / 1.875);
+
+      margin-block: 1rem 0.5rem;
+    }
+
+    &:where([data-level='4'], [data-level='5'], [data-level='6']) {
+      margin-block: 0.75rem 0.25rem;
+      font-weight: 600;
+    }
+
+    &:where([data-level='4']) {
+      --_size: 1.25rem;
+      --_size-md: 1.5rem;
+      --_line-height: calc(1.75 / 1.25);
+      --_line-height-md: calc(2 / 1.5);
+    }
+
+    &:where([data-level='5']) {
+      --_size: 1.125rem;
+      --_size-md: 1.25rem;
+      --_line-height: calc(1.75 / 1.125);
+      --_line-height-md: calc(1.75 / 1.25);
+    }
+
+    &:where([data-level='6']) {
+      --_size: 1rem;
+      --_size-md: 1.125rem;
+      --_line-height: 1.5;
+      --_line-height-md: calc(1.75 / 1.125);
+    }
+
+    /* :has() alone misses a pointer on the heading text, so match the heading too. */
+    &:is(:hover, :has(:hover)) > .anchor {
+      @media (hover: hover) {
+        opacity: 1;
+      }
+    }
+  }
+
+  .anchor {
+    margin-inline-start: 0.5rem;
+    color: var(--color-ui-icon-faint);
+    font-weight: 400;
+    text-decoration-line: none;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

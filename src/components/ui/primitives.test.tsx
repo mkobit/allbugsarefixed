@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { JSDOM } from 'jsdom'
 import { Badge } from './badge'
 import { Button } from './button'
+import { Callout } from './callout'
+import { Heading } from './heading'
 import { Link } from './link'
 
 const render = (node: React.ReactElement) =>
@@ -25,5 +27,17 @@ describe('UI primitive variant attributes', () => {
     const link = render(<Link className="extra" href="#a" variant="nav">a</Link>)
     expect(link.dataset.variant).toBe('nav')
     expect(link.classList.contains('extra')).toBe(true)
+  })
+
+  it('exposes the callout type', () => {
+    expect(render(<Callout>a</Callout>).dataset.variant).toBe('info')
+    expect(render(<Callout type="error">a</Callout>).dataset.variant).toBe('error')
+  })
+
+  it('exposes the heading level and links to the section', () => {
+    const heading = render(<Heading id="s" level={3}>a</Heading>)
+    expect(heading.tagName).toBe('H3')
+    expect(heading.dataset.level).toBe('3')
+    expect(heading.querySelector('a')?.getAttribute('href')).toBe('#s')
   })
 })

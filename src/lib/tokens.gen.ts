@@ -56,6 +56,7 @@ export type ColorToken =
   | '--color-ui-border-faint'
   | '--color-ui-border-strong'
   | '--color-ui-focus-ring'
+  | '--color-ui-icon-faint'
   | '--color-ui-on-accent'
   | '--color-ui-ring-offset'
   | '--color-ui-surface-hover'
@@ -176,6 +177,8 @@ export const tokenNames = {
   colorUiBorderStrong: '--color-ui-border-strong',
   /** gray-500 */
   colorUiFocusRing: '--color-ui-focus-ring',
+  /** gray-400 */
+  colorUiIconFaint: '--color-ui-icon-faint',
   /** white */
   colorUiOnAccent: '--color-ui-on-accent',
   /** white */
@@ -283,6 +286,7 @@ export const tokenVars = {
   colorUiBorderFaint: 'var(--color-ui-border-faint)',
   colorUiBorderStrong: 'var(--color-ui-border-strong)',
   colorUiFocusRing: 'var(--color-ui-focus-ring)',
+  colorUiIconFaint: 'var(--color-ui-icon-faint)',
   colorUiOnAccent: 'var(--color-ui-on-accent)',
   colorUiRingOffset: 'var(--color-ui-ring-offset)',
   colorUiSurfaceHover: 'var(--color-ui-surface-hover)',
@@ -624,6 +628,11 @@ export const tokens = {
       light: 'oklch(55.1% 0.027 264.364)',
       name: '--color-ui-focus-ring',
       var: 'var(--color-ui-focus-ring)',
+    },
+    uiIconFaint: {
+      light: 'oklch(70.7% 0.022 261.325)',
+      name: '--color-ui-icon-faint',
+      var: 'var(--color-ui-icon-faint)',
     },
     uiOnAccent: {
       light: '#fff',
