@@ -6,14 +6,9 @@ schema: beads-driven
 # update this context in the same PR as the change.
 context: |
   Tech stack: Astro 7, React 19, TypeScript (strict), Bun, MDX.
-  Architecture: Astro is glue (routing, data fetching, top-level rendering);
-    React owns logic and styled components under src/components/ui.
-  Domain: personal blog and research notebooks, content lives in src/content/blog/
-    as YYYY-MM-DD_slug/ folders (notebook.md for research, index.mdx for the draft/post).
-  Standards:
-    - ESLint is the formatter (Prettier is not used).
-    - Semantic line breaks (one sentence per line) in Markdown/MDX.
-    - CI required commands (use `bun run <script>`, not bare `bun <script>` — `test`/`build` collide with Bun's own reserved subcommands, and bare `bun test` also loses the `src`-scoped file discovery this project relies on): bun run lint, bun run typecheck, bun run test, bun run coverage, bun run build, bun run test:e2e.
+  Domain: personal blog and research notes, content lives in src/content/blog/
+    as YYYY-MM-DD_slug/ folders with one index.mdx each.
+  Repository standards and CI commands are in the root AGENTS.md.
 
 # Per-artifact rules
 rules:
