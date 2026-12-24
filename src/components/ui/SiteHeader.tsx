@@ -256,7 +256,7 @@ export function SiteHeader({ allPosts, currentPath }: Readonly<SiteHeaderProps>)
 
   return (
     <>
-      <header className={`${styles.siteHeader} bg-brand-surface`}>
+      <header className={styles.siteHeader}>
         <div className={styles.headerSurface}>
           <div className={styles.headerBar}>
             <a aria-label={`${SITE_TITLE}, home`} className={styles.brand} href="/">

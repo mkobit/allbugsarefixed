@@ -62,13 +62,13 @@
     gap: 0.5rem;
   }
 
-  .icon {
+  .icon,
+  .fileIcon {
     inline-size: 1rem;
     block-size: 1rem;
   }
 
   .fileIcon {
-    composes: icon;
     color: var(--color-brand-primary);
   }
 
@@ -104,6 +104,11 @@
     &:where([data-copied='true']) {
       color: var(--color-code-success);
     }
+
+    &:where([data-copied='false']) [data-icon='copied'],
+    &:where([data-copied='true']) [data-icon='copy'] {
+      display: none;
+    }
   }
 
   .body {
@@ -111,7 +116,9 @@
     overflow-x: auto;
   }
 
-  .content {
+  /* Lightning CSS does not permit `composes` inside a cascade layer. */
+  .content,
+  .plain {
     overflow: auto;
     font-size: 0.875rem;
     line-height: 1.625;
@@ -135,7 +142,6 @@
   }
 
   .plain {
-    composes: content;
     padding: 1rem;
     color: var(--color-prose-pre-code);
   }

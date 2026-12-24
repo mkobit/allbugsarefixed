@@ -75,13 +75,13 @@
     user-select: none;
   }
 
-  .icon {
+  .icon,
+  .idleIcon {
     inline-size: 1rem;
     block-size: 1rem;
   }
 
   .idleIcon {
-    composes: icon;
     color: var(--color-ui-icon-faint);
   }
 }

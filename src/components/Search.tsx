@@ -1,19 +1,8 @@
-import React, { useState, useRef, useMemo } from 'react'
-import { tv } from 'tailwind-variants'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Search as SearchIcon } from 'lucide-react'
 import Fuse from 'fuse.js'
-
-const searchStyles = tv({
-  slots: {
-    container: 'relative',
-    icon: 'absolute left-3 top-2.5 w-4 h-4 text-gray-400 pointer-events-none',
-    input:
-      'w-full bg-white dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-md py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary placeholder:text-gray-400',
-    resultItem: 'block p-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 rounded cursor-pointer text-brand-text',
-    results:
-      'absolute left-0 top-full mt-2 w-full bg-brand-surface border border-gray-200 dark:border-white/10 rounded-md shadow-lg max-h-60 overflow-y-auto z-50 p-2',
-  },
-})
+import { cn } from '../lib/ui'
+import styles from './Search.module.css'
 
 interface Post {
   readonly title: string
@@ -32,6 +21,9 @@ export function Search({ allPosts, className }: Readonly<SearchProps>) {
   const [showSearchResults, setShowSearchResults] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const resultsRef = useRef<HTMLDivElement>(null)
+  // Ties the popover to this input, so that two instances do not share an anchor.
+  const anchorName = `--search-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   // Fuse instance
   const fuse = useMemo(
@@ -44,40 +36,66 @@ export function Search({ allPosts, className }: Readonly<SearchProps>) {
   )
 
   const searchResults = searchQuery ? fuse.search(searchQuery).map(r => r.item) : []
+  const isOpen = showSearchResults && searchQuery !== ''
 
-  const { container, input, icon, results, resultItem } = searchStyles()
+  useEffect(() => {
+    const popover = resultsRef.current
+    const input = inputRef.current
+    if (!popover || !input || popover.matches(':popover-open') === isOpen) return
+
+    // `source` makes the input the invoker, so that a click on it does not dismiss the popover.
+    if (isOpen) popover.showPopover({ source: input } as Parameters<HTMLElement['showPopover']>[0])
+    else popover.hidePopover()
+  }, [isOpen])
 
   return (
-    <div className={`${container()} ${className ?? ''}`}>
-      <SearchIcon className={icon()} />
+    <div
+      className={cn(styles.search, className)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setShowSearchResults(false)
+      }}
+    >
+      <SearchIcon className={styles.icon} />
       <input
         ref={inputRef}
         type="text"
         placeholder="Search..."
-        className={input()}
+        className={styles.input}
+        style={{ anchorName } as React.CSSProperties}
         value={searchQuery}
-        onChange={e => setSearchQuery(e.target.value)}
+        onChange={(e) => {
+          setSearchQuery(e.target.value)
+          setShowSearchResults(true)
+        }}
+        onClick={() => setShowSearchResults(true)}
         onFocus={() => setShowSearchResults(true)}
-        onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
       />
-      {showSearchResults && searchQuery && (
-        <div className={results()}>
-          {searchResults.length > 0
-            ? (
-                searchResults.map(post => (
-                  <a key={post.slug} href={`/blog/${post.slug}/`} className={resultItem()}>
-                    <div className="font-medium">{post.title}</div>
-                    {post.description && (
-                      <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{post.description}</div>
-                    )}
-                  </a>
-                ))
-              )
-            : (
-                <div className="p-2 text-sm text-gray-500">No results found</div>
-              )}
-        </div>
-      )}
+      <div
+        ref={resultsRef}
+        className={styles.results}
+        popover="auto"
+        style={{ positionAnchor: anchorName } as React.CSSProperties}
+        onToggle={(event) => {
+          if (event.newState === 'closed') setShowSearchResults(false)
+        }}
+        // Keeps focus on the input while the reader clicks a result.
+        onMouseDown={event => event.preventDefault()}
+      >
+        {searchResults.length > 0
+          ? (
+              searchResults.map(post => (
+                <a key={post.slug} href={`/blog/${post.slug}/`} className={styles.resultItem}>
+                  <div className={styles.resultTitle}>{post.title}</div>
+                  {post.description && (
+                    <div className={styles.resultDescription}>{post.description}</div>
+                  )}
+                </a>
+              ))
+            )
+          : (
+              <div className={styles.empty}>No results found</div>
+            )}
+      </div>
     </div>
   )
 }

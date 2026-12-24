@@ -1,7 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react'
-import { tv } from 'tailwind-variants'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import styles from './Lightbox.module.css'
 
 export interface LightboxImage {
   readonly src: string
@@ -16,35 +15,26 @@ export interface LightboxProps {
   readonly onClose: () => void
 }
 
-const backdropStyles = tv({
-  base: 'fixed inset-0 bg-black/80 transition-opacity data-closed:opacity-0 data-enter:duration-200 data-leave:duration-150',
-})
-
-const panelStyles = tv({
-  base: 'relative flex max-h-[90vh] max-w-[90vw] items-center justify-center transition data-closed:scale-95 data-closed:opacity-0 data-enter:duration-200 data-leave:duration-150',
-})
-
-const imageStyles = tv({
-  base: 'max-h-[90vh] max-w-[90vw] rounded object-contain',
-})
-
-const iconButtonStyles = tv({
-  base: 'cursor-pointer rounded-full bg-black/40 p-2 text-white transition-colors hover:bg-black/60 focus:outline-none focus:ring-2 focus:ring-white',
-  variants: {
-    position: {
-      close: 'absolute top-2 right-2 sm:top-4 sm:right-4',
-      next: 'absolute top-1/2 right-2 -translate-y-1/2 sm:right-4',
-      previous: 'absolute top-1/2 left-2 -translate-y-1/2 sm:left-4',
-    },
-  },
-})
-
 export function Lightbox({ images, initialIndex, open, onClose }: Readonly<LightboxProps>) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (open) setCurrentIndex(initialIndex)
   }, [open, initialIndex])
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    if (open && !dialog.open) {
+      dialog.showModal()
+      // Focus the panel, so that no control shows a focus ring until the reader presses Tab.
+      panelRef.current?.focus()
+    }
+    else if (!open && dialog.open) dialog.close()
+  }, [open])
 
   const hasMultiple = images.length > 1
 
@@ -71,37 +61,36 @@ export function Lightbox({ images, initialIndex, open, onClose }: Readonly<Light
   const currentImage = images[currentIndex]
   if (!currentImage) return null
 
+  const close = () => dialogRef.current?.close()
+
   return (
-    <Dialog open={open} onClose={onClose} transition className="relative z-50">
-      <DialogBackdrop transition className={backdropStyles()} />
-      <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel transition className={panelStyles()}>
-          <img src={currentImage.src} alt={currentImage.alt} className={imageStyles()} />
-          <button type="button" onClick={onClose} className={iconButtonStyles({ position: 'close' })} aria-label="Close">
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-          {hasMultiple && (
-            <>
-              <button
-                type="button"
-                onClick={goToPrevious}
-                className={iconButtonStyles({ position: 'previous' })}
-                aria-label="Previous image"
-              >
-                <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={goToNext}
-                className={iconButtonStyles({ position: 'next' })}
-                aria-label="Next image"
-              >
-                <ChevronRight className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </>
-          )}
-        </DialogPanel>
+    <dialog
+      ref={dialogRef}
+      aria-label={currentImage.alt || 'Image viewer'}
+      className={styles.dialog}
+      data-lightbox
+      // The dialog fills the viewport, so a click on the dialog itself is a click outside the panel.
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close()
+      }}
+      onClose={onClose}
+    >
+      <div ref={panelRef} className={styles.panel} tabIndex={-1}>
+        <img src={currentImage.src} alt={currentImage.alt} className={styles.image} />
+        <button type="button" onClick={close} className={styles.control} data-position="close" aria-label="Close">
+          <X className={styles.closeIcon} aria-hidden="true" />
+        </button>
+        {hasMultiple && (
+          <>
+            <button type="button" onClick={goToPrevious} className={styles.control} data-position="previous" aria-label="Previous image">
+              <ChevronLeft className={styles.arrowIcon} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={goToNext} className={styles.control} data-position="next" aria-label="Next image">
+              <ChevronRight className={styles.arrowIcon} aria-hidden="true" />
+            </button>
+          </>
+        )}
       </div>
-    </Dialog>
+    </dialog>
   )
 }

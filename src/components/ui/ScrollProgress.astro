@@ -1,0 +1,49 @@
+---
+import { ArrowUp } from 'lucide-react'
+import styles from './ScrollProgress.module.css'
+
+const radius = 20
+const circumference = 2 * Math.PI * radius
+---
+
+<button
+  type="button"
+  class={styles.button}
+  data-scroll-progress
+  data-visible="false"
+  aria-label="Scroll to top"
+  style={{ '--_circumference': `${circumference}` }}
+>
+  <div class={styles.dial}>
+    <svg class={styles.ring} width="48" height="48" viewBox="0 0 48 48">
+      <circle class={styles.track} stroke="currentColor" stroke-width="3" fill="transparent" r={radius} cx="24" cy="24" />
+      <circle
+        class={styles.progress}
+        stroke="currentColor"
+        stroke-width="3"
+        fill="transparent"
+        r={radius}
+        cx="24"
+        cy="24"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <ArrowUp className={styles.icon} strokeWidth={2.5} />
+  </div>
+</button>
+<div class={styles.sentinel} data-scroll-sentinel aria-hidden="true"></div>
+
+<script>
+  const button = document.querySelector('[data-scroll-progress]')
+  const sentinel = document.querySelector('[data-scroll-sentinel]')
+
+  if (button instanceof HTMLElement && sentinel) {
+    button.addEventListener('click', () => window.scrollTo({ behavior: 'smooth', top: 0 }))
+
+    // The button shows after the reader scrolls past the sentinel.
+    new IntersectionObserver(([entry]) => {
+      button.dataset.visible = String(!entry.isIntersecting)
+    }).observe(sentinel)
+  }
+</script>

@@ -1,0 +1,141 @@
+@layer components {
+  .dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transition:
+      opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+
+    &[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition-duration: 200ms;
+    }
+
+    &::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: var(--color-lightbox-scrim);
+    }
+  }
+
+  .panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-inline-size: 90vw;
+    max-block-size: 90vh;
+    outline: none;
+    scale: 0.95;
+    transition: scale 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dialog[open] .panel {
+    scale: 1;
+    transition-duration: 200ms;
+  }
+
+  .image {
+    max-inline-size: 90vw;
+    max-block-size: 90vh;
+    border-radius: 0.25rem;
+    object-fit: contain;
+  }
+
+  .control {
+    position: absolute;
+    border-radius: calc(infinity * 1px);
+    padding: 0.5rem;
+    background-color: var(--color-lightbox-control);
+    color: var(--color-ui-on-accent);
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus {
+      outline-style: none;
+      box-shadow: 0 0 0 2px var(--color-ui-on-accent);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-lightbox-control-hover);
+      }
+    }
+
+    &:where([data-position='close']) {
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+    }
+
+    &:where([data-position='previous'], [data-position='next']) {
+      inset-block-start: 50%;
+      translate: 0 -50%;
+    }
+
+    &:where([data-position='previous']) {
+      inset-inline-start: 0.5rem;
+    }
+
+    &:where([data-position='next']) {
+      inset-inline-end: 0.5rem;
+    }
+
+    @media (width >= 40rem) {
+      &:where([data-position='close']) {
+        inset-block-start: 1rem;
+        inset-inline-end: 1rem;
+      }
+
+      &:where([data-position='previous']) {
+        inset-inline-start: 1rem;
+      }
+
+      &:where([data-position='next']) {
+        inset-inline-end: 1rem;
+      }
+    }
+  }
+
+  .closeIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .arrowIcon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+    }
+
+    .dialog[open] .panel {
+      scale: 0.95;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialog,
+    .panel {
+      transition-duration: 0.01ms;
+    }
+  }
+}

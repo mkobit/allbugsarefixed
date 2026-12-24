@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Lightbox, type LightboxImage } from './Lightbox'
+import styles from './PostImageLightbox.module.css'
 
 export interface PostImageLightboxProps {
   readonly containerSelector?: string
@@ -28,7 +29,7 @@ export function PostImageLightbox({ containerSelector = DEFAULT_CONTAINER_SELECT
       button.setAttribute('type', 'button')
       button.setAttribute(TRIGGER_ATTR, 'true')
       button.setAttribute('aria-label', img.alt ? `Open image: ${img.alt}` : 'Open image')
-      button.setAttribute('class', 'block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left')
+      button.setAttribute('class', styles.trigger)
 
       img.replaceWith(button)
       button.appendChild(img)

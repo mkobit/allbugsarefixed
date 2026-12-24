@@ -3,21 +3,19 @@ import { Map as PigeonMap, Marker, Overlay } from 'pigeon-maps'
 import { Suspense, lazy } from 'react'
 import type { MapConfig, MapMarker, MapShape } from '../lib/map'
 import { cn } from '../lib/ui'
+import styles from './PigeonMap.module.css'
 
 type MapProps = Readonly<{
   className?: string
   config: MapConfig
 }>
 
-const FallbackIcon = () => <div className="h-6 w-6 animate-pulse rounded-full bg-slate-400 opacity-50" />
+const FallbackIcon = () => <div className={styles.fallback} />
 
 export default function Map({ className, config }: MapProps) {
   return (
     <div
-      className={cn(
-        'relative h-[400px] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900',
-        className,
-      )}
+      className={cn(styles.map, className)}
     >
       <PigeonMap
         center={config.center as unknown as [number, number]}
@@ -47,15 +45,15 @@ function MapMarkerItem({ marker }: Readonly<{ marker: MapMarker }>) {
 
     return (
       <Overlay anchor={[marker.lat, marker.lng]} offset={[12, 24]}>
-        <div className="group relative -translate-x-1/2 -translate-y-full cursor-pointer">
+        <div className={styles.marker}>
           <Suspense fallback={<FallbackIcon />}>
-            <Icon className="h-6 w-6 text-violet-600 drop-shadow-md transition-transform group-hover:scale-110 dark:text-violet-400" />
+            <Icon className={styles.icon} />
           </Suspense>
           {(marker.title || marker.description) && (
-            <div className="absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:block group-hover:opacity-100 dark:bg-slate-100 dark:text-slate-900">
-              {marker.title && <div className="font-bold">{marker.title}</div>}
+            <div className={styles.tooltip}>
+              {marker.title && <div className={styles.tooltipTitle}>{marker.title}</div>}
               {marker.description && <div>{marker.description}</div>}
-              <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
+              <div className={styles.tooltipArrow} />
             </div>
           )}
         </div>
@@ -94,7 +92,7 @@ function MapShapeItem({
     const radiusInPixels = shape.radius
 
     return (
-      <svg className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
+      <svg className={styles.shape}>
         <circle
           cx={center[0]}
           cy={center[1]}
@@ -117,7 +115,7 @@ function MapShapeItem({
       .join(' ')
 
     return (
-      <svg className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
+      <svg className={styles.shape}>
         <polygon
           points={points}
           fill={shape.color ?? 'rgba(124, 58, 237, 0.2)'}

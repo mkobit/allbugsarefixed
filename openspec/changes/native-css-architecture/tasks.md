@@ -39,20 +39,20 @@
 
 ## 4. Layout, overlay, and widget modernization
 
-- [ ] 4.1 Migrate `src/components/ui/ScrollProgress.tsx` to native CSS scroll-driven animations (`animation-timeline: scroll()`) with a colocated `.module.css` file, and update `tests/e2e/ui/scroll-progress.spec.ts` to test without Tailwind utility class mutations.
+- [x] 4.1 Migrate `src/components/ui/ScrollProgress.tsx` to native CSS scroll-driven animations (`animation-timeline: scroll()`) with a colocated `.module.css` file, and update `tests/e2e/ui/scroll-progress.spec.ts` to test without Tailwind utility class mutations.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test:e2e` pass.
-- [ ] 4.2 Migrate `src/components/Lightbox.tsx`, `src/components/Gallery.tsx`, and `src/components/PostImageLightbox.tsx` from `@headlessui/react` and `tailwind-variants` to native HTML `<dialog>` with `@starting-style` transitions, `@container` queries, and colocated `.module.css` files.
+- [x] 4.2 Migrate `src/components/Lightbox.tsx`, `src/components/Gallery.tsx`, and `src/components/PostImageLightbox.tsx` from `@headlessui/react` and `tailwind-variants` to native HTML `<dialog>` with `@starting-style` transitions, `@container` queries, and colocated `.module.css` files.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass; `rg "tailwind-variants" src/components/Lightbox.tsx src/components/Gallery.tsx src/components/PostImageLightbox.tsx` returns no matches.
-- [ ] 4.3 Migrate `src/components/Search.tsx`, `src/components/ThemeToggle.tsx`, `src/components/Footer.tsx`, `src/components/LabelBadge.tsx`, and `src/components/TableOfContents.tsx` from `tailwind-variants` and utility classes to colocated `.module.css` files using the HTML Popover API, `@container` queries, and `data-*` state attributes.
+- [x] 4.3 Migrate `src/components/Search.tsx`, `src/components/ThemeToggle.tsx`, `src/components/Footer.tsx`, `src/components/LabelBadge.tsx`, and `src/components/TableOfContents.tsx` from `tailwind-variants` and utility classes to colocated `.module.css` files using the HTML Popover API, `@container` queries, and `data-*` state attributes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass; `rg "tailwind-variants" src/components/Search.tsx src/components/ThemeToggle.tsx src/components/Footer.tsx src/components/LabelBadge.tsx src/components/TableOfContents.tsx` returns no matches.
-- [ ] 4.4 Migrate remaining content widgets and page shells (`src/components/IconBlock.tsx`, `src/components/EChart.tsx`, `src/components/PigeonMap.tsx`, `src/components/Mermaid.astro`, `src/components/Latex.astro`, `src/layouts/Layout.astro`, `src/pages/blog/index.astro`, and `src/content/blog/2024-05-20_tech-demo/index.mdx`) from Tailwind utility classes to native CSS and colocated `.module.css` files.
+- [x] 4.4 Migrate remaining content widgets and page shells (`src/components/IconBlock.tsx`, `src/components/EChart.tsx`, `src/components/PigeonMap.tsx`, `src/components/Mermaid.astro`, `src/components/Latex.astro`, `src/layouts/Layout.astro`, `src/pages/blog/index.astro`, and `src/content/blog/2024-05-20_tech-demo/index.mdx`) from Tailwind utility classes to native CSS and colocated `.module.css` files.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass.
 
 ## 5. Tailwind removal and compiler cleanup
 
-- [ ] 5.1 Declare `@layer reset, base, theme, typography, components, utilities;` in `src/styles/global.css`, replace `@apply` rules with native CSS properties, and remove `@import "tailwindcss";` and the `@theme` block while keeping `src/lib/tokens.gen.ts` in sync.
+- [x] 5.1 Declare `@layer reset, base, theme, typography, components, utilities;` in `src/styles/global.css`, replace `@apply` rules with native CSS properties, and remove `@import "tailwindcss";` and the `@theme` block while keeping `src/lib/tokens.gen.ts` in sync.
   Validation: `bun run tokens:check` and `bun run verify:css` pass; `rg "@import \"tailwindcss\"|@theme|@apply" src/styles/` returns no matches.
-- [ ] 5.2 Simplify `cn()` in `src/lib/ui.ts` to concatenate class strings without `tailwind-merge`, remove `tailwind-variants`, `tailwind-merge`, `@tailwindcss/vite`, and `tailwindcss` from `package.json`, remove `@tailwindcss/vite` from `astro.config.mjs`, and enable Lightning CSS in `astro.config.mjs`.
+- [x] 5.2 Simplify `cn()` in `src/lib/ui.ts` to concatenate class strings without `tailwind-merge`, remove `tailwind-variants`, `tailwind-merge`, `@tailwindcss/vite`, and `tailwindcss` from `package.json`, remove `@tailwindcss/vite` from `astro.config.mjs`, and enable Lightning CSS in `astro.config.mjs`.
   Validation: `rg "tailwindcss|tailwind-variants|tailwind-merge" package.json src/ astro.config.mjs` returns no active imports or dependencies, and `bun run build` succeeds.
-- [ ] 5.3 Remove the legacy `bg-brand-surface` utility class in `src/components/ui/SiteHeader.tsx` and update `tests/e2e/reachability/layout.spec.ts`, then run the full CI check suite (`mise run check`).
+- [x] 5.3 Remove the legacy `bg-brand-surface` utility class in `src/components/ui/SiteHeader.tsx` and update `tests/e2e/reachability/layout.spec.ts`, then run the full CI check suite (`mise run check`).
   Validation: `mise run check` passes all 9 verification steps (`verify:versions`, `verify:css`, `lint`, `openspec:validate`, `typecheck`, `test`, `coverage`, `build`, `test:e2e`).

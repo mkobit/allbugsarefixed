@@ -94,7 +94,14 @@ test('Homepage shows the header and main content with brand styling @live-safe',
   await view.navigate(siteUrl('/').href)
   expect(await view.evaluate('document.querySelector("header")?.checkVisibility()')).toBe(true)
   expect(await view.evaluate('document.querySelector("main")?.checkVisibility()')).toBe(true)
-  expect(await view.evaluate('document.querySelector("header")?.classList.contains("bg-brand-surface")')).toBe(true)
+  // The header background is the surface token, not the transparent default.
+  expect(await view.evaluate(`(() => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    probe.style.backgroundColor = 'var(--color-brand-surface)'
+    const surface = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return getComputedStyle(document.querySelector('header')).backgroundColor === surface
+  })()`)).toBe(true)
 })
 
 test('Robots rules block AI crawlers and allow other crawlers @live-safe', async () => {
@@ -145,6 +152,46 @@ test('The demo table sorts by name on click @live-safe', async () => {
   await waitFor(async () => await firstName() === 'John Doe', 'John Doe to sort first again')
 }, 15_000)
 
+test('The copy button copies the code of its block @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/blog/2024-05-20_tech-demo/').href)
+  // Record the text in place of the system clipboard, which a headless browser does not permit.
+  await view.evaluate(`(navigator.clipboard.writeText = async (text) => { window.copiedText = text }, true)`)
+
+  const button = 'button[aria-label="Copy code"]'
+  await view.evaluate(`document.querySelector(${JSON.stringify(button)}).scrollIntoView({ behavior: 'instant', block: 'center' })`)
+  await view.click(button)
+
+  await waitFor(
+    () => view.evaluate<boolean>(`window.copiedText?.trim() === '# Code blocks are supported inside callouts\\nbun install super-cool-package'`),
+    'the source of the first block in the clipboard',
+  )
+  expect(await view.evaluate(`document.querySelector(${JSON.stringify(button)}).dataset.copied`)).toBe('true')
+})
+
+test('The footer and changelog badges follow the stored site theme @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/changelog/').href)
+  // The stored theme applies on the next page load, without a race against island hydration.
+  const colorsFor = async (theme: 'dark' | 'light') => {
+    await view.evaluate(`(localStorage.setItem('theme', '${theme}'), true)`)
+    await view.navigate(siteUrl('/changelog/').href)
+    // Wait for the new document, not only for a footer, which the previous document also has.
+    await waitFor(() => view.evaluate<boolean>(
+      `document.documentElement.classList.contains('dark') === ${theme === 'dark'} && !!document.querySelector('footer')`,
+    ), `the ${theme} page to render`)
+    return view.evaluate<string[]>(`['footer', '[data-category]'].map(
+      selector => getComputedStyle(document.querySelector(selector)).backgroundColor
+    )`)
+  }
+
+  const light = await colorsFor('light')
+  const dark = await colorsFor('dark')
+  await view.evaluate('(localStorage.removeItem("theme"), true)')
+  expect(dark[0]).not.toBe(light[0])
+  expect(dark[1]).not.toBe(light[1])
+})
+
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/blog/').href)
@@ -164,6 +211,8 @@ test('Scroll progress appears and returns the reader to the top @local-only', as
   await view.navigate(siteUrl('/').href)
 
   const firstPost = 'main a[href^="/blog/"]'
+  // `click` does not scroll, and the first post card can be below the fold.
+  await view.evaluate(`document.querySelector(${JSON.stringify(firstPost)}).scrollIntoView({ behavior: 'instant', block: 'center' })`)
   await view.click(firstPost)
   await waitFor(() => view.evaluate<boolean>(
     'location.pathname.startsWith("/blog/") && location.pathname.length > 6',
@@ -174,9 +223,14 @@ test('Scroll progress appears and returns the reader to the top @local-only', as
     const element = document.querySelector(${JSON.stringify(button)})
     return element ? getComputedStyle(element).opacity : null
   })()`)
+  const ringOffset = () => view.evaluate<number>(`parseFloat(getComputedStyle(
+    document.querySelector(${JSON.stringify(`${button} circle:last-of-type`)})
+  ).strokeDashoffset)`)
   await waitFor(async () => await opacity() === '0', 'the scroll button to start hidden')
+  const startOffset = await ringOffset()
   await view.evaluate('window.scrollTo({ behavior: "instant", top: 300 })')
   await waitFor(async () => await opacity() === '1', 'the scroll button to appear')
+  await waitFor(async () => await ringOffset() < startOffset, 'the progress ring to fill')
   await view.click(button, { timeout: 4_000 })
   await waitFor(() => view.evaluate<boolean>('window.scrollY <= 1'), 'the page to scroll to the top')
 }, 15_000)

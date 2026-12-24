@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { MarkdownHeading } from 'astro'
+import styles from './TableOfContents.module.css'
 
 interface Props {
   headings: MarkdownHeading[]
@@ -35,28 +36,25 @@ export function TableOfContents({ headings }: Props) {
   }, [headings])
 
   return (
-    <nav className="toc">
-      <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2 uppercase tracking-wider">
+    <nav>
+      <h2 className={styles.title}>
         On this page
       </h2>
-      <ul className="space-y-2 text-sm">
+      <ul className={styles.list}>
         {filteredHeadings.map((heading) => {
           const isActive = heading.slug === activeHeadingId
 
           return (
             <li
               key={heading.slug}
-              className={`border-l-2 transition-colors duration-200 ${
-                isActive ? 'border-brand-primary' : 'border-transparent hover:border-brand-primary'
-              }`}
+              className={styles.item}
+              data-active={isActive}
               style={{ paddingLeft: `${0.5 + (heading.depth - 2) * 1}rem` }}
             >
               <a
                 href={`#${heading.slug}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`block transition-colors duration-200 ${
-                  isActive ? 'text-brand-primary' : 'text-gray-600 dark:text-gray-400 hover:text-brand-primary'
-                }`}
+                className={styles.link}
               >
                 {heading.text}
               </a>

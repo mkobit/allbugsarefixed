@@ -1,10 +1,11 @@
-@layer legacy-components {
+@layer components {
   .siteHeader {
     --_header-height: 4rem;
 
     position: sticky;
     inset-block-start: 0;
     z-index: 50;
+    background-color: var(--color-brand-surface);
     container-name: site-header;
     container-type: scroll-state;
   }
