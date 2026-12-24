@@ -6,7 +6,7 @@ import { TableOfContents } from '../../components/TableOfContents'
 import { PostMetadata } from '../../components/ui/PostMetadata'
 import { LabelBadge } from '../../components/LabelBadge'
 import { MDXComponents } from '../../lib/mdx-components'
-import { ScrollProgress } from '../../components/ui/ScrollProgress'
+import ScrollProgress from '../../components/ui/ScrollProgress.astro'
 import { PostImageLightbox } from '../../components/PostImageLightbox'
 import Mermaid from '../../components/Mermaid.astro'
 import Latex from '../../components/Latex.astro'
@@ -92,5 +92,5 @@ const wordCount = readingTimeData?.words;
 
     <div class="h-24"></div>
   </article>
-  <ScrollProgress client:load />
+  <ScrollProgress />
 </Layout>

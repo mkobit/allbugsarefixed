@@ -174,9 +174,14 @@ test('Scroll progress appears and returns the reader to the top @local-only', as
     const element = document.querySelector(${JSON.stringify(button)})
     return element ? getComputedStyle(element).opacity : null
   })()`)
+  const ringOffset = () => view.evaluate<number>(`parseFloat(getComputedStyle(
+    document.querySelector(${JSON.stringify(`${button} circle:last-of-type`)})
+  ).strokeDashoffset)`)
   await waitFor(async () => await opacity() === '0', 'the scroll button to start hidden')
+  const startOffset = await ringOffset()
   await view.evaluate('window.scrollTo({ behavior: "instant", top: 300 })')
   await waitFor(async () => await opacity() === '1', 'the scroll button to appear')
+  await waitFor(async () => await ringOffset() < startOffset, 'the progress ring to fill')
   await view.click(button, { timeout: 4_000 })
   await waitFor(() => view.evaluate<boolean>('window.scrollY <= 1'), 'the page to scroll to the top')
 }, 15_000)

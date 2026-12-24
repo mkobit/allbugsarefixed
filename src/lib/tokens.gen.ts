@@ -83,6 +83,7 @@ export type ColorToken =
   | '--color-ui-icon-faint'
   | '--color-ui-on-accent'
   | '--color-ui-ring-offset'
+  | '--color-ui-shadow'
   | '--color-ui-surface-hover'
   | '--color-ui-surface-raised'
   | '--color-ui-text-dim'
@@ -255,6 +256,10 @@ export const tokenNames = {
   colorUiOnAccent: '--color-ui-on-accent',
   /** white */
   colorUiRingOffset: '--color-ui-ring-offset',
+  /** Changelog category badges.
+      The -os-dark set follows the operating system preference, not the theme toggle,
+      which keeps the rendering of the former Tailwind dark: utilities. */
+  colorUiShadow: '--color-ui-shadow',
   /** gray-100 */
   colorUiSurfaceHover: '--color-ui-surface-hover',
   /** white */
@@ -385,6 +390,7 @@ export const tokenVars = {
   colorUiIconFaint: 'var(--color-ui-icon-faint)',
   colorUiOnAccent: 'var(--color-ui-on-accent)',
   colorUiRingOffset: 'var(--color-ui-ring-offset)',
+  colorUiShadow: 'var(--color-ui-shadow)',
   colorUiSurfaceHover: 'var(--color-ui-surface-hover)',
   colorUiSurfaceRaised: 'var(--color-ui-surface-raised)',
   colorUiTextDim: 'var(--color-ui-text-dim)',
@@ -859,6 +865,11 @@ export const tokens = {
       light: '#fff',
       name: '--color-ui-ring-offset',
       var: 'var(--color-ui-ring-offset)',
+    },
+    uiShadow: {
+      light: 'rgba(0, 0, 0, 0.1)',
+      name: '--color-ui-shadow',
+      var: 'var(--color-ui-shadow)',
     },
     uiSurfaceHover: {
       dark: 'oklch(27.8% 0.033 256.848)',

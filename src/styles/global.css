@@ -130,6 +130,7 @@
     --color-ui-ring-offset: #fff; /* white */
     --color-ui-focus-ring: oklch(55.1% 0.027 264.364); /* gray-500 */
     --color-ui-icon-faint: oklch(70.7% 0.022 261.325); /* gray-400 */
+    --color-ui-shadow: rgba(0, 0, 0, 0.1);
 
     /*
       Changelog category badges.

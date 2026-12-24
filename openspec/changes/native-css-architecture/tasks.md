@@ -39,7 +39,7 @@
 
 ## 4. Layout, overlay, and widget modernization
 
-- [ ] 4.1 Migrate `src/components/ui/ScrollProgress.tsx` to native CSS scroll-driven animations (`animation-timeline: scroll()`) with a colocated `.module.css` file, and update `tests/e2e/ui/scroll-progress.spec.ts` to test without Tailwind utility class mutations.
+- [x] 4.1 Migrate `src/components/ui/ScrollProgress.tsx` to native CSS scroll-driven animations (`animation-timeline: scroll()`) with a colocated `.module.css` file, and update `tests/e2e/ui/scroll-progress.spec.ts` to test without Tailwind utility class mutations.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test:e2e` pass.
 - [ ] 4.2 Migrate `src/components/Lightbox.tsx`, `src/components/Gallery.tsx`, and `src/components/PostImageLightbox.tsx` from `@headlessui/react` and `tailwind-variants` to native HTML `<dialog>` with `@starting-style` transitions, `@container` queries, and colocated `.module.css` files.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run build` pass; `rg "tailwind-variants" src/components/Lightbox.tsx src/components/Gallery.tsx src/components/PostImageLightbox.tsx` returns no matches.
