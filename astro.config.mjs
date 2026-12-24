@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
-import tailwindcss from '@tailwindcss/vite'
 import rehypeSlug from 'rehype-slug'
 import remarkReadingTime from 'remark-reading-time'
 import { remarkStripScratch } from './src/lib/remark/remark-strip-scratch.ts'
@@ -66,7 +65,13 @@ export default defineConfig({
     responsiveStyles: true,
   },
   vite: {
-    plugins: [tailwindcss()],
+    // Lightning CSS transforms and minifies all stylesheets, CSS Modules included.
+    css: {
+      transformer: 'lightningcss',
+    },
+    build: {
+      cssMinify: 'lightningcss',
+    },
     optimizeDeps: {
       include: ['leaflet'],
     },
