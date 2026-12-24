@@ -94,7 +94,14 @@ test('Homepage shows the header and main content with brand styling @live-safe',
   await view.navigate(siteUrl('/').href)
   expect(await view.evaluate('document.querySelector("header")?.checkVisibility()')).toBe(true)
   expect(await view.evaluate('document.querySelector("main")?.checkVisibility()')).toBe(true)
-  expect(await view.evaluate('document.querySelector("header")?.classList.contains("bg-brand-surface")')).toBe(true)
+  // The header background is the surface token, not the transparent default.
+  expect(await view.evaluate(`(() => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    probe.style.backgroundColor = 'var(--color-brand-surface)'
+    const surface = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return getComputedStyle(document.querySelector('header')).backgroundColor === surface
+  })()`)).toBe(true)
 })
 
 test('Robots rules block AI crawlers and allow other crawlers @live-safe', async () => {
