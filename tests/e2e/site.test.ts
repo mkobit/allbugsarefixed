@@ -74,6 +74,28 @@ async function waitFor(check: () => Promise<boolean>, description: string): Prom
   throw new Error(`Timed out waiting for ${description}`)
 }
 
+async function emulateColorScheme(view: WebView, scheme: 'dark' | 'light'): Promise<void> {
+  await view.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] })
+}
+
+// Islands with `client:visible` hydrate only after they come into view.
+async function hydrateIslands(view: WebView): Promise<void> {
+  await waitFor(() => view.evaluate<boolean>(`(() => {
+    const pending = [...document.querySelectorAll('astro-island[ssr]')]
+    pending[0]?.firstElementChild?.scrollIntoView({ behavior: 'instant', block: 'center' })
+    // Lazy icons show a fallback element until their chunk loads.
+    return pending.length === 0 && !document.querySelector('[class*="_fallback"]')
+  })()`), 'all islands to hydrate')
+}
+
+// The colors of every element outside third-party drawings, which follow no site style sheet.
+const colorSnapshot = `[...document.querySelectorAll('body, body *:not(svg *, img, canvas, .echart-container *, astro-dev-toolbar)')]
+  .map(element => {
+    const style = getComputedStyle(element)
+    return [element.localName + '.' + element.getAttribute('class'), style.color, style.backgroundColor,
+      style.borderTopColor, style.borderBottomColor].join(' | ')
+  })`
+
 test('Homepage loads with the correct title @live-safe', async () => {
   using view = newView()
   await view.navigate(siteUrl('/').href)
@@ -191,6 +213,29 @@ test('The footer and changelog badges follow the stored site theme @live-safe', 
   expect(dark[0]).not.toBe(light[0])
   expect(dark[1]).not.toBe(light[1])
 })
+
+test('Every element follows the site theme and not the operating system theme @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/').href)
+
+  for (const path of ['/', '/blog/2024-05-20_tech-demo/', '/changelog/']) {
+    for (const theme of ['light', 'dark'] as const) {
+      const colors = []
+      for (const system of ['light', 'dark'] as const) {
+        await emulateColorScheme(view, system)
+        await view.evaluate(`(localStorage.setItem('theme', '${theme}'), true)`)
+        await view.navigate(siteUrl(path).href)
+        await hydrateIslands(view)
+        // Read the final colors, not a frame of a color transition.
+        await view.evaluate(`(document.head.appendChild(document.createElement('style')).textContent =
+          '* { transition: none !important; animation: none !important }', true)`)
+        colors.push(await view.evaluate<string[]>(colorSnapshot))
+      }
+      expect({ colors: colors[1], path, theme }).toEqual({ colors: colors[0], path, theme })
+    }
+  }
+  await view.evaluate('(localStorage.removeItem("theme"), true)')
+}, 60_000)
 
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()

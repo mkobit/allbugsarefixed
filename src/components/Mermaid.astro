@@ -18,17 +18,12 @@ const { code } = Astro.props;
       margin-block: 2rem;
       padding: 1rem;
       overflow-x: auto;
-      border: 1px solid var(--color-palette-gray-100);
+      border: 1px solid light-dark(var(--color-palette-gray-100), color-mix(in oklab, var(--color-palette-white) 5%, transparent));
       border-radius: 0.75rem;
-      background-color: var(--color-palette-white);
+      background-color: light-dark(var(--color-palette-white), var(--color-brand-surface));
       box-shadow:
         0 1px 3px 0 var(--color-ui-shadow),
         0 1px 2px -1px var(--color-ui-shadow);
-
-      @media (prefers-color-scheme: dark) {
-        border-color: color-mix(in oklab, var(--color-palette-white) 5%, transparent);
-        background-color: var(--color-brand-surface);
-      }
     }
   }
 </style>
@@ -36,24 +31,37 @@ const { code } = Astro.props;
 <script>
   import mermaid from 'mermaid'
 
-  // Initialize mermaid
-  // We check for the theme to set basic config
-  function initMermaid() {
-    const isDark = document.documentElement.classList.contains('dark')
+  // Mermaid replaces the source text with an SVG, so keep the source to render again.
+  const sources = Array.from(document.querySelectorAll('.mermaid'), element =>
+    ({ element: element as HTMLElement, code: element.textContent ?? '' }))
+  const isDark = () => document.documentElement.classList.contains('dark')
+
+  let renderedDark: boolean | undefined
+  let queue = Promise.resolve()
+
+  // Mermaid writes its theme colors into the SVG, so a theme change needs a new render.
+  async function render() {
+    const dark = isDark()
+    if (dark === renderedDark) return
+    renderedDark = dark
+
+    for (const { element, code } of sources) {
+      element.textContent = code
+      element.removeAttribute('data-processed')
+    }
     mermaid.initialize({
-      startOnLoad: true,
-      theme: isDark ? 'dark' : 'default',
+      startOnLoad: false,
+      theme: dark ? 'dark' : 'default',
       securityLevel: 'loose', // Needed for some interactions, but 'strict' is safer. 'loose' for demo.
       fontFamily: 'inherit',
     })
-  mermaid.run() // Re-run if needed for dynamic content, but startOnLoad handles initial.
-}
+    await mermaid.run({ nodes: sources.map(({ element }) => element) })
+  }
 
-  // Initial load
-  initMermaid()
+  const scheduleRender = () => {
+    queue = queue.then(render).catch(error => console.error(error))
+  }
 
-  // Watch for theme changes to re-render diagrams (Mermaid requires re-render for theme change usually)
-  // Re-rendering mermaid is tricky without full reload or component re-mount.
-  // For this simple demo, we settle for initial load theme.
-  // Advanced: we could clear the div and re-insert code, then call mermaid.run().
+  scheduleRender()
+  new MutationObserver(scheduleRender).observe(document.documentElement, { attributeFilter: ['class'] })
 </script>

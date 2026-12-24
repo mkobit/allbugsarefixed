@@ -23,17 +23,12 @@
     gap: 1rem;
     margin-block: 1rem;
     padding: 1rem;
-    border: 1px solid var(--color-palette-gray-100);
+    border: 1px solid light-dark(var(--color-palette-gray-100), var(--color-palette-gray-800));
     border-radius: 0.75rem;
-    background-color: var(--color-palette-white);
+    background-color: light-dark(var(--color-palette-white), var(--color-palette-gray-900));
     box-shadow:
       0 1px 3px 0 var(--color-ui-shadow),
       0 1px 2px -1px var(--color-ui-shadow);
-
-    @media (prefers-color-scheme: dark) {
-      border-color: var(--color-palette-gray-800);
-      background-color: var(--color-palette-gray-900);
-    }
   }
 
   .inlineIcon,
