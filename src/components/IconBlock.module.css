@@ -45,6 +45,11 @@
     }
   }
 
+  /* The icon takes part in the block layout, not its wrapper. */
+  .slot {
+    display: contents;
+  }
+
   .icon {
     inline-size: 2rem;
     block-size: 2rem;
@@ -65,6 +70,7 @@
     font-weight: 500;
     --_line-height: calc(1.25 / 0.875);
     line-height: var(--_line-height);
+    text-align: center;
   }
 
   @keyframes pulse {

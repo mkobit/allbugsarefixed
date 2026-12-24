@@ -83,13 +83,13 @@ async function hydrateIslands(view: WebView): Promise<void> {
   await waitFor(() => view.evaluate<boolean>(`(() => {
     const pending = [...document.querySelectorAll('astro-island[ssr]')]
     pending[0]?.firstElementChild?.scrollIntoView({ behavior: 'instant', block: 'center' })
-    // Lazy icons show a fallback element until their chunk loads.
-    return pending.length === 0 && !document.querySelector('[class*="_fallback"]')
+    // Lazy icons and the theme control show a placeholder until they are ready.
+    return pending.length === 0 && !document.querySelector('[class*="_fallback"], [class*="_themePlaceholder"]')
   })()`), 'all islands to hydrate')
 }
 
 // The colors of every element outside third-party drawings, which follow no site style sheet.
-const colorSnapshot = `[...document.querySelectorAll('body, body *:not(svg *, img, canvas, .echart-container *, astro-dev-toolbar)')]
+const colorSnapshot = `[...document.querySelectorAll('body, body *:not(svg *, img, canvas, .echart-container *, .mermaid *, .mermaidTooltip)')]
   .map(element => {
     const style = getComputedStyle(element)
     return [element.localName + '.' + element.getAttribute('class'), style.color, style.backgroundColor,
@@ -237,6 +237,27 @@ test('Every element follows the site theme and not the operating system theme @l
   await view.evaluate('(localStorage.removeItem("theme"), true)')
 }, 60_000)
 
+test('The demo icon blocks keep their icons and size through hydration @live-safe', async () => {
+  using view = new WebView({ backend: 'chrome', height: 844, width: 390 })
+  await view.navigate(siteUrl('/blog/2024-05-20_tech-demo/').href)
+  const blocks = () => view.evaluate<{ height: number, icons: number }[]>(`[...document.querySelectorAll('[data-variant][class*="_block"]')]
+    .map(block => ({ height: block.getBoundingClientRect().height, icons: block.querySelectorAll('svg').length }))`)
+
+  const before = await blocks()
+  expect(before.map(block => block.icons)).toEqual([1, 1, 1, 1])
+  await hydrateIslands(view)
+  expect(await blocks()).toEqual(before)
+}, 15_000)
+
+test('Mermaid fences render as diagrams @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/blog/2024-05-20_tech-demo/').href)
+  await waitFor(
+    () => view.evaluate<boolean>(`document.querySelectorAll('.mermaid > svg').length === 2`),
+    'two diagrams to render',
+  )
+})
+
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/blog/').href)
@@ -315,6 +336,11 @@ test('The table of contents is a disclosure on narrow screens and a sidebar on w
     await waitFor(
       () => view.evaluate<boolean>(`document.querySelector('${toc}')?.closest('astro-island')?.hasAttribute('ssr') === false`),
       'the table of contents to hydrate',
+    )
+    // A diagram that renders during the scroll moves the target.
+    await waitFor(
+      () => view.evaluate<boolean>(`document.querySelectorAll('.mermaid > svg').length === 2`),
+      'the diagrams to render',
     )
     if (presentation === 'details') await view.click(`${toc} summary`)
     // `click` does not scroll, and the last link of an open list is below the fold.
