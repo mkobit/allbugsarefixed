@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Lightbox, type LightboxImage } from './Lightbox'
+import { findPostImages } from '../lib/post-images'
 import styles from './PostImageLightbox.module.css'
 
 export interface PostImageLightboxProps {
@@ -7,7 +8,6 @@ export interface PostImageLightboxProps {
 }
 
 const DEFAULT_CONTAINER_SELECTOR = '.article-prose'
-const IMAGE_SELECTOR = 'img[data-image-component="true"]'
 const GALLERY_SELECTOR = '[data-gallery]'
 const TRIGGER_ATTR = 'data-lightbox-trigger'
 
@@ -20,7 +20,7 @@ export function PostImageLightbox({ containerSelector = DEFAULT_CONTAINER_SELECT
     const container = document.querySelector(containerSelector)
     if (!container) return
 
-    const candidates = Array.from(container.querySelectorAll<HTMLImageElement>(IMAGE_SELECTOR)).filter(
+    const candidates = findPostImages(container).filter(
       img => !img.closest(GALLERY_SELECTOR) && !img.closest(`[${TRIGGER_ATTR}]`),
     )
 
