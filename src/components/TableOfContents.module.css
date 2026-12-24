@@ -1,16 +1,33 @@
 @layer components {
   .title {
-    margin-block-end: 0.5rem;
-    color: var(--color-palette-gray-900);
+    color: var(--color-brand-text);
     font-size: 0.875rem;
     font-weight: 600;
     --_line-height: calc(1.25 / 0.875);
     line-height: var(--_line-height);
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
 
-    @media (prefers-color-scheme: dark) {
-      color: var(--color-palette-gray-100);
+  .disclosure {
+    border: 1px solid var(--color-ui-border);
+    border-radius: 0.625rem;
+
+    > .title {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+    }
+
+    > .list {
+      padding: 0 1rem 0.75rem;
+    }
+  }
+
+  .rail {
+    display: none;
+
+    > .title {
+      margin-block-end: 0.5rem;
     }
   }
 
@@ -25,10 +42,13 @@
   }
 
   .item {
+    padding-inline-start: 0.5rem;
     border-inline-start: 2px solid transparent;
-    transition-property: color, background-color, border-color;
-    transition-duration: 200ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:where([data-depth='3']) {
+      padding-inline-start: 1.5rem;
+    }
 
     &:where([data-active='true']) {
       border-color: var(--color-brand-primary);
@@ -43,14 +63,8 @@
 
   .link {
     display: block;
-    color: var(--color-palette-gray-600);
-    transition-property: color, background-color, border-color;
-    transition-duration: 200ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-
-    @media (prefers-color-scheme: dark) {
-      color: var(--color-palette-gray-400);
-    }
+    color: var(--color-ui-text-muted);
+    transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1);
 
     @media (hover: hover) {
       &:hover {
@@ -61,5 +75,20 @@
 
   .item[data-active='true'] > .link {
     color: var(--color-brand-primary);
+  }
+
+  /*
+    The article page is the nearest inline-size container. A wide article has a sidebar, so the list stays open.
+    The query has no container name, because CSS Modules renames container names.
+    Keep this width equal to the one in the article page.
+  */
+  @container (width >= 56rem) {
+    .disclosure {
+      display: none;
+    }
+
+    .rail {
+      display: block;
+    }
   }
 }

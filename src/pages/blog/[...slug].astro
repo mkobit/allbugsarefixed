@@ -53,8 +53,7 @@ const wordCount = readingTimeData?.words;
 <Layout title={entry.data.title}>
   <article class="post">
     <div class="columns">
-      {/* Main Content Column */}
-      <div class="main">
+      <div class="intro">
         <PostHeader title={entry.data.title} pubDate={Temporal.PlainDate.from(entry.data.pubDate)} />
 
         {/* Post Metadata & Labels */}
@@ -65,29 +64,31 @@ const wordCount = readingTimeData?.words;
             {entry.data.labels?.map((label: string) => <LabelBadge client:visible id={label} />)}
           </div>
 
-          <div class="status">
-            {
-              entry.data.visibility !== 'visible' && (
+          {
+            entry.data.visibility !== 'visible' && (
+              <div class="status">
                 <span class="visibility">
                   {entry.data.visibility}
                 </span>
-              )
-            }
-          </div>
+              </div>
+            )
+          }
         </div>
+      </div>
 
+      {/* Before the body in source order: a disclosure in one column, a sidebar in two columns. */}
+      <div class="sidebar">
+        <div class="sticky">
+          <TableOfContents headings={headings} client:visible />
+        </div>
+      </div>
+
+      <div class="main">
         <div class="article-prose">
           <Content components={{ ...MDXComponents, Mermaid, Latex }} />
         </div>
 
         <PostImageLightbox client:idle />
-      </div>
-
-      {/* Sidebar / TOC Column - Hidden on mobile */}
-      <div class="sidebar">
-        <div class="sticky">
-          <TableOfContents headings={headings} client:visible />
-        </div>
       </div>
     </div>
 
@@ -102,41 +103,36 @@ const wordCount = readingTimeData?.words;
     .post {
       position: relative;
       inline-size: 100%;
+      container-type: inline-size;
     }
 
+    /* The layout container supplies the inline padding. */
     .columns {
       display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 2rem;
-      max-inline-size: 80rem;
+      grid-template-columns: minmax(0, 1fr);
+      max-inline-size: 44rem;
       margin-inline: auto;
-      padding-inline: 1rem;
+    }
 
-      @media (width >= 40rem) {
-        padding-inline: 1.5rem;
-      }
-
-      @media (width >= 64rem) {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        padding-inline: 2rem;
-      }
+    /* Keep jump targets below the sticky site header. */
+    .article-prose :global([id]) {
+      scroll-margin-block-start: 5rem;
     }
 
     .summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       margin-block-end: 2rem;
       padding-block-end: 2rem;
-      border-block-end: 1px solid var(--color-palette-gray-100);
-
-      @media (prefers-color-scheme: dark) {
-        border-color: var(--color-palette-gray-800);
-      }
+      border-block-end: 1px solid var(--color-ui-border);
     }
 
     .labels {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
-      margin-block-start: 1rem;
     }
 
     .status {
@@ -159,26 +155,43 @@ const wordCount = readingTimeData?.words;
     }
 
     .sidebar {
-      display: none;
-    }
-
-    .sticky {
-      position: sticky;
-      inset-block-start: 6rem;
+      margin-block-end: 2rem;
     }
 
     .spacer {
       block-size: 6rem;
     }
 
-    @media (width >= 64rem) {
+    /* Keep this width equal to the one in TableOfContents.module.css. */
+    @container (width >= 56rem) {
+      .columns {
+        grid-template-areas:
+          'intro toc'
+          'body toc';
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        grid-template-rows: auto 1fr;
+        column-gap: 2rem;
+        max-inline-size: none;
+      }
+
+      .intro {
+        grid-area: intro;
+      }
+
       .main {
-        grid-column: span 9 / span 9;
+        grid-area: body;
       }
 
       .sidebar {
-        display: block;
-        grid-column: span 3 / span 3;
+        grid-area: toc;
+        margin-block-end: 0;
+      }
+
+      .sticky {
+        position: sticky;
+        inset-block-start: 6rem;
+        max-block-size: calc(100svh - 7rem);
+        overflow-y: auto;
       }
     }
   }
