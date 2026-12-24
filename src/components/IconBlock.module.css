@@ -1,0 +1,116 @@
+@layer components {
+  .block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--_border);
+    border-radius: 0.5rem;
+    background-color: var(--_bg);
+
+    &:where([data-variant='default']) {
+      --_bg: var(--color-palette-gray-050);
+      --_border: var(--color-palette-gray-200);
+      --_fg: var(--color-palette-gray-500);
+    }
+
+    &:where([data-variant='brand']) {
+      --_bg: var(--color-palette-purple-050);
+      --_border: var(--color-palette-purple-100);
+      --_fg: var(--color-brand-primary);
+    }
+
+    &:where([data-variant='danger']) {
+      --_bg: var(--color-palette-red-050);
+      --_border: var(--color-palette-red-100);
+      --_fg: var(--color-palette-red-500);
+    }
+
+    &:where([data-variant='info']) {
+      --_bg: var(--color-palette-blue-050);
+      --_border: var(--color-palette-blue-100);
+      --_fg: var(--color-palette-blue-500);
+    }
+
+    &:where([data-variant='success']) {
+      --_bg: var(--color-palette-green-050);
+      --_border: var(--color-palette-green-100);
+      --_fg: var(--color-palette-green-500);
+    }
+
+    &:where([data-variant='warning']) {
+      --_bg: var(--color-palette-yellow-050);
+      --_border: var(--color-palette-yellow-100);
+      --_fg: var(--color-palette-yellow-500);
+    }
+
+    /* Dark values follow the operating system, as the former Tailwind dark: utilities did. */
+    @media (prefers-color-scheme: dark) {
+      &:where([data-variant='default']) {
+        --_bg: var(--color-palette-gray-800);
+        --_border: var(--color-palette-gray-700);
+      }
+
+      &:where([data-variant='brand']) {
+        --_bg: color-mix(in oklab, var(--color-palette-purple-900) 20%, transparent);
+        --_border: var(--color-palette-purple-800);
+      }
+
+      &:where([data-variant='danger']) {
+        --_bg: color-mix(in oklab, var(--color-palette-red-900) 20%, transparent);
+        --_border: var(--color-palette-red-800);
+      }
+
+      &:where([data-variant='info']) {
+        --_bg: color-mix(in oklab, var(--color-palette-blue-900) 20%, transparent);
+        --_border: var(--color-palette-blue-800);
+      }
+
+      &:where([data-variant='success']) {
+        --_bg: color-mix(in oklab, var(--color-palette-green-900) 20%, transparent);
+        --_border: var(--color-palette-green-800);
+      }
+
+      &:where([data-variant='warning']) {
+        --_bg: color-mix(in oklab, var(--color-palette-yellow-900) 20%, transparent);
+        --_border: var(--color-palette-yellow-800);
+      }
+    }
+  }
+
+  .icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin-block-end: 0.5rem;
+    color: var(--_fg);
+  }
+
+  .fallback {
+    border-radius: calc(infinity * 1px);
+    background-color: var(--color-palette-gray-300);
+    opacity: 0.5;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-palette-gray-600);
+    }
+  }
+
+  .label {
+    color: var(--color-palette-gray-900);
+    font-size: 0.875rem;
+    font-weight: 500;
+    --_line-height: calc(1.25 / 0.875);
+    line-height: var(--_line-height);
+
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-palette-gray-100);
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

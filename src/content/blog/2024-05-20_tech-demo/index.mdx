@@ -14,6 +14,7 @@ import Map from '../../../components/PigeonMap';
 import { demoMapData } from './map-data';
 import { csvParse } from 'd3-dsv';
 import rawData from './data.csv?raw';
+import demo from './demo.module.css';
 import {
 Zap,
 ShieldCheck,
@@ -52,7 +53,7 @@ This page documents the custom components and Markdown features available for us
 
 Import icons from **Lucide React**, or pass icon names as strings (resolved dynamically). Use the `IconBlock` component to create featured icon grids with consistent styling.
 
-<div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+<div className={demo.iconGrid}>
   <IconBlock client:visible icon={Zap} label="Component reference" variant="warning" />
   <IconBlock client:visible icon="activity" label="String icon name" variant="info" />
   <IconBlock client:visible icon={ShieldCheck} label="Secure" variant="success" />
@@ -61,17 +62,17 @@ Import icons from **Lucide React**, or pass icon names as strings (resolved dyna
 
 ### Inline icons
 
-Render icons inline with text by adjusting `className` properties. For example, <Cpu className="inline-block w-4 h-4 text-red-500 align-text-bottom" /> **CPU usage** or <Globe className="inline-block w-4 h-4 text-blue-400 align-text-bottom" /> **Network status**.
+Render icons inline with text by adjusting `className` properties. For example, <Cpu className={demo.inlineIcon} data-color="red" /> **CPU usage** or <Globe className={demo.inlineIcon} data-color="blue" /> **Network status**.
 
 ### Icon palette
 
 Example of an ad-hoc flex container for icons:
 
-<div className="flex flex-wrap gap-4 my-4 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
-  <Server className="text-gray-400" />
-  <Database className="text-pink-500" />
-  <Cloud className="text-sky-400" />
-  <Code className="text-brand-primary" />
+<div className={demo.palette}>
+  <Server className={demo.paletteIcon} data-color="gray" />
+  <Database className={demo.paletteIcon} data-color="pink" />
+  <Cloud className={demo.paletteIcon} data-color="sky" />
+  <Code className={demo.paletteIcon} data-color="brand" />
 </div>
 
 ## Callouts

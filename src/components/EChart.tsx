@@ -3,6 +3,7 @@ import type { EChartsOption } from 'echarts'
 import { getThemeColor } from '../lib/theme'
 import { useECharts } from '../hooks/useECharts'
 import { useDarkMode } from '../hooks/useDarkMode'
+import styles from './EChart.module.css'
 
 interface EChartProps {
   readonly options: EChartsOption
@@ -32,7 +33,7 @@ export default function EChart({ options, height = '400px', width = '100%' }: Re
     <div
       ref={chartRef}
       style={{ height, width }}
-      className="echart-container my-8 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-white/5 bg-white dark:bg-brand-surface/50"
+      className={`echart-container ${styles.chart}`}
     />
   )
 }

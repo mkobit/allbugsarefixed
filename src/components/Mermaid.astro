@@ -6,11 +6,32 @@ interface Props {
 const { code } = Astro.props;
 ---
 
-<div
-  class="mermaid my-8 bg-white dark:bg-brand-surface p-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex justify-center overflow-x-auto"
->
+<div class="mermaid diagram">
   {code}
 </div>
+
+<style>
+  @layer components {
+    .diagram {
+      display: flex;
+      justify-content: center;
+      margin-block: 2rem;
+      padding: 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--color-palette-gray-100);
+      border-radius: 0.75rem;
+      background-color: var(--color-palette-white);
+      box-shadow:
+        0 1px 3px 0 var(--color-ui-shadow),
+        0 1px 2px -1px var(--color-ui-shadow);
+
+      @media (prefers-color-scheme: dark) {
+        border-color: color-mix(in oklab, var(--color-palette-white) 5%, transparent);
+        background-color: var(--color-brand-surface);
+      }
+    }
+  }
+</style>
 
 <script>
   import mermaid from 'mermaid'

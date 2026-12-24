@@ -17,11 +17,26 @@ const html = katex.renderToString(formula, {
 {
   inline
     ? (
-        <span set:html={html} class="inline-block" />
+        <span set:html={html} class="formula" />
       )
     : (
-        <div class="overflow-x-auto overflow-y-hidden my-4 text-center max-w-full">
-          <span set:html={html} class="inline-block" />
+        <div class="display">
+          <span set:html={html} class="formula" />
         </div>
       )
 }
+
+<style>
+  @layer components {
+    .formula {
+      display: inline-block;
+    }
+
+    .display {
+      max-inline-size: 100%;
+      margin-block: 1rem;
+      overflow: auto hidden;
+      text-align: center;
+    }
+  }
+</style>

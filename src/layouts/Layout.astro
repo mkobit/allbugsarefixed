@@ -50,10 +50,10 @@ const allPosts = sortedPosts.map((post: CollectionEntry<'blog'>) => ({
     </title>
     <ThemeInit />
   </head>
-  <body class="flex min-h-screen flex-col transition-colors duration-300">
+  <body class="page">
     <Header client:load allPosts={allPosts} currentPath={Astro.url.pathname} />
 
-    <main class="w-full min-w-0 flex-1 py-8 md:py-12">
+    <main class="content">
       <Container>
         <slot />
       </Container>
@@ -62,3 +62,27 @@ const allPosts = sortedPosts.map((post: CollectionEntry<'blog'>) => ({
     <Footer client:only="react" />
   </body>
 </html>
+
+<style>
+  @layer components {
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-block-size: 100vh;
+      transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+      transition-duration: 300ms;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .content {
+      flex: 1;
+      inline-size: 100%;
+      min-inline-size: 0;
+      padding-block: 2rem;
+
+      @media (width >= 48rem) {
+        padding-block: 3rem;
+      }
+    }
+  }
+</style>
