@@ -132,6 +132,11 @@
     --color-ui-icon-faint: oklch(70.7% 0.022 261.325); /* gray-400 */
     --color-ui-shadow: rgba(0, 0, 0, 0.1);
 
+    /* Lightbox overlay, the same in both themes */
+    --color-lightbox-scrim: oklab(0% 0 0 / 0.8);
+    --color-lightbox-control: oklab(0% 0 0 / 0.4);
+    --color-lightbox-control-hover: oklab(0% 0 0 / 0.6);
+
     /*
       Changelog category badges.
       The -os-dark set follows the operating system preference, not the theme toggle,

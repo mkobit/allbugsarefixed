@@ -60,6 +60,9 @@ export type ColorToken =
   | '--color-code-shadow'
   | '--color-code-success'
   | '--color-code-title'
+  | '--color-lightbox-control'
+  | '--color-lightbox-control-hover'
+  | '--color-lightbox-scrim'
   | '--color-prose-bold'
   | '--color-prose-bullets'
   | '--color-prose-captions'
@@ -222,6 +225,12 @@ export const tokenNames = {
   colorCodeShadow: '--color-code-shadow',
   colorCodeSuccess: '--color-code-success',
   colorCodeTitle: '--color-code-title',
+  colorLightboxControl: '--color-lightbox-control',
+  /** Changelog category badges.
+      The -os-dark set follows the operating system preference, not the theme toggle,
+      which keeps the rendering of the former Tailwind dark: utilities. */
+  colorLightboxControlHover: '--color-lightbox-control-hover',
+  colorLightboxScrim: '--color-lightbox-scrim',
   colorProseBold: '--color-prose-bold',
   colorProseBullets: '--color-prose-bullets',
   colorProseCaptions: '--color-prose-captions',
@@ -256,9 +265,7 @@ export const tokenNames = {
   colorUiOnAccent: '--color-ui-on-accent',
   /** white */
   colorUiRingOffset: '--color-ui-ring-offset',
-  /** Changelog category badges.
-      The -os-dark set follows the operating system preference, not the theme toggle,
-      which keeps the rendering of the former Tailwind dark: utilities. */
+  /** Lightbox overlay, the same in both themes */
   colorUiShadow: '--color-ui-shadow',
   /** gray-100 */
   colorUiSurfaceHover: '--color-ui-surface-hover',
@@ -367,6 +374,9 @@ export const tokenVars = {
   colorCodeShadow: 'var(--color-code-shadow)',
   colorCodeSuccess: 'var(--color-code-success)',
   colorCodeTitle: 'var(--color-code-title)',
+  colorLightboxControl: 'var(--color-lightbox-control)',
+  colorLightboxControlHover: 'var(--color-lightbox-control-hover)',
+  colorLightboxScrim: 'var(--color-lightbox-scrim)',
   colorProseBold: 'var(--color-prose-bold)',
   colorProseBullets: 'var(--color-prose-bullets)',
   colorProseCaptions: 'var(--color-prose-captions)',
@@ -732,6 +742,21 @@ export const tokens = {
       light: 'oklch(87.2% 0.01 258.338)',
       name: '--color-code-title',
       var: 'var(--color-code-title)',
+    },
+    lightboxControl: {
+      light: 'oklab(0% 0 0 / 0.4)',
+      name: '--color-lightbox-control',
+      var: 'var(--color-lightbox-control)',
+    },
+    lightboxControlHover: {
+      light: 'oklab(0% 0 0 / 0.6)',
+      name: '--color-lightbox-control-hover',
+      var: 'var(--color-lightbox-control-hover)',
+    },
+    lightboxScrim: {
+      light: 'oklab(0% 0 0 / 0.8)',
+      name: '--color-lightbox-scrim',
+      var: 'var(--color-lightbox-scrim)',
     },
     proseBold: {
       dark: '#fff',

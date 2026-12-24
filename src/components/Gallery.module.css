@@ -1,0 +1,38 @@
+@layer components {
+  .frame {
+    container: gallery / inline-size;
+    margin-block: 1.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    img {
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      object-fit: cover;
+    }
+  }
+
+  .trigger {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    text-align: start;
+    cursor: zoom-in;
+  }
+
+  @container gallery (min-width: 36rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
