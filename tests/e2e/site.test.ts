@@ -169,6 +169,29 @@ test('The copy button copies the code of its block @live-safe', async () => {
   expect(await view.evaluate(`document.querySelector(${JSON.stringify(button)}).dataset.copied`)).toBe('true')
 })
 
+test('The footer and changelog badges follow the stored site theme @live-safe', async () => {
+  using view = newView()
+  await view.navigate(siteUrl('/changelog/').href)
+  // The stored theme applies on the next page load, without a race against island hydration.
+  const colorsFor = async (theme: 'dark' | 'light') => {
+    await view.evaluate(`(localStorage.setItem('theme', '${theme}'), true)`)
+    await view.navigate(siteUrl('/changelog/').href)
+    // Wait for the new document, not only for a footer, which the previous document also has.
+    await waitFor(() => view.evaluate<boolean>(
+      `document.documentElement.classList.contains('dark') === ${theme === 'dark'} && !!document.querySelector('footer')`,
+    ), `the ${theme} page to render`)
+    return view.evaluate<string[]>(`['footer', '[data-category]'].map(
+      selector => getComputedStyle(document.querySelector(selector)).backgroundColor
+    )`)
+  }
+
+  const light = await colorsFor('light')
+  const dark = await colorsFor('dark')
+  await view.evaluate('(localStorage.removeItem("theme"), true)')
+  expect(dark[0]).not.toBe(light[0])
+  expect(dark[1]).not.toBe(light[1])
+})
+
 test('Blog index links to valid posts @local-only', async () => {
   using view = newView()
   await view.navigate(siteUrl('/blog/').href)

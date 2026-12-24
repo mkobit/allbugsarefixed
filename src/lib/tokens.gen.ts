@@ -21,29 +21,17 @@ export type ColorToken =
   | '--color-callout-warning-border'
   | '--color-callout-warning-text'
   | '--color-changelog-authoring-bg'
-  | '--color-changelog-authoring-bg-os-dark'
   | '--color-changelog-authoring-border'
-  | '--color-changelog-authoring-border-os-dark'
   | '--color-changelog-authoring-text'
-  | '--color-changelog-authoring-text-os-dark'
   | '--color-changelog-info-bg'
-  | '--color-changelog-info-bg-os-dark'
   | '--color-changelog-info-border'
-  | '--color-changelog-info-border-os-dark'
   | '--color-changelog-info-text'
-  | '--color-changelog-info-text-os-dark'
   | '--color-changelog-platform-bg'
-  | '--color-changelog-platform-bg-os-dark'
   | '--color-changelog-platform-border'
-  | '--color-changelog-platform-border-os-dark'
   | '--color-changelog-platform-text'
-  | '--color-changelog-platform-text-os-dark'
   | '--color-changelog-testing-bg'
-  | '--color-changelog-testing-bg-os-dark'
   | '--color-changelog-testing-border'
-  | '--color-changelog-testing-border-os-dark'
   | '--color-changelog-testing-text'
-  | '--color-changelog-testing-text-os-dark'
   | '--color-code-bg'
   | '--color-code-border'
   | '--color-code-diff-add-bg'
@@ -210,52 +198,28 @@ export const tokenNames = {
   colorCalloutWarningText: '--color-callout-warning-text',
   /** amber-100 */
   colorChangelogAuthoringBg: '--color-changelog-authoring-bg',
-  /** amber-950 */
-  colorChangelogAuthoringBgOsDark: '--color-changelog-authoring-bg-os-dark',
   /** amber-300 */
   colorChangelogAuthoringBorder: '--color-changelog-authoring-border',
-  /** amber-800 */
-  colorChangelogAuthoringBorderOsDark: '--color-changelog-authoring-border-os-dark',
   /** amber-900 */
   colorChangelogAuthoringText: '--color-changelog-authoring-text',
-  /** amber-200 */
-  colorChangelogAuthoringTextOsDark: '--color-changelog-authoring-text-os-dark',
   /** purple-100 */
   colorChangelogInfoBg: '--color-changelog-info-bg',
-  /** purple-950 */
-  colorChangelogInfoBgOsDark: '--color-changelog-info-bg-os-dark',
   /** purple-300 */
   colorChangelogInfoBorder: '--color-changelog-info-border',
-  /** purple-800 */
-  colorChangelogInfoBorderOsDark: '--color-changelog-info-border-os-dark',
   /** purple-900 */
   colorChangelogInfoText: '--color-changelog-info-text',
-  /** purple-200 */
-  colorChangelogInfoTextOsDark: '--color-changelog-info-text-os-dark',
   /** blue-100 */
   colorChangelogPlatformBg: '--color-changelog-platform-bg',
-  /** blue-950 */
-  colorChangelogPlatformBgOsDark: '--color-changelog-platform-bg-os-dark',
   /** blue-300 */
   colorChangelogPlatformBorder: '--color-changelog-platform-border',
-  /** blue-800 */
-  colorChangelogPlatformBorderOsDark: '--color-changelog-platform-border-os-dark',
   /** blue-900 */
   colorChangelogPlatformText: '--color-changelog-platform-text',
-  /** blue-200 */
-  colorChangelogPlatformTextOsDark: '--color-changelog-platform-text-os-dark',
   /** emerald-100 */
   colorChangelogTestingBg: '--color-changelog-testing-bg',
-  /** emerald-950 */
-  colorChangelogTestingBgOsDark: '--color-changelog-testing-bg-os-dark',
   /** emerald-300 */
   colorChangelogTestingBorder: '--color-changelog-testing-border',
-  /** emerald-800 */
-  colorChangelogTestingBorderOsDark: '--color-changelog-testing-border-os-dark',
   /** emerald-900 */
   colorChangelogTestingText: '--color-changelog-testing-text',
-  /** emerald-200 */
-  colorChangelogTestingTextOsDark: '--color-changelog-testing-text-os-dark',
   colorCodeBg: '--color-code-bg',
   colorCodeBorder: '--color-code-border',
   colorCodeDiffAddBg: '--color-code-diff-add-bg',
@@ -275,9 +239,7 @@ export const tokenNames = {
   colorCodeSuccess: '--color-code-success',
   colorCodeTitle: '--color-code-title',
   colorLightboxControl: '--color-lightbox-control',
-  /** Changelog category badges.
-      The -os-dark set follows the operating system preference, not the theme toggle,
-      which keeps the rendering of the former Tailwind dark: utilities. */
+  /** Changelog category badges */
   colorLightboxControlHover: '--color-lightbox-control-hover',
   colorLightboxScrim: '--color-lightbox-scrim',
   colorPaletteBlack: '--color-palette-black',
@@ -434,29 +396,17 @@ export const tokenVars = {
   colorCalloutWarningBorder: 'var(--color-callout-warning-border)',
   colorCalloutWarningText: 'var(--color-callout-warning-text)',
   colorChangelogAuthoringBg: 'var(--color-changelog-authoring-bg)',
-  colorChangelogAuthoringBgOsDark: 'var(--color-changelog-authoring-bg-os-dark)',
   colorChangelogAuthoringBorder: 'var(--color-changelog-authoring-border)',
-  colorChangelogAuthoringBorderOsDark: 'var(--color-changelog-authoring-border-os-dark)',
   colorChangelogAuthoringText: 'var(--color-changelog-authoring-text)',
-  colorChangelogAuthoringTextOsDark: 'var(--color-changelog-authoring-text-os-dark)',
   colorChangelogInfoBg: 'var(--color-changelog-info-bg)',
-  colorChangelogInfoBgOsDark: 'var(--color-changelog-info-bg-os-dark)',
   colorChangelogInfoBorder: 'var(--color-changelog-info-border)',
-  colorChangelogInfoBorderOsDark: 'var(--color-changelog-info-border-os-dark)',
   colorChangelogInfoText: 'var(--color-changelog-info-text)',
-  colorChangelogInfoTextOsDark: 'var(--color-changelog-info-text-os-dark)',
   colorChangelogPlatformBg: 'var(--color-changelog-platform-bg)',
-  colorChangelogPlatformBgOsDark: 'var(--color-changelog-platform-bg-os-dark)',
   colorChangelogPlatformBorder: 'var(--color-changelog-platform-border)',
-  colorChangelogPlatformBorderOsDark: 'var(--color-changelog-platform-border-os-dark)',
   colorChangelogPlatformText: 'var(--color-changelog-platform-text)',
-  colorChangelogPlatformTextOsDark: 'var(--color-changelog-platform-text-os-dark)',
   colorChangelogTestingBg: 'var(--color-changelog-testing-bg)',
-  colorChangelogTestingBgOsDark: 'var(--color-changelog-testing-bg-os-dark)',
   colorChangelogTestingBorder: 'var(--color-changelog-testing-border)',
-  colorChangelogTestingBorderOsDark: 'var(--color-changelog-testing-border-os-dark)',
   colorChangelogTestingText: 'var(--color-changelog-testing-text)',
-  colorChangelogTestingTextOsDark: 'var(--color-changelog-testing-text-os-dark)',
   colorCodeBg: 'var(--color-code-bg)',
   colorCodeBorder: 'var(--color-code-border)',
   colorCodeDiffAddBg: 'var(--color-code-diff-add-bg)',
@@ -691,124 +641,76 @@ export const tokens = {
       var: 'var(--color-callout-warning-text)',
     },
     changelogAuthoringBg: {
+      dark: 'oklch(27.9% 0.077 45.635)',
       light: 'oklch(96.2% 0.059 95.617)',
       name: '--color-changelog-authoring-bg',
       var: 'var(--color-changelog-authoring-bg)',
     },
-    changelogAuthoringBgOsDark: {
-      light: 'oklch(27.9% 0.077 45.635)',
-      name: '--color-changelog-authoring-bg-os-dark',
-      var: 'var(--color-changelog-authoring-bg-os-dark)',
-    },
     changelogAuthoringBorder: {
+      dark: 'oklch(47.3% 0.137 46.201)',
       light: 'oklch(87.9% 0.169 91.605)',
       name: '--color-changelog-authoring-border',
       var: 'var(--color-changelog-authoring-border)',
     },
-    changelogAuthoringBorderOsDark: {
-      light: 'oklch(47.3% 0.137 46.201)',
-      name: '--color-changelog-authoring-border-os-dark',
-      var: 'var(--color-changelog-authoring-border-os-dark)',
-    },
     changelogAuthoringText: {
+      dark: 'oklch(92.4% 0.12 95.746)',
       light: 'oklch(41.4% 0.112 45.904)',
       name: '--color-changelog-authoring-text',
       var: 'var(--color-changelog-authoring-text)',
     },
-    changelogAuthoringTextOsDark: {
-      light: 'oklch(92.4% 0.12 95.746)',
-      name: '--color-changelog-authoring-text-os-dark',
-      var: 'var(--color-changelog-authoring-text-os-dark)',
-    },
     changelogInfoBg: {
+      dark: 'oklch(29.1% 0.149 302.717)',
       light: 'oklch(94.6% 0.033 307.174)',
       name: '--color-changelog-info-bg',
       var: 'var(--color-changelog-info-bg)',
     },
-    changelogInfoBgOsDark: {
-      light: 'oklch(29.1% 0.149 302.717)',
-      name: '--color-changelog-info-bg-os-dark',
-      var: 'var(--color-changelog-info-bg-os-dark)',
-    },
     changelogInfoBorder: {
+      dark: 'oklch(43.8% 0.218 303.724)',
       light: 'oklch(82.7% 0.119 306.383)',
       name: '--color-changelog-info-border',
       var: 'var(--color-changelog-info-border)',
     },
-    changelogInfoBorderOsDark: {
-      light: 'oklch(43.8% 0.218 303.724)',
-      name: '--color-changelog-info-border-os-dark',
-      var: 'var(--color-changelog-info-border-os-dark)',
-    },
     changelogInfoText: {
+      dark: 'oklch(90.2% 0.063 306.703)',
       light: 'oklch(38.1% 0.176 304.987)',
       name: '--color-changelog-info-text',
       var: 'var(--color-changelog-info-text)',
     },
-    changelogInfoTextOsDark: {
-      light: 'oklch(90.2% 0.063 306.703)',
-      name: '--color-changelog-info-text-os-dark',
-      var: 'var(--color-changelog-info-text-os-dark)',
-    },
     changelogPlatformBg: {
+      dark: 'oklch(28.2% 0.091 267.935)',
       light: 'oklch(93.2% 0.032 255.585)',
       name: '--color-changelog-platform-bg',
       var: 'var(--color-changelog-platform-bg)',
     },
-    changelogPlatformBgOsDark: {
-      light: 'oklch(28.2% 0.091 267.935)',
-      name: '--color-changelog-platform-bg-os-dark',
-      var: 'var(--color-changelog-platform-bg-os-dark)',
-    },
     changelogPlatformBorder: {
+      dark: 'oklch(42.4% 0.199 265.638)',
       light: 'oklch(80.9% 0.105 251.813)',
       name: '--color-changelog-platform-border',
       var: 'var(--color-changelog-platform-border)',
     },
-    changelogPlatformBorderOsDark: {
-      light: 'oklch(42.4% 0.199 265.638)',
-      name: '--color-changelog-platform-border-os-dark',
-      var: 'var(--color-changelog-platform-border-os-dark)',
-    },
     changelogPlatformText: {
+      dark: 'oklch(88.2% 0.059 254.128)',
       light: 'oklch(37.9% 0.146 265.522)',
       name: '--color-changelog-platform-text',
       var: 'var(--color-changelog-platform-text)',
     },
-    changelogPlatformTextOsDark: {
-      light: 'oklch(88.2% 0.059 254.128)',
-      name: '--color-changelog-platform-text-os-dark',
-      var: 'var(--color-changelog-platform-text-os-dark)',
-    },
     changelogTestingBg: {
+      dark: 'oklch(26.2% 0.051 172.552)',
       light: 'oklch(95% 0.052 163.051)',
       name: '--color-changelog-testing-bg',
       var: 'var(--color-changelog-testing-bg)',
     },
-    changelogTestingBgOsDark: {
-      light: 'oklch(26.2% 0.051 172.552)',
-      name: '--color-changelog-testing-bg-os-dark',
-      var: 'var(--color-changelog-testing-bg-os-dark)',
-    },
     changelogTestingBorder: {
+      dark: 'oklch(43.2% 0.095 166.913)',
       light: 'oklch(84.5% 0.143 164.978)',
       name: '--color-changelog-testing-border',
       var: 'var(--color-changelog-testing-border)',
     },
-    changelogTestingBorderOsDark: {
-      light: 'oklch(43.2% 0.095 166.913)',
-      name: '--color-changelog-testing-border-os-dark',
-      var: 'var(--color-changelog-testing-border-os-dark)',
-    },
     changelogTestingText: {
+      dark: 'oklch(90.5% 0.093 164.15)',
       light: 'oklch(37.8% 0.077 168.94)',
       name: '--color-changelog-testing-text',
       var: 'var(--color-changelog-testing-text)',
-    },
-    changelogTestingTextOsDark: {
-      light: 'oklch(90.5% 0.093 164.15)',
-      name: '--color-changelog-testing-text-os-dark',
-      var: 'var(--color-changelog-testing-text-os-dark)',
     },
     codeBg: {
       light: 'oklch(21% 0.034 264.665)',

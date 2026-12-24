@@ -55,6 +55,15 @@
     margin-block-start: 0.25rem;
   }
 
+  .intro,
+  .updated,
+  .input::placeholder,
+  .empty,
+  .id,
+  .closed {
+    color: var(--color-ui-text-muted);
+  }
+
   .toolbar {
     display: flex;
     flex-direction: column;
@@ -177,48 +186,24 @@
       --_bg: var(--color-changelog-authoring-bg);
       --_border: var(--color-changelog-authoring-border);
       --_fg: var(--color-changelog-authoring-text);
-
-      @media (prefers-color-scheme: dark) {
-        --_bg: var(--color-changelog-authoring-bg-os-dark);
-        --_border: var(--color-changelog-authoring-border-os-dark);
-        --_fg: var(--color-changelog-authoring-text-os-dark);
-      }
     }
 
     &:where([data-category='info']) {
       --_bg: var(--color-changelog-info-bg);
       --_border: var(--color-changelog-info-border);
       --_fg: var(--color-changelog-info-text);
-
-      @media (prefers-color-scheme: dark) {
-        --_bg: var(--color-changelog-info-bg-os-dark);
-        --_border: var(--color-changelog-info-border-os-dark);
-        --_fg: var(--color-changelog-info-text-os-dark);
-      }
     }
 
     &:where([data-category='platform']) {
       --_bg: var(--color-changelog-platform-bg);
       --_border: var(--color-changelog-platform-border);
       --_fg: var(--color-changelog-platform-text);
-
-      @media (prefers-color-scheme: dark) {
-        --_bg: var(--color-changelog-platform-bg-os-dark);
-        --_border: var(--color-changelog-platform-border-os-dark);
-        --_fg: var(--color-changelog-platform-text-os-dark);
-      }
     }
 
     &:where([data-category='testing']) {
       --_bg: var(--color-changelog-testing-bg);
       --_border: var(--color-changelog-testing-border);
       --_fg: var(--color-changelog-testing-text);
-
-      @media (prefers-color-scheme: dark) {
-        --_bg: var(--color-changelog-testing-bg-os-dark);
-        --_border: var(--color-changelog-testing-border-os-dark);
-        --_fg: var(--color-changelog-testing-text-os-dark);
-      }
     }
   }
 }
