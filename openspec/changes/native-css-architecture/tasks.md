@@ -34,7 +34,7 @@
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/text.tsx src/components/ui/time.tsx src/components/ui/separator.tsx src/components/ui/PostHeader.tsx src/components/ui/PostMetadata.tsx` returns no matches.
 - [x] 3.4 Migrate `src/components/ui/container.tsx` and `src/components/ui/stack.tsx` from `tailwind-variants` to colocated `.module.css` files in `@layer components` with `data-size`, `data-direction`, `data-align`, `data-justify`, and `data-gap` attributes.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test` pass; `rg "tailwind-variants" src/components/ui/container.tsx src/components/ui/stack.tsx` returns no matches.
-- [ ] 3.5 Migrate `src/components/ui/table.tsx` and `src/components/ui/changelog-view.tsx` to colocated `.module.css` files in `@layer components` using `:has()` relational selectors and semantic tokens.
+- [x] 3.5 Migrate `src/components/ui/table.tsx` and `src/components/ui/changelog-view.tsx` to colocated `.module.css` files in `@layer components` using `:has()` relational selectors and semantic tokens.
   Validation: `bun run lint`, `bun run typecheck`, `bun run verify:css`, and `bun run test:e2e` pass.
 
 ## 4. Layout, overlay, and widget modernization
