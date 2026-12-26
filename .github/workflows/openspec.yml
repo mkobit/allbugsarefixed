@@ -28,9 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2.2.0
+        uses: jdx/mise-action@v5.5.0
         with:
-          bun-version-file: package.json
+          version: v2026.11.15
+          install_args: bun
       - name: Install dependencies
         run: bun install
       - name: Validate OpenSpec specs and changes
