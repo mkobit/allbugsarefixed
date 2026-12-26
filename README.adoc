@@ -29,7 +29,8 @@ sbx env run .sbx/sbxenv.yaml
 sbx env run .sbx/sbxenv.yaml ~/.local/share/sbx/personal/personal.sbxenv.yaml
 ----
 
-For the AGY kit, substitute `.sbx/sbxenv.agy.yaml` to preserve its extra pinned agent-kit reference.
+The sandbox mounts the checkout, including ignored files.
+Start it from a fresh clone, not from your working checkout.
 
 == Branch and release policy
 
