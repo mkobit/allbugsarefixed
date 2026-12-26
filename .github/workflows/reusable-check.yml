@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Setup Node, Bun, and Cache
-        uses: $/.github/actions/setup-node-bun
+      - name: Setup Bun and cache
+        uses: $/.github/actions/setup-env
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Verify tool versions
@@ -58,8 +58,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Setup Node, Bun, and Cache
-        uses: $/.github/actions/setup-node-bun
+      - name: Setup Bun and cache
+        uses: $/.github/actions/setup-env
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Download build artifact
