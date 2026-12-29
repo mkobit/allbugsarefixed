@@ -94,6 +94,7 @@
     "unist": "^0.0.1",
     "unist-util-visit": "^5.2.0",
     "vfile": "^6.0.3",
+    "wrangler": "^4.173.1",
     "zod": "^4.6.5"
   },
   "overrides": {

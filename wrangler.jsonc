@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "allbugsarefixed",
+  "compatibility_date": "2026-11-01",
+  "preview_urls": true,
+  "previews": {},
+  // Do not add build.command: Wrangler executes it with CLOUDFLARE_API_TOKEN in the environment.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
