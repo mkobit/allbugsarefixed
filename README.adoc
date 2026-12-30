@@ -1,7 +1,7 @@
 = All Bugs Are Fixed blog
 :toc:
 
-image:https://github.com/mkobit/allbugsarefixed/actions/workflows/deploy.yml/badge.svg["Deploy to GitHub Pages", link="https://github.com/mkobit/allbugsarefixed/actions/workflows/deploy.yml"]
+image:https://github.com/mkobit/allbugsarefixed/actions/workflows/deploy.yml/badge.svg["Deploy to Cloudflare Workers", link="https://github.com/mkobit/allbugsarefixed/actions/workflows/deploy.yml"]
 
 Personal blog and research repository.
 
@@ -48,4 +48,10 @@ The Gradle repositories keep their established release formats.
 
 Attach release assets to a draft before publishing an immutable GitHub release.
 Leave historical releases and tags in place.
-This site deploys from `main` and uses no release tag workflow.
+This site deploys from `main` to Cloudflare Workers and uses no release tag workflow.
+
+== Deployment
+
+Static assets are hosted on Cloudflare Workers and configured in `wrangler.jsonc`.
+Pushes to `main` run `.github/workflows/deploy.yml`, which builds the site, deploys to Cloudflare Workers (`https://allbugsarefixed.com`), and runs live end-to-end verification (`bun run test:e2e:live`).
+Pull requests build and publish preview deployments to Cloudflare Workers via `.github/workflows/preview-signal.yml` and `.github/workflows/preview.yml`.

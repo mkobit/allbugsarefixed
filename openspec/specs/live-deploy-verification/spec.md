@@ -7,7 +7,7 @@ TBD - created by archiving change live-deploy-verification. Update Purpose after
 After a deploy to a hosting target completes, the pipeline SHALL run automated checks against the actual deployed URL confirming core pages load and render, independent of any check performed against a local build.
 
 #### Scenario: Successful deploy passes live verification
-- **WHEN** `deploy.yml` finishes deploying to GitHub Pages and the deployment URL is known
+- **WHEN** `deploy.yml` finishes deploying to Cloudflare Workers and the deployment URL is known
 - **THEN** a CI step runs the `@live-safe` tagged e2e tests against that URL and the workflow succeeds if all of them pass
 
 #### Scenario: Broken live deploy fails the workflow
@@ -15,7 +15,7 @@ After a deploy to a hosting target completes, the pipeline SHALL run automated c
 - **THEN** the post-deploy verification step fails, marking the workflow run red
 
 ### Requirement: Destination-agnostic test configuration
-The e2e test suite SHALL be runnable against any base URL (local preview, GitHub Pages, or a future hosting target) without modifying test spec files.
+The e2e test suite SHALL be runnable against any base URL (local preview, Cloudflare Workers, or a future hosting target) without modifying test spec files.
 
 #### Scenario: Running against a local build
 - **WHEN** no external base URL is provided
