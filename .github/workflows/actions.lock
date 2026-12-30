@@ -21,6 +21,11 @@ workflows:
     '.github/workflows/openspec.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.5.0'
+    '.github/workflows/preview-signal.yml': []
+    '.github/workflows/preview.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
+        - 'jdx/mise-action@v5.5.0'
     '.github/workflows/reusable-check.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
